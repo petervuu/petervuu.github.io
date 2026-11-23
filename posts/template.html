@@ -1,0 +1,112 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <!--
+      HOW TO WRITE A NEW POST
+      1. Copy this file to posts/my-new-post.html (lowercase, dashes, no spaces).
+      2. Replace everything marked EDIT below.
+      3. Delete the building blocks you do not need.
+      4. Add one line to index.html (see "Blog" section there) so people can find it.
+    -->
+    <title>EDIT: Post title - Minh Nhat Vu</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="EDIT: one-sentence summary shown by Google and link previews.">
+
+    <script>
+      (function() {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  </head>
+
+  <body id="body">
+
+    <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"></button>
+
+    <div class="post">
+      <a class="post-back" href="../index.html">&larr; Minh Nhat Vu</a>
+
+      <!-- ===== Header ===== -->
+      <div class="post-kicker">EDIT: topic &middot; robot</div>
+      <h1>EDIT: Post title</h1>
+      <p class="post-lead">EDIT: two sentences saying what the robot does and why it matters.</p>
+      <div class="post-meta">Minh Nhat Vu &middot; EDIT: Month Year</div>
+
+      <!-- ===== Block: YouTube video. Replace VIDEO_ID (the part after youtu.be/). ===== -->
+      <figure>
+        <div class="post-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="EDIT: video title" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <figcaption>EDIT: caption. <span class="tag hw">hardware</span></figcaption>
+      </figure>
+
+      <!-- ===== Block: section with text ===== -->
+      <h2>EDIT: Section heading</h2>
+      <p>EDIT: paragraph. Use <b>bold</b> for key terms and <a href="https://example.com">links</a> for references.</p>
+
+      <!-- ===== Block: numbered steps ===== -->
+      <ol class="steps">
+        <li><b>EDIT: Step name.</b> What happens in this step.</li>
+        <li><b>EDIT: Step name.</b> What happens in this step.</li>
+      </ol>
+
+      <!-- ===== Block: image or local video (put the file in images/) ===== -->
+      <figure>
+        <img src="../images/EDIT-file.jpg" alt="EDIT: describe the image">
+        <figcaption>EDIT: caption.</figcaption>
+      </figure>
+
+      <!-- ===== Block: table. Tags: sim = simulation, hw = hardware, open = not shown yet ===== -->
+      <div class="post-scroll">
+        <table>
+          <thead><tr><th>Claim</th><th>Evidence</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>EDIT</td><td>EDIT</td><td><span class="tag hw">hardware</span></td></tr>
+            <tr><td>EDIT</td><td>EDIT</td><td><span class="tag sim">simulation</span></td></tr>
+            <tr><td>EDIT</td><td>EDIT</td><td><span class="tag open">open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== Block: bar chart. One bar per <div>, height in percent. ===== -->
+      <figure>
+        <div class="post-bars">
+          <div style="height:90%"><span>90%</span></div>
+          <div style="height:40%"><span>40%</span></div>
+        </div>
+        <div class="post-bars-labels"><div>EDIT: label A</div><div>EDIT: label B</div></div>
+        <figcaption>EDIT: caption.</figcaption>
+      </figure>
+
+      <!-- ===== Block: highlighted note ===== -->
+      <div class="post-note"><b>Note.</b> EDIT: a caveat or key takeaway.</div>
+
+      <div class="post-footer">EDIT: acknowledgements, robot, tools. Questions or ideas? <a href="mailto:minh.vn@vinuni.edu.vn">Reach out</a>.</div>
+    </div>
+
+    <script>
+      var themeToggle = document.getElementById('theme-toggle');
+      function update_theme_icon() {
+        var theme = document.documentElement.getAttribute('data-theme');
+        themeToggle.innerHTML = (theme === 'dark') ? '&#9728;&#65039;' : '&#127769;';
+      }
+      themeToggle.addEventListener('click', function() {
+        var next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        update_theme_icon();
+      });
+      update_theme_icon();
+    </script>
+  </body>
+</html>

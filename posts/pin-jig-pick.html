@@ -1,0 +1,192 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>How our humanoid picks up and carries a 6 kg battery-cell jig - Minh Nhat Vu</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A tutorial note on autonomous bimanual handling of a 6 kg Pin-JIG with a humanoid robot, using a readable skill graph instead of a trained policy.">
+
+    <script>
+      (function() {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  </head>
+
+  <body id="body">
+
+    <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"></button>
+
+    <div class="post">
+      <a class="post-back" href="../index.html">&larr; Minh Nhat Vu</a>
+
+      <div class="post-kicker">Tutorial note &middot; bimanual loco-manipulation &middot; VR-H5-D</div>
+      <h1>How our humanoid picks up and carries a 6&nbsp;kg battery-cell jig without a trained policy</h1>
+      <p class="post-lead">In this note we walk through one task from start to finish: the robot walks to a pick cell, clamps a 6&nbsp;kg Pin-JIG between two tools, lifts it, and carries it to its place position. We explain how the behaviour is built, how we improved it in simulation, and where simulation misled us.</p>
+      <div class="post-meta">Minh Nhat Vu &middot; November 2026 &middot; about 8 minutes to read</div>
+
+      <figure>
+        <div class="post-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/LUkIpisAO1s" title="Autonomous battery-cell jig handling with the VR-H5-D humanoid" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <figcaption>One continuous run on the real robot. <span class="tag hw">hardware</span> &nbsp;<a href="https://youtu.be/LUkIpisAO1s">Watch on YouTube</a></figcaption>
+      </figure>
+
+      <h2>The task</h2>
+      <p>A Pin-JIG is a fixture that holds battery cells. It weighs 6&nbsp;kg and is too wide for one hand, so the robot has to carry it with both arms. It does not grasp the jig with fingers. Each arm carries a tool that slides under a rail and rises into a V-shaped groove, which we call a <b>seat</b>. Once both tools sit in their seats, the jig is clamped and can be lifted.</p>
+      <p>This is why we say the task goes beyond grasping. The robot has to make contact in the right place with two arms at once, share the load, and then walk with it.</p>
+      <div class="post-scroll">
+        <table>
+          <tbody>
+            <tr><th>Robot</th><td>VR-H5-D humanoid, two arms, two Toolkep tools</td></tr>
+            <tr><th>Part</th><td>Pin-JIG, 6 kg, two V-groove seats</td></tr>
+            <tr><th>Control</th><td>A skill graph. No neural network decides the motion.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Step by step: what you see in the video</h2>
+      <ol class="steps">
+        <li><b>Hold the body still.</b> The legs, waist and head keep their pose. Only the two arms move, and they receive new joint targets 50 times per second.</li>
+        <li><b>Find the jig.</b> The depth camera in the head sees the jig, and we fit the jig's CAD model to the depth points. The output is a single pose: where the robot believes the jig is.</li>
+        <li><b>Plan the arm motion.</b> From that pose we compute six waypoints for both arms: approach from the side, line up with the slot, go under the rails, rise into the two seats, and lift.</li>
+        <li><b>Seat the tools.</b> Each tool must end up within 15&nbsp;mm of its seat. If a tool catches under a rail, the robot lowers it, shifts it sideways, and pushes up again.</li>
+        <li><b>Lift and tuck.</b> Both arms raise the jig together and pull it close to the body. The robot then checks that the jig really left the station and hangs less than 3&deg; tilted.</li>
+        <li><b>Carry and place.</b> The robot walks to the place position and lowers the jig into its slot.</li>
+      </ol>
+
+      <h2>The idea: a skill graph instead of a trained policy</h2>
+      <p>The six steps above are not learned from data. Each one is a small, named piece of code, a <b>skill</b>, such as "fit the CAD model" or "seat the tool". The skills are connected in a graph that says which skill runs after which, and what each one passes to the next.</p>
+      <p>We did not write this graph by hand. We follow a method called <a href="https://arxiv.org/abs/2607.05369">Graph-as-Policy</a> (GaP), which works like this:</p>
+      <ol class="steps">
+        <li><b>Write.</b> A language model composes the skills into a graph for the task.</li>
+        <li><b>Rehearse.</b> A simulator runs the graph on many variations of the scene.</li>
+        <li><b>Edit.</b> The failures go back to the language model, which changes the graph.</li>
+        <li><b>Deploy.</b> Once the graph works, it runs on the robot by itself. The language model is no longer involved.</li>
+      </ol>
+      <p>For a factory cell this is attractive for three reasons. An engineer can open the graph and read it. It needs no demonstrations. And when something fails, the log names the skill that failed and shows its inputs, so a fix is a small change in a file that can be reviewed before it reaches the robot.</p>
+
+      <h2>Improving the graph in simulation <span class="tag sim">simulation</span></h2>
+      <p>We ran this loop on our pick for ten rounds. In each round the graph was tested on thirty new scenes and the language model made one edit. Between scenes we moved the station by up to &plusmn;35&nbsp;mm and &plusmn;8&deg;, changed its height, and varied colours, lighting and depth noise.</p>
+      <figure>
+        <div class="post-scroll post-chart">
+          <svg viewBox="0 0 520 230" role="img" aria-label="Success rate per round, rising from 57 to 100 percent">
+            <line x1="40" y1="180" x2="500" y2="180" stroke="var(--muted)" stroke-width="1"/>
+            <line x1="40" y1="60" x2="500" y2="60" stroke="#d3a13c" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="44" y="55" style="fill:#d3a13c">90% target</text>
+            <text x="8" y="184">50%</text><text x="2" y="34">100%</text>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="50,159 92,129 134,69 176,81 218,51 260,51 302,39 344,30 386,30 428,39"/>
+            <g fill="var(--accent)"><circle cx="50" cy="159" r="4"/><circle cx="92" cy="129" r="4"/><circle cx="134" cy="69" r="4"/><circle cx="176" cy="81" r="4"/><circle cx="218" cy="51" r="4"/><circle cx="260" cy="51" r="4"/><circle cx="302" cy="39" r="4"/><circle cx="344" cy="30" r="4"/><circle cx="386" cy="30" r="4"/><circle cx="428" cy="39" r="4"/></g>
+            <rect x="464" y="24" width="12" height="12" fill="#d3a13c"/>
+            <text x="38" y="150">57%</text><text x="400" y="14">final check 100%</text>
+            <g text-anchor="middle"><text x="50" y="198">1</text><text x="92" y="198">2</text><text x="134" y="198">3</text><text x="176" y="198">4</text><text x="218" y="198">5</text><text x="260" y="198">6</text><text x="302" y="198">7</text><text x="344" y="198">8</text><text x="386" y="198">9</text><text x="428" y="198">10</text><text x="470" y="198">final</text></g>
+            <text x="190" y="220">round (always on unseen scenes)</text>
+          </svg>
+        </div>
+        <figcaption>Success rate of the pick on scenes the graph had not seen before. It rises from 57% to 100%, and one pick gets faster: 15.4&nbsp;s down to 10.2&nbsp;s.</figcaption>
+      </figure>
+      <p><b>A lesson from this stage.</b> The biggest improvement came from a single number. The tools were sent 5&nbsp;mm too deep into the slot, so they caught on the rail and the robot had to retry the seating. Setting that offset to zero made every tool seat on the first try. Note that the success rate alone could not reveal this, because the pick succeeded either way. We only found it because we also tracked the cycle time and how close each tool came to the 15&nbsp;mm limit. If you tune a system like this, measure more than pass or fail.</p>
+
+      <h2>The catch: simulation knew too much</h2>
+      <p>After ten rounds the pick worked every time in simulation. On the real robot, each hand lands about 2&nbsp;cm away from where the plan put it. Why the difference?</p>
+      <p>In simulation, the robot's estimate of the jig pose was accurate to 1&nbsp;mm. We had varied where the jig <em>is</em>, but never the gap between where the jig is and where the robot <em>thinks</em> it is. On hardware that gap comes from camera calibration, the detector, and small offsets in each arm.</p>
+      <div class="post-scroll">
+        <table>
+          <thead><tr><th>Distance of a tool from its seat</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Perception error in simulation</td><td>&le; 1 mm</td></tr>
+            <tr><td>A good, solid seating</td><td>3 to 7 mm</td></tr>
+            <tr><td><b>Largest error that still succeeds</b></td><td><b>15 mm</b></td></tr>
+            <tr><td>What we observe on hardware</td><td>about 20 mm per hand</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>To see how much this matters, we added the same kind of error to the simulator and ran the pick without any contact feedback, simply following the plan. <span class="tag sim">simulation</span></p>
+      <figure>
+        <div class="post-bars" role="img" aria-label="Success of the plan-only pick against perception error">
+          <div style="height:94%"><span>94%</span></div>
+          <div style="height:98%"><span>98%</span></div>
+          <div style="height:50%"><span>&asymp;50%</span></div>
+          <div style="height:15%"><span>15%</span></div>
+          <div style="height:2%"><span>2%</span></div>
+        </div>
+        <div class="post-bars-labels"><div>exact</div><div>2 mm</div><div>6 mm</div><div>10 mm</div><div>20 mm</div></div>
+        <figcaption>Success rate of the plan-only pick as the perception error grows. At the 20&nbsp;mm we see on hardware it almost never succeeds. We also tried different timing, stiffness and load sharing, and none of them got above 2%.</figcaption>
+      </figure>
+      <p>So the run in the video succeeds for two reasons: the skills that react to contact (the re-seating in step 4), and a cell that we calibrated carefully by hand. Better tuning of the open-loop motion would not have helped.</p>
+
+      <h2>What we changed in the method</h2>
+      <p>These findings led to five changes on top of Graph-as-Policy. Each one is labelled with how far it has been tested.</p>
+
+      <h3>1. Rehearse the robot's own error, not only the scene <span class="tag sim">built, tested in simulation</span></h3>
+      <p>Every simulated scene now includes a perception error: a shift and rotation of the detected pose, a camera mounting error, and a separate offset for each arm. For every trial we record how far each tool missed its seat in three directions, and how close each success check came to failing. We then report success as a curve over error size, like the bar chart above, instead of one number.</p>
+
+      <h3>2. Accept an edit only with evidence <span class="tag sim">built, unit-tested</span></h3>
+      <p>The original method keeps every edit the language model proposes. In our logs, one edit raised the score by loosening the very check that measures success. Now the checks are locked. We ask for several candidate edits that each change one thing, test them on the same scenes, and keep the best one only if it also wins on scenes it has never seen.</p>
+
+      <h3>3. Feel before lifting <span class="tag sim">first result in simulation</span></h3>
+      <p>Before the lift, the robot presses into the seat for 0.6&nbsp;s and reads the forces. That short press predicts a failed lift fairly well (AUC 0.78) and predicts an overload of the force limit (AUC 0.80). It tells us that something is wrong, but not yet what. A lift that simply follows the forces did not fix it, because the problem is already decided at the seat. The next skill to add is therefore a re-seat that the press triggers.</p>
+
+      <h3>4. Practice in a learned contact model <span class="tag open">open</span></h3>
+      <p>Trial and error is slow: every edit costs many simulated runs and a call to the language model. We are training a differentiable model of the two arms, the tools and the jig in contact, so that numeric parameters can be tuned by gradient and the language model only decides the structure. The pipeline runs from end to end, but the model is not accurate enough yet. Its predictions correlate only 0.2 to 0.6 with the simulator on unseen picks. Building the known kinematics into the model is what raised this from zero. Next we will train with more data on GPU, with a clear criterion for when to stop.</p>
+
+      <h3>5. A rule for when to trust simulation <span class="tag sim">built, tested on a stand-in</span></h3>
+      <p>Before a change goes to the robot, we estimate how wrong the simulator can be, using held-out hardware data and conformal prediction. If the predicted gain is larger than that error, we adopt the change. If not, we run paired trials on the robot. We tested the rule with a deliberately shifted simulator playing the role of the robot. It correctly refused to trust the weak model and left the decision to the paired trials.</p>
+
+      <h2>Where each claim stands</h2>
+      <div class="post-scroll">
+        <table>
+          <thead><tr><th>Claim</th><th>Evidence today</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>The graph picks, carries and places the jig</td><td>the run in the video</td><td><span class="tag hw">hardware</span></td></tr>
+            <tr><td>Rehearsal improves the pick</td><td>57% &rarr; 100% in ten rounds, unseen scenes</td><td><span class="tag sim">simulation</span></td></tr>
+            <tr><td>Plan-only picking fails under real error</td><td>94% &rarr; 2% from exact to 20 mm</td><td><span class="tag sim">simulation</span></td></tr>
+            <tr><td>A short press predicts failure</td><td>AUC 0.78 over 296 picks</td><td><span class="tag sim">simulation</span></td></tr>
+            <tr><td>A learned contact model speeds up tuning</td><td>not shown yet</td><td><span class="tag open">open</span></td></tr>
+            <tr><td>Gains in simulation carry over to hardware</td><td>not measured yet</td><td><span class="tag open">open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What comes next</h2>
+      <p>First, ten logged trials on the robot. For each one we will record the estimated pose, the measured pose, the distance of each tool to its seat, and the tilt of the pelvis. This tells us how much of the 2&nbsp;cm a better camera calibration removes and how much needs a correction per arm. It also turns the bar chart above into a prediction of the real success rate, which the following ten trials can confirm or reject.</p>
+      <p>After that come the press-triggered re-seat and the contact model at larger scale. The goal is a robot that adapts a two-arm contact skill to a new part in minutes, with fewer than ten trials on hardware, and that can say how much error it tolerates.</p>
+
+      <h2>Takeaways</h2>
+      <ol class="steps">
+        <li><b>Readable policies are practical.</b> A graph of named skills can do a real two-arm task, and you can debug it by reading it.</li>
+        <li><b>Measure more than success.</b> Cycle time and margins found a bug that the pass rate hid.</li>
+        <li><b>Randomize what the robot believes.</b> Varying the scene is not enough if perception stays perfect.</li>
+        <li><b>Contact feedback beats tuning.</b> At 2&nbsp;cm of error, only the skills that react to contact keep the pick alive.</li>
+      </ol>
+
+      <div class="post-note"><b>How to read the numbers.</b> Only the run in the video is on the real robot. All other numbers come from simulation, and the 2&nbsp;cm error on hardware is an observation that we have not yet logged systematically.</div>
+
+      <div class="post-footer">Built on Graph-as-Policy (arXiv 2607.05369). Robot: VR-H5-D with Toolkep tools. Simulator: MuJoCo with the robot's own arm controller. Questions or ideas? <a href="mailto:minh.vn@vinuni.edu.vn">Reach out</a>.</div>
+    </div>
+
+    <script>
+      var themeToggle = document.getElementById('theme-toggle');
+      function update_theme_icon() {
+        var theme = document.documentElement.getAttribute('data-theme');
+        themeToggle.innerHTML = (theme === 'dark') ? '&#9728;&#65039;' : '&#127769;';
+      }
+      themeToggle.addEventListener('click', function() {
+        var next = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        update_theme_icon();
+      });
+      update_theme_icon();
+    </script>
+  </body>
+</html>
