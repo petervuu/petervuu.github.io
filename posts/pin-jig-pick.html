@@ -16,7 +16,11 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="../style.css?v=3">
+    <!-- Math: write \( ... \) inline and \[ ... \] for display equations -->
+    <script>window.MathJax = { tex: { tags: 'all' } };</script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+    <link rel="stylesheet" href="../style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -70,6 +74,40 @@
         </table>
       </div>
 
+      <h3>Notation</h3>
+      <p>Let \(T \in SE(3)\) be the true pose of the jig in the robot frame, and \(\hat{T}\) the pose estimated by perception. Arm \(i \in \{L, R\}\) has a tool tip at position \(p_i(q)\), given by the forward kinematics of the joint angles \(q\). Its seat sits at \(s_i(T)\), a point fixed in the jig frame. The <b>seating error</b> of arm \(i\) is</p>
+      <div class="post-eq">\[ e_i = \lVert\, p_i(q) - s_i(T) \,\rVert . \label{eq:err} \]</div>
+      <p>The pick counts as a success when both tools are seated and the lifted jig stays level, with tilt angle \(\theta\):</p>
+      <div class="post-eq">\[ e_L \le \varepsilon, \qquad e_R \le \varepsilon, \qquad |\theta| \le \theta_{\max}, \qquad \varepsilon = 15\ \text{mm},\ \ \theta_{\max} = 3^\circ . \label{eq:succ} \]</div>
+      <figure>
+        <div class="post-scroll post-card post-diagram">
+          <svg viewBox="0 0 560 250" role="img" aria-label="Side view of one tool below a rail of the jig: the tool tip, its V-groove seat, the seating error between them and the tolerance radius">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+            <!-- rail with V-groove -->
+            <path d="M120,60 H440 V110 H310 L280,80 L250,110 H120 Z" fill="var(--surface)" stroke="var(--text-secondary)" stroke-width="1.5"/>
+            <text x="130" y="50">jig rail (pose T)</text>
+            <!-- tolerance circle -->
+            <circle cx="280" cy="92" r="52" fill="none" stroke="#d3a13c" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <text x="338" y="150" style="fill:#d3a13c">tolerance &#949; = 15 mm</text>
+            <!-- seat -->
+            <circle cx="280" cy="92" r="4" fill="#d3a13c"/>
+            <text x="290" y="76" style="fill:#d3a13c">seat s&#7522;</text>
+            <!-- tool -->
+            <path d="M205,215 V150 L222,128 L239,150 V215 Z" fill="none" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="222" cy="128" r="4" fill="var(--accent)"/>
+            <text x="150" y="126" style="fill:var(--accent)">tool tip p&#7522;</text>
+            <text x="190" y="236" style="fill:var(--accent)">tool on arm i</text>
+            <!-- error -->
+            <line x1="227" y1="124" x2="274" y2="95" stroke="var(--text)" stroke-width="1.5" marker-end="url(#ah)" marker-start="url(#ah)"/>
+            <text x="232" y="103" style="fill:var(--text)">e&#7522;</text>
+            <!-- motion -->
+            <path d="M60,190 H180" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#ah)"/>
+            <text x="50" y="180">go under the rail, then rise</text>
+          </svg>
+        </div>
+        <figcaption>Side view of one tool. The tool tip \(p_i\) has to rise into the V-groove seat \(s_i\). The pick can succeed only if the error \(e_i\) stays inside the tolerance \(\varepsilon\).</figcaption>
+      </figure>
+
       <h2>Step by step: what you see in the video</h2>
       <ol class="steps">
         <li><b>Hold the body still.</b> The legs, waist and head keep their pose. Only the two arms move, and they receive new joint targets 50 times per second.</li>
@@ -79,6 +117,9 @@
         <li><b>Lift and tuck.</b> Both arms raise the jig together and pull it close to the body. The robot then checks that the jig really left the station and hangs less than 3&deg; tilted.</li>
         <li><b>Carry and place.</b> The robot walks to the place position and lowers the jig into its slot.</li>
       </ol>
+      <p>Step 3 is an inverse-kinematics problem. The waypoints \(W_{i,k}\), \(k = 1,\dots,6\), are defined once in the jig frame, so the target of arm \(i\) in the robot frame is \(\hat{T}\,W_{i,k}\). For each waypoint we look for joint angles that bring both tools to their targets:</p>
+      <div class="post-eq">\[ q_k = \arg\min_{q}\ \sum_{i \in \{L,R\}} \big\lVert \log\!\big( \mathrm{FK}_i(q)^{-1}\, \hat{T}\, W_{i,k} \big) \big\rVert^2 \quad \text{s.t.}\quad q_{\min} \le q \le q_{\max} . \label{eq:ik} \]</div>
+      <p>Notice that \eqref{eq:ik} uses the estimate \(\hat{T}\), not the true pose \(T\). The arms go where the robot believes the jig is. Keep this in mind for the section on the 2&nbsp;cm error.</p>
 
       <h2>The idea: a skill graph instead of a trained policy</h2>
       <p>The six steps above are not learned from data. Each one is a small, named piece of code, a <b>skill</b>, such as "fit the CAD model" or "seat the tool". The skills are connected in a graph that says which skill runs after which, and what each one passes to the next.</p>
@@ -89,10 +130,43 @@
         <li><b>Edit.</b> The failures go back to the language model, which changes the graph.</li>
         <li><b>Deploy.</b> Once the graph works, it runs on the robot by itself. The language model is no longer involved.</li>
       </ol>
+      <figure>
+        <div class="post-scroll post-card post-diagram">
+          <svg viewBox="0 0 560 172" role="img" aria-label="The Graph-as-Policy loop: a language model writes the graph, a simulator rehearses it, failures go back as edits, and the finished graph is deployed on the robot">
+            <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+            <g fill="var(--bg)" stroke="var(--text-secondary)" stroke-width="1.5">
+              <rect x="20" y="40" width="130" height="56" rx="8"/>
+              <rect x="215" y="40" width="130" height="56" rx="8"/>
+              <rect x="410" y="40" width="130" height="56" rx="8" stroke="#d3a13c"/>
+            </g>
+            <g text-anchor="middle">
+              <text x="85" y="64" style="fill:var(--text);font-size:13px">Language model</text>
+              <text x="85" y="82">writes / edits G</text>
+              <text x="280" y="64" style="fill:var(--text);font-size:13px">Simulator</text>
+              <text x="280" y="82">rehearses on N scenes</text>
+              <text x="475" y="64" style="fill:var(--text);font-size:13px">Robot</text>
+              <text x="475" y="82">runs G alone</text>
+              <text x="182" y="58">graph G</text>
+              <text x="378" y="58">J &#8805; 0.9</text>
+              <text x="182" y="160">failure traces F</text>
+            </g>
+            <g fill="none" stroke="var(--muted)" stroke-width="1.5">
+              <line x1="150" y1="68" x2="213" y2="68" marker-end="url(#ah2)"/>
+              <line x1="345" y1="68" x2="408" y2="68" marker-end="url(#ah2)"/>
+              <path d="M280,96 V140 H85 V98" marker-end="url(#ah2)"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption>The Graph-as-Policy loop. The language model only works inside the loop on the left. What reaches the robot is the finished graph.</figcaption>
+      </figure>
+      <p>We can write this down compactly. The policy is a directed graph \(G = (V, E)\). Each node \(v \in V\) is a skill, a function \(y_v = f_v(x_v;\, \phi_v)\) with parameters \(\phi_v\) such as offsets, speeds and thresholds. Each edge passes the output of one skill to the input of another. A scene \(\xi\) collects everything we vary: station position and height, lighting, depth noise. Running the graph on a scene gives an outcome \(c(G, \xi) \in \{0, 1\}\), which is 1 when the conditions in \eqref{eq:succ} hold. The loop then looks for the graph with the highest expected success,</p>
+      <div class="post-eq">\[ G^\star = \arg\max_{G}\ J(G), \qquad J(G) = \mathbb{E}_{\xi \sim p(\xi)}\big[\, c(G, \xi) \,\big] \;\approx\; \frac{1}{N} \sum_{n=1}^{N} c(G, \xi_n), \label{eq:obj} \]</div>
+      <p>and improves it one edit at a time, where \(\mathcal{F}_k\) are the failure traces of round \(k\):</p>
+      <div class="post-eq">\[ G_{k+1} = \mathrm{Edit}_{\mathrm{LLM}}\big( G_k,\ \mathcal{F}_k \big). \label{eq:edit} \]</div>
       <p>For a factory cell this is attractive for three reasons. An engineer can open the graph and read it. It needs no demonstrations. And when something fails, the log names the skill that failed and shows its inputs, so a fix is a small change in a file that can be reviewed before it reaches the robot.</p>
 
       <h2>Improving the graph in simulation <span class="tag sim">simulation</span></h2>
-      <p>We ran this loop on our pick for ten rounds. In each round the graph was tested on thirty new scenes and the language model made one edit. Between scenes we moved the station by up to &plusmn;35&nbsp;mm and &plusmn;8&deg;, changed its height, and varied colours, lighting and depth noise.</p>
+      <p>We ran this loop on our pick for ten rounds. In each round the graph was tested on \(N = 30\) new scenes and the language model made one edit, as in \eqref{eq:edit}. Between scenes we moved the station by up to &plusmn;35&nbsp;mm and &plusmn;8&deg;, changed its height, and varied colours, lighting and depth noise.</p>
       <figure>
         <div class="post-scroll post-chart post-card">
           <svg viewBox="0 0 520 230" role="img" aria-label="Success rate per round, rising from 57 to 100 percent">
@@ -115,6 +189,9 @@
       <h2>The catch: simulation knew too much</h2>
       <p>After ten rounds the pick worked every time in simulation. On the real robot, each hand lands about 2&nbsp;cm away from where the plan put it. Why the difference?</p>
       <p>In simulation, the robot's estimate of the jig pose was accurate to 1&nbsp;mm. We had varied where the jig <em>is</em>, but never the gap between where the jig is and where the robot <em>thinks</em> it is. On hardware that gap comes from camera calibration, the detector, and small offsets in each arm.</p>
+      <p>The equations make the problem visible. Write the estimate as the true pose plus a small error, \(\hat{T} = T \exp(\delta^{\wedge})\) with \(\delta \in \mathbb{R}^6\), and let \(b_i\) be the offset of arm \(i\) from imperfect kinematic calibration. Because the targets in \eqref{eq:ik} are built from \(\hat{T}\), a perfect controller still misses the seat by approximately</p>
+      <div class="post-eq">\[ e_i \;\approx\; \big\lVert\, A_i\, \delta + b_i \,\big\rVert , \label{eq:miss} \]</div>
+      <p>where the matrix \(A_i\) maps a pose error of the jig to a displacement of seat \(i\). Our rehearsal sampled the scene \(\xi\) in \eqref{eq:obj} but kept \(\delta \approx 0\) and \(b_i = 0\). The objective was therefore maximized in a region where \(e_i\) never comes close to \(\varepsilon\).</p>
       <div class="post-scroll">
         <table>
           <thead><tr><th>Distance of a tool from its seat</th><th>Value</th></tr></thead>
@@ -140,6 +217,9 @@
         </div>
         <figcaption>Success rate of the plan-only pick as the perception error grows. At the 20&nbsp;mm we see on hardware it almost never succeeds. We also tried different timing, stiffness and load sharing, and none of them got above 2%.</figcaption>
       </figure>
+      <p>In formulas, the bar chart shows the <b>success curve</b> of the plan-only graph. Instead of the single number \(J(G)\) we now evaluate success as a function of the error size \(\sigma\):</p>
+      <div class="post-eq">\[ S_G(\sigma) = \mathbb{E}_{\xi,\ (\delta,\, b) \sim p_\sigma}\big[\, c(G, \xi, \delta, b) \,\big]. \label{eq:curve} \]</div>
+      <p>A graph is robust when \(S_G(\sigma)\) stays high up to the error we expect on hardware, here \(\sigma \approx 20\) mm.</p>
       <p>So the run in the video succeeds for two reasons: the skills that react to contact (the re-seating in step 4), and a cell that we calibrated carefully by hand. Better tuning of the open-loop motion would not have helped.</p>
 
       <h2>What we changed in the method</h2>
@@ -147,20 +227,29 @@
 
       <h3>1. Rehearse the robot's own error, not only the scene <span class="tag sim">built, tested in simulation</span></h3>
       <p>Every simulated scene now includes a perception error: a shift and rotation of the detected pose, a camera mounting error, and a separate offset for each arm. For every trial we record how far each tool missed its seat in three directions, and how close each success check came to failing. We then report success as a curve over error size, like the bar chart above, instead of one number.</p>
+      <p>This replaces objective \eqref{eq:obj} with the success curve \eqref{eq:curve}, and each trial logs the signed miss \(p_i - s_i\) along the slot, across it, and vertically.</p>
 
       <h3>2. Accept an edit only with evidence <span class="tag sim">built, unit-tested</span></h3>
       <p>The original method keeps every edit the language model proposes. In our logs, one edit raised the score by loosening the very check that measures success. Now the checks are locked. We ask for several candidate edits that each change one thing, test them on the same scenes, and keep the best one only if it also wins on scenes it has never seen.</p>
+      <p>Let \(\hat{\Delta} = \hat{J}(G') - \hat{J}(G)\) be the gain of a candidate \(G'\), measured on the same held-out scenes for both graphs. The edit is accepted only if the gain is positive with confidence \(1 - \alpha\):</p>
+      <div class="post-eq">\[ \hat{\Delta} - z_{1-\alpha}\, \widehat{\mathrm{SE}}\big(\hat{\Delta}\big) > 0 . \label{eq:accept} \]</div>
 
       <h3>3. Feel before lifting <span class="tag sim">first result in simulation</span></h3>
       <p>Before the lift, the robot presses into the seat for 0.6&nbsp;s and reads the forces. That short press predicts a failed lift fairly well (AUC 0.78) and predicts an overload of the force limit (AUC 0.80). It tells us that something is wrong, but not yet what. A lift that simply follows the forces did not fix it, because the problem is already decided at the seat. The next skill to add is therefore a re-seat that the press triggers.</p>
+      <p>As a rule: let \(\varphi\) be the force and torque features measured during the press, and \(g(\varphi) \in [0, 1]\) the predicted probability that the lift fails. The graph gets a new branch,</p>
+      <div class="post-eq">\[ \text{re-seat if } g(\varphi) > \tau, \qquad \text{lift otherwise}. \label{eq:probe} \]</div>
 
       <h3>4. Practice in a learned contact model <span class="tag open">open</span></h3>
       <p>Trial and error is slow: every edit costs many simulated runs and a call to the language model. We are training a differentiable model of the two arms, the tools and the jig in contact, so that numeric parameters can be tuned by gradient and the language model only decides the structure. The pipeline runs from end to end, but the model is not accurate enough yet. Its predictions correlate only 0.2 to 0.6 with the simulator on unseen picks. Building the known kinematics into the model is what raised this from zero. Next we will train with more data on GPU, with a clear criterion for when to stop.</p>
+      <p>The model predicts the next state of arms, tools and jig, \(x_{t+1} = f_\theta(x_t, u_t)\). Since \(f_\theta\) is differentiable, the numeric parameters \(\phi\) of the skills can follow the gradient of the predicted success \(\hat{J}_\theta\) instead of being found by trial and error:</p>
+      <div class="post-eq">\[ \phi \;\leftarrow\; \phi + \eta\, \nabla_{\phi}\, \hat{J}_\theta(\phi). \label{eq:grad} \]</div>
 
       <h3>5. A rule for when to trust simulation <span class="tag sim">built, tested on a stand-in</span></h3>
       <p>Before a change goes to the robot, we estimate how wrong the simulator can be, using held-out hardware data and conformal prediction. If the predicted gain is larger than that error, we adopt the change. If not, we run paired trials on the robot. We tested the rule with a deliberately shifted simulator playing the role of the robot. It correctly refused to trust the weak model and left the decision to the paired trials.</p>
+      <p>Concretely, take \(n\) held-out cases where both the simulated gain \(\Delta^{\mathrm{sim}}_j\) and the real gain \(\Delta^{\mathrm{real}}_j\) are known, and compute the residuals \(r_j = |\Delta^{\mathrm{real}}_j - \Delta^{\mathrm{sim}}_j|\). Let \(\hat{q}\) be their \(\lceil (n+1)(1-\alpha) \rceil / n\) quantile. A new change with simulated gain \(\Delta^{\mathrm{sim}}\) is adopted without hardware trials only if</p>
+      <div class="post-eq">\[ \Delta^{\mathrm{sim}} - \hat{q} > 0 . \label{eq:conformal} \]</div>
 
-      <h2>Where each claim stands</h2>
+      <h2>Summary of results</h2>
       <div class="post-scroll">
         <table>
           <thead><tr><th>Claim</th><th>Evidence today</th><th>Where</th></tr></thead>
@@ -186,8 +275,6 @@
         <li><b>Randomize what the robot believes.</b> Varying the scene is not enough if perception stays perfect.</li>
         <li><b>Contact feedback beats tuning.</b> At 2&nbsp;cm of error, only the skills that react to contact keep the pick alive.</li>
       </ol>
-
-      <div class="post-note"><b>How to read the numbers.</b> Only the run in the video is on the real robot. All other numbers come from simulation, and the 2&nbsp;cm error on hardware is an observation that we have not yet logged systematically.</div>
 
       </div>
 

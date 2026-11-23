@@ -23,7 +23,11 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="../style.css?v=3">
+    <!-- Math: write \( ... \) inline and \[ ... \] for display equations -->
+    <script>window.MathJax = { tex: { tags: 'all' } };</script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+    <link rel="stylesheet" href="../style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -71,6 +75,10 @@
       <!-- ===== Block: section with text ===== -->
       <h2>EDIT: Section heading</h2>
       <p>EDIT: paragraph. Use <b>bold</b> for key terms and <a href="https://example.com">links</a> for references.</p>
+
+      <!-- ===== Block: equation. \label{eq:name} numbers it; \eqref{eq:name} refers to it in text. ===== -->
+      <p>EDIT: inline math looks like \(e_i \le \varepsilon\). A numbered equation:</p>
+      <div class="post-eq">\[ J(G) = \mathbb{E}_{\xi}\big[\, c(G, \xi) \,\big] \label{eq:example} \]</div>
 
       <!-- ===== Block: numbered steps ===== -->
       <ol class="steps">

@@ -814,3 +814,22 @@ h3 a:hover {
   text-align: center;
 }
 
+/* Display equations and diagrams in posts. */
+.post-eq {
+  margin: 1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--text);
+}
+
+.post-diagram svg {
+  width: 100%;
+  min-width: 30em;
+  height: auto;
+}
+
+.post-diagram svg text {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
