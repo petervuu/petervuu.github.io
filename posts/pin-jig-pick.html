@@ -16,7 +16,7 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -29,18 +29,34 @@
     <div class="post">
       <a class="post-back" href="../index.html">&larr; Minh Nhat Vu</a>
 
-      <div class="post-kicker">Tutorial note &middot; bimanual loco-manipulation &middot; VR-H5-D</div>
-      <h1>How our humanoid picks up and carries a 6&nbsp;kg battery-cell jig without a trained policy</h1>
-      <p class="post-lead">In this note we walk through one task from start to finish: the robot walks to a pick cell, clamps a 6&nbsp;kg Pin-JIG between two tools, lifts it, and carries it to its place position. We explain how the behaviour is built, how we improved it in simulation, and where simulation misled us.</p>
-      <div class="post-meta">Minh Nhat Vu &middot; November 2026 &middot; about 8 minutes to read</div>
+      <div class="post-hero">
+        <div class="post-kicker">Tutorial note &middot; bimanual loco-manipulation</div>
+        <h1>How our humanoid picks up and carries a 6&nbsp;kg battery-cell jig without a trained policy</h1>
+        <p class="post-lead">The robot walks to a pick cell, clamps a 6&nbsp;kg Pin-JIG between two tools, lifts it, and carries it to its place position. This note explains how the behaviour is built, how we improved it in simulation, and where simulation misled us.</p>
+        <div class="post-authors">Minh Nhat Vu and the VinRobotics team</div>
+        <div class="post-affil">VinRobotics &middot; November 2026</div>
+        <div class="post-buttons">
+          <a href="https://youtu.be/LUkIpisAO1s">&#9654; Video</a>
+          <a href="https://arxiv.org/abs/2607.05369">Graph-as-Policy paper</a>
+          <a href="mailto:minh.vn@vinuni.edu.vn">Contact</a>
+        </div>
+      </div>
 
       <figure>
         <div class="post-video">
           <iframe src="https://www.youtube-nocookie.com/embed/LUkIpisAO1s" title="Autonomous battery-cell jig handling with the VR-H5-D humanoid" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
-        <figcaption>One continuous run on the real robot. <span class="tag hw">hardware</span> &nbsp;<a href="https://youtu.be/LUkIpisAO1s">Watch on YouTube</a></figcaption>
+        <figcaption style="text-align:center">One continuous run on the real robot. <span class="tag hw">hardware</span></figcaption>
       </figure>
 
+      <div class="post-stats">
+        <div><b>6 kg</b>jig carried with two arms</div>
+        <div><b>0</b>demonstrations or trained policies</div>
+        <div><b>57% &rarr; 100%</b>success after ten rounds in simulation</div>
+        <div><b>2 cm</b>hardware error that simulation missed</div>
+      </div>
+
+      <div class="post-body">
       <h2>The task</h2>
       <p>A Pin-JIG is a fixture that holds battery cells. It weighs 6&nbsp;kg and is too wide for one hand, so the robot has to carry it with both arms. It does not grasp the jig with fingers. Each arm carries a tool that slides under a rail and rises into a V-shaped groove, which we call a <b>seat</b>. Once both tools sit in their seats, the jig is clamped and can be lifted.</p>
       <p>This is why we say the task goes beyond grasping. The robot has to make contact in the right place with two arms at once, share the load, and then walk with it.</p>
@@ -78,7 +94,7 @@
       <h2>Improving the graph in simulation <span class="tag sim">simulation</span></h2>
       <p>We ran this loop on our pick for ten rounds. In each round the graph was tested on thirty new scenes and the language model made one edit. Between scenes we moved the station by up to &plusmn;35&nbsp;mm and &plusmn;8&deg;, changed its height, and varied colours, lighting and depth noise.</p>
       <figure>
-        <div class="post-scroll post-chart">
+        <div class="post-scroll post-chart post-card">
           <svg viewBox="0 0 520 230" role="img" aria-label="Success rate per round, rising from 57 to 100 percent">
             <line x1="40" y1="180" x2="500" y2="180" stroke="var(--muted)" stroke-width="1"/>
             <line x1="40" y1="60" x2="500" y2="60" stroke="#d3a13c" stroke-width="1" stroke-dasharray="4 4"/>
@@ -112,6 +128,7 @@
       </div>
       <p>To see how much this matters, we added the same kind of error to the simulator and ran the pick without any contact feedback, simply following the plan. <span class="tag sim">simulation</span></p>
       <figure>
+        <div class="post-card">
         <div class="post-bars" role="img" aria-label="Success of the plan-only pick against perception error">
           <div style="height:94%"><span>94%</span></div>
           <div style="height:98%"><span>98%</span></div>
@@ -120,6 +137,7 @@
           <div style="height:2%"><span>2%</span></div>
         </div>
         <div class="post-bars-labels"><div>exact</div><div>2 mm</div><div>6 mm</div><div>10 mm</div><div>20 mm</div></div>
+        </div>
         <figcaption>Success rate of the plan-only pick as the perception error grows. At the 20&nbsp;mm we see on hardware it almost never succeeds. We also tried different timing, stiffness and load sharing, and none of them got above 2%.</figcaption>
       </figure>
       <p>So the run in the video succeeds for two reasons: the skills that react to contact (the re-seating in step 4), and a cell that we calibrated carefully by hand. Better tuning of the open-loop motion would not have helped.</p>
@@ -170,6 +188,8 @@
       </ol>
 
       <div class="post-note"><b>How to read the numbers.</b> Only the run in the video is on the real robot. All other numbers come from simulation, and the 2&nbsp;cm error on hardware is an observation that we have not yet logged systematically.</div>
+
+      </div>
 
       <div class="post-footer">Built on Graph-as-Policy (arXiv 2607.05369). Robot: VR-H5-D with Toolkep tools. Simulator: MuJoCo with the robot's own arm controller. Questions or ideas? <a href="mailto:minh.vn@vinuni.edu.vn">Reach out</a>.</div>
     </div>

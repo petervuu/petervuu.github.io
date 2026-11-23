@@ -708,3 +708,109 @@ h3 a:hover {
   font-size: 0.9em;
   color: var(--muted);
 }
+
+/**************************************************/
+/* Project-page layout for posts: centered title block, link buttons,
+   wide video, key numbers, then a centered reading column. */
+
+.post-hero {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+.post-hero h1 {
+  max-width: 22em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-hero .post-lead {
+  max-width: 40em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-authors {
+  margin-top: 1.2em;
+  font-size: 1.1em;
+  color: var(--text);
+}
+
+.post-affil {
+  color: var(--muted);
+  font-size: 0.95em;
+}
+
+.post-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6em;
+  margin-top: 1.4em;
+}
+
+.post-buttons a {
+  padding: 0.35em 1.1em;
+  border: 1px solid var(--border);
+  border-radius: 2em;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.post-buttons a:hover {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+/* Row of key numbers under the video. */
+.post-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
+  gap: 0.8em;
+  margin: 1.5em 0 1em;
+}
+
+.post-stats div {
+  padding: 0.9em 0.8em;
+  border: 1px solid var(--border);
+  border-radius: 0.5em;
+  background-color: var(--surface);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9em;
+  line-height: 1.4em;
+}
+
+.post-stats b {
+  display: block;
+  font-size: 1.7em;
+  line-height: 1.3em;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Reading column: narrower than the video so lines stay short. */
+.post-body {
+  max-width: 44em;
+  margin: 0 auto;
+}
+
+.post-body h2 {
+  text-align: center;
+  margin-top: 2.6em;
+  padding-top: 1.6em;
+  border-top: 1px solid var(--border);
+}
+
+/* Charts sit in a card. */
+.post-card {
+  padding: 1.2em 1.2em 0.8em;
+  border: 1px solid var(--border);
+  border-radius: 0.5em;
+  background-color: var(--surface);
+}
+
+.post-body figcaption {
+  text-align: center;
+}
+
