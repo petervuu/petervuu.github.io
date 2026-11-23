@@ -833,3 +833,15 @@ h3 a:hover {
   fill: var(--muted);
 }
 
+/**************************************************/
+/* Tutorial notes tab on the homepage (same look as publications). */
+
+.tnote {
+  margin-bottom: 0.5em;
+}
+
+.tnote p {
+  font-size: 1em;
+  line-height: 1.5em;
+  color: var(--text-secondary);
+}
