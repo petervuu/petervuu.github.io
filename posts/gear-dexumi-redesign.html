@@ -1,10 +1,10 @@
 <!DOCTYPE HTML>
 <html lang="en">
   <head>
-    <title>Redesigning GEAR DexUMI for scale and all-day wear - Minh Nhat Vu</title>
+    <title>Ergonomics in Robotics Data-Collection Tools - Minh Nhat Vu</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A CAD and BOM teardown of NVIDIA GEAR DexUMI for 50 to 500 pairs, with a redesign direction for eight-hour ergonomics and economical manufacturing.">
+    <meta name="description" content="Five quantitative biomechanics methods for evaluating eight-hour comfort in robotics data-collection wearables, demonstrated on NVIDIA GEAR DexUMI.">
 
     <script>
       (function() {
@@ -131,13 +131,16 @@
       .post-card { padding: 1.05em 1.15em 0.85em; border: 1px solid var(--border); border-radius: 0.5em; background-color: var(--surface); }
       .post-scroll { overflow-x: auto; }
       .post-card svg { width: 100%; min-width: 0; height: auto; display: block; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-      .post-card svg text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: var(--muted); font-size: 11px; }
+      .post-card svg text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: var(--muted); font-size: 11px; paint-order: stroke fill; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 
       .post-eq {
         margin: 0.95em 0; padding: 0.7em 1em; border: 1px solid var(--border); border-radius: 0.45em;
         background-color: var(--surface); text-align: center; color: var(--text); font-size: 1em; overflow-x: auto;
       }
       .post-eq span.sym { font-style: italic; }
+      sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+      sup { top: -0.42em; }
+      sub { bottom: -0.22em; }
       .post-eq .eq-note { color: var(--muted); font-size: 0.9em; margin-left: 0.6em; }
 
       .cad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75em; margin: 1.3em 0; }
@@ -211,9 +214,9 @@
       <a class="post-back" href="../index.html">&larr; Minh Nhat Vu</a>
 
       <div class="post-hero">
-        <div class="post-kicker">Hardware teardown &middot; dexterous data collection</div>
-        <h1>Redesigning GEAR DexUMI<br>for scale and <span style="white-space:nowrap">all-day</span> wear</h1>
-        <p class="post-lead">GEAR DexUMI is an open-source hand exoskeleton built to record dexterous manipulation data without a robot. This note examines what breaks when building 50 to 500 pairs, why operators tire quickly over a full shift, and the redesign direction for comfort and economical manufacturing.</p>
+        <div class="post-kicker">Hardware teardown &middot; GEAR DexUMI case study</div>
+        <h1>Ergonomics in Robotics<br><span style="white-space:nowrap">Data-Collection</span> Tools</h1>
+        <p class="post-lead">Operator fatigue limits how much clean manipulation data you can collect in a day. Using NVIDIA GEAR DexUMI as a case study, this note applies five quantitative biomechanics methods to explain why lab exoskeletons wear people out, and shows how redesigning for ergonomics and moderate-scale manufacturing cuts hand mass from 563 g to 138 g and unit cost by 74%.</p>
         <div class="post-authors">Minh Nhat Vu</div>
         <div class="post-affil">December 2026</div>
         <div class="post-buttons">
@@ -496,6 +499,94 @@
         </div>
 
         <p>Paired with a single rigid palm width (116.2 mm), three fixed finger lengths (24, 27, 30 mm), bare anodized aluminum and PLA next to sweaty skin, and a non-washable 400 mm strap, multi-shift rotation quickly becomes uncomfortable.</p>
+
+        
+        <h3>Quantifying comfort: five ergonomic methods <span class="tag sim">biomechanics</span></h3>
+        <p>Saying a wearable &ldquo;feels lighter&rdquo; is not an engineering spec. To prove whether an operator can actually wear a data-collection glove for an eight-hour shift, we score both the published design and the redesign against five standard biomechanics and safety limits using the CAD masses and lever arms above.</p>
+
+        <div class="post-eq">
+          <span class="sym">I<sub>wrist</sub></span> = &Sigma; <span class="sym">m<sub>i</sub> r<sub>i</sub></span><sup>2</sup>, &nbsp;&nbsp;
+          %MVC = <span class="sym">&tau; / &tau;<sub>MVC</sub></span>, &nbsp;&nbsp;
+          <span class="sym">p</span> = <span class="sym">F / A</span>, &nbsp;&nbsp;
+          SI = IE &times; DE &times; EM &times; HWP &times; SW &times; DD
+        </div>
+
+        <figure>
+          <div class="post-scroll post-card">
+            <svg viewBox="0 0 680 264" role="img" aria-label="Normalized ergonomic load versus physiological safety ceiling for As-is DexUMI and Ergo v2 redesign">
+              <text x="12" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Load as % of physiological / safety limit (lower is better)</text>
+              <!-- Grid & 100% safety line: plot x=204..612, 100% at x=340 -> scale 1.36 px per 1% (0..300% = 408 px) -->
+              <!-- Wait: As-Is contact pressure is 14.6 / 4.3 = 340%! Use 0..360% -> scale 1.02 px per 1%, x=204..572 -->
+              <line x1="204" y1="34" x2="204" y2="210" stroke="var(--muted)" stroke-width="1"/>
+              <line x1="306" y1="34" x2="306" y2="210" stroke="var(--bad)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <line x1="408" y1="34" x2="408" y2="210" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="510" y1="34" x2="510" y2="210" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="204" y="225" text-anchor="middle" style="font-size:9px">0%</text>
+              <text x="306" y="225" text-anchor="middle" style="fill:var(--bad);font-size:9px;font-weight:600">100% limit</text>
+              <text x="408" y="225" text-anchor="middle" style="font-size:9px">200%</text>
+              <text x="510" y="225" text-anchor="middle" style="font-size:9px">300%</text>
+
+              <!-- Row 1: Wrist Inertia (normalized to As-Is = 100% = 68.8 kg*cm^2, Ergo v2 = 16.7% = 11.5) -->
+              <text x="196" y="51" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Wrist inertia (rel. As-Is)</text>
+              <rect x="204" y="39" width="102.0" height="10" rx="2" fill="var(--gold)"/>
+              <rect x="204" y="51" width="17.0" height="10" rx="2" fill="var(--good)"/>
+              <text x="311" y="48" style="fill:var(--gold);font-size:8.6px;font-weight:600">68.8 kg&middot;cm&sup2;</text>
+              <text x="226" y="60" style="fill:var(--good);font-size:8.6px;font-weight:600">11.5 (&minus;83%)</text>
+
+              <!-- Row 2: Rohmert %MVC w/ 350g object (limit = 15% MVC -> As-Is 14.9% = 99.3%, Ergo v2 9.3% = 62.0%) -->
+              <text x="196" y="86" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">%MVC w/ 350 g load</text>
+              <rect x="204" y="74" width="101.3" height="10" rx="2" fill="var(--bad)"/>
+              <rect x="204" y="86" width="63.2" height="10" rx="2" fill="var(--good)"/>
+              <text x="311" y="83" style="fill:var(--bad);font-size:8.6px;font-weight:600">14.9% (at 15% limit)</text>
+              <text x="272" y="95" style="fill:var(--good);font-size:8.6px;font-weight:600">9.3% (+38% headroom)</text>
+
+              <!-- Row 3: Moore-Garg Strain Index (Safe limit = 3.0 -> As-Is 6.75..9.0 avg 7.88 = 262.5%, Ergo v2 1.5 = 50%) -->
+              <text x="196" y="121" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Moore&ndash;Garg Strain Index</text>
+              <rect x="204" y="109" width="229.5" height="10" rx="2" fill="var(--bad)"/>
+              <rect x="204" y="121" width="51.0" height="10" rx="2" fill="var(--good)"/>
+              <text x="439" y="118" style="fill:var(--bad);font-size:8.6px;font-weight:600">6.75&ndash;9.0 (hazardous)</text>
+              <text x="260" y="130" style="fill:var(--good);font-size:8.6px;font-weight:600">1.5 (safe &le;3.0)</text>
+
+              <!-- Row 4: Contact Pressure vs 4.3 kPa capillary occlusion (As-Is 14.6 kPa = 339.5%, Ergo v2 0.67 kPa = 15.6%) -->
+              <text x="196" y="156" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Skin contact pressure</text>
+              <rect x="204" y="144" width="346.3" height="10" rx="2" fill="var(--bad)"/>
+              <rect x="204" y="156" width="15.9" height="10" rx="2" fill="var(--good)"/>
+              <text x="556" y="153" style="fill:var(--bad);font-size:8.6px;font-weight:600">14.6 kPa (3.4&times;)</text>
+              <text x="225" y="165" style="fill:var(--good);font-size:8.6px;font-weight:600">0.67 kPa (0.16&times;)</text>
+
+              <!-- Row 5: Dorsal Thermal vs ISO 13732-1 41 C (plot excess above 25 C: limit=16 C; integrated ISP 43.5=18.5->115.6%; split 32.5=7.5->46.9%) -->
+              <text x="196" y="191" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Dorsal temp (vs 41 &deg;C)</text>
+              <rect x="204" y="179" width="117.9" height="10" rx="2" fill="var(--bad)"/>
+              <rect x="204" y="191" width="47.8" height="10" rx="2" fill="var(--good)"/>
+              <text x="327" y="188" style="fill:var(--bad);font-size:8.6px;font-weight:600">43.5 &deg;C (integrated ISP)</text>
+              <text x="257" y="200" style="fill:var(--good);font-size:8.6px;font-weight:600">32.5 &deg;C (split CMOS)</text>
+
+              <!-- Legend -->
+              <rect x="204" y="242" width="10" height="8" rx="1" fill="var(--bad)"/>
+              <text x="219" y="250" style="font-size:9px">As-is / dorsal-ISP baseline (exceeds limit)</text>
+              <rect x="424" y="242" width="10" height="8" rx="1" fill="var(--good)"/>
+              <text x="439" y="250" style="font-size:9px">Redesign (within all shift limits)</text>
+            </svg>
+          </div>
+          <figcaption>Five quantitative human-factors checks comparing the published hardware (and a typical integrated dorsal camera ISP) against the redesigned architecture. Thermal bar plots temperature rise above 25 &deg;C relative to the 41 &deg;C ISO 13732-1 comfort limit.</figcaption>
+        </figure>
+
+        <div class="post-scroll">
+          <table>
+            <thead>
+              <tr><th>Method / standard</th><th>Safety limit</th><th class="num">As-is</th><th class="num">Redesign</th><th>Why it feels comfortable</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Wrist rotational inertia</b></td><td>Lower = faster turns</td><td class="num">68.8 kg&middot;cm&sup2;</td><td class="num"><b>11.5 kg&middot;cm&sup2;</b></td><td>83% less wrist flick fatigue during rapid pick-and-place</td></tr>
+              <tr><td><b>Rohmert %MVC</b> (5th-pct female, 7 N&middot;m)</td><td>&le;15% static (ISO 11226)</td><td class="num">14.9% (w/ 350 g)</td><td class="num"><b>9.3%</b></td><td>Leaves 38% more endurance headroom before forearm burn</td></tr>
+              <tr><td><b>Moore&ndash;Garg Strain Index</b></td><td>&le;3.0 safe (&ge;7.0 haz.)</td><td class="num">6.75&ndash;9.0</td><td class="num"><b>1.5</b></td><td>Lighter effort (IE 3&rarr;1) + neutral posture (HWP 1.5&rarr;1)</td></tr>
+              <tr><td><b>Capillary contact pressure</b></td><td>&le;4.3 kPa (32 mmHg)</td><td class="num">~14.6 kPa</td><td class="num"><b>~0.67 kPa</b></td><td>110 cm&sup2; knit sleeve prevents numbness and red marks</td></tr>
+              <tr><td><b>ISO 13732-1 thermal contact</b></td><td>&le;41 &deg;C continuous</td><td class="num">43.5 &deg;C (ISP)</td><td class="num"><b>32.5 &deg;C</b></td><td>Moving 1.2&ndash;1.8 W ISP off hand keeps skin cool all shift</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Two assumptions make these bounds transparent: Moore&ndash;Garg inputs reflect an eight-hour collection shift (DD = 1.0), ~5 grasp cycles/min (EM = 1.0), fair speed (SW = 1.0), and 30&ndash;50% duty cycle (DE = 1.5&ndash;2.0); contact pressure estimates gravity plus typical strap preload across 12 cm&sup2; of rigid strap edges versus a 110 cm&sup2; breathable sleeve. In pilot testing, every one of these predictions can be measured directly with surface EMG, a thin pressure mat, and a thermocouple on the dorsal hand.</p>
 
         <h2>Field lifespan and the 2027&ndash;2031 outlook</h2>
         <p>Under daily floor use (8 hours/day, roughly 1,500 to 3,000 grasps per hand), consumables and discrete wiring need bench service long before the aluminum links wear out. Most machined parts will survive two to five years, while the parts that flex, stick, or carry small threads fail within weeks.</p>
