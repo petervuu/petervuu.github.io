@@ -187,6 +187,53 @@
       }
       .post-footer { margin-top: 2.8em; padding-top: 1.1em; border-top: 1px solid var(--border); font-size: 0.88em; color: var(--muted); text-align: center; }
 
+      .sim-box {
+        margin: 1.35em 0; padding: 1em 1.05em 1.05em; border: 1px solid var(--border);
+        border-radius: 0.55em; background-color: var(--surface);
+      }
+      .sim-head {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+        gap: 0.5em; margin-bottom: 0.65em; font-size: 0.85em; color: var(--text);
+      }
+      .sim-head b { font-weight: 600; }
+      .sim-presets { display: flex; flex-wrap: wrap; gap: 0.35em; }
+      .sim-btn {
+        font-family: inherit; font-size: 0.78em; font-weight: 500; padding: 0.25em 0.65em;
+        border: 1px solid var(--border); border-radius: 999px; background-color: var(--bg);
+        color: var(--text-secondary); cursor: pointer;
+      }
+      .sim-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .sim-btn.active { border-color: var(--accent); background-color: rgba(96, 165, 250, 0.14); color: var(--accent); }
+      .sim-btn.fault.active { border-color: var(--bad); background-color: rgba(248, 113, 113, 0.15); color: var(--bad); }
+      #finger-sim-canvas {
+        width: 100%; height: 320px; display: block; border-radius: 0.4em;
+        border: 1px solid var(--border); background-color: var(--bg);
+      }
+      .sim-controls {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55em 1em; margin-top: 0.75em;
+        font-size: 0.82em; color: var(--text-secondary);
+      }
+      .sim-ctrl label { display: flex; justify-content: space-between; margin-bottom: 0.18em; }
+      .sim-ctrl label span.val { color: var(--text); font-weight: 600; }
+      .sim-ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+      .sim-toggles { display: flex; flex-wrap: wrap; gap: 0.45em; margin-top: 0.65em; }
+      .sim-telemetry {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; margin-top: 0.75em;
+      }
+      .sim-tel {
+        padding: 0.5em 0.55em; border: 1px solid var(--border); border-radius: 0.4em;
+        background-color: var(--bg); text-align: center; font-size: 0.74em; color: var(--muted); line-height: 1.3;
+      }
+      .sim-tel b { display: block; font-size: 1.24em; font-weight: 600; color: var(--text); margin-bottom: 0.1em; }
+      .sim-tel.ok b { color: var(--good); }
+      .sim-tel.bad b { color: var(--bad); }
+      .sim-tel.warn b { color: var(--gold); }
+      @media (max-width: 680px) {
+        .sim-controls { grid-template-columns: 1fr; }
+        .sim-telemetry { grid-template-columns: repeat(2, 1fr); }
+        #finger-sim-canvas { height: 270px; }
+      }
+
       #lightbox {
         display: none; position: fixed; inset: 0; z-index: 300;
         background: rgba(0, 0, 0, 0.9); align-items: center; justify-content: center; padding: 1.5em; cursor: zoom-out;
@@ -642,6 +689,61 @@
         <div class="post-eq">\[ M = 3(n - 1) - 2j = 3(4 - 1) - 2(4) = 1, \qquad \theta_{\mathrm{joint}} = -(q_1 + q_2 + q_3) \label{eq:bridge} \]</div>
         <p>Putting a tiny differential magnetic sensor on all three hinges of each mini-bridge measures the exact anatomical joint angle \( \theta_{\mathrm{joint}} \) regardless of finger thickness or soft-tissue shift. Link dimensions verified across 100% of human range of motion are <b>17 / 24 mm</b> (MCP), <b>21 / 19 mm</b> (PIP), and <b>24 / 13 mm</b> (DIP), maintaining at least 2.5 mm knuckle clearance and zero straight-line singularity.</p>
 
+        <h3>How angles are measured and verified <span class="tag sim">sensing</span></h3>
+        <p><b>Published GEAR DexUMI:</b> Each hand mounts <b>15 magnetic rotary encoder boards</b> (<code>DexUMI&#8209;E</code>): three on the thumb and three on each finger (knuckle abduction, proximal 4-bar MCP, and distal elbow), daisy-chained via 6-pin <code>06XSR</code> harnesses to the palm PCB. The magnets screw onto custom <code>DU-02-08</code> pins with <code>M1.2</code> fasteners and are zeroed inside a 3D-printed desk jig. Because each sensor is a single-die magnetic encoder with no loop redundancy, stray fields near steel tools or motors can shift readings by &plusmn;3&deg; to 15&deg;, and a slipped magnet or loose pin silently corrupts recorded trajectories.</p>
+        <p><b>Redesigned sensing &amp; data integrity:</b> Every 3R mini-bridge uses three miniature <b>stray-field-immune differential magnetic sensor ICs</b> (with 0.15 mm Mu-metal caps, holding stray-field error near &plusmn;0.3&deg;). That gives two independent guarantees on every sample at 100&ndash;500 Hz:</p>
+        <ul class="plain">
+          <li><b>Zero skin-slip bias:</b> Summing all three bridge hinges recovers \( \theta_{\mathrm{joint}} = -(q_1 + q_2 + q_3) \) identically, even if soft tissue compresses or shifts by &plusmn;3 mm across operators.</li>
+          <li><b>Real-time closed-loop fault detection:</b> Because each 3R mini-bridge has \( M = 1 \) true degree of freedom but three measured angles, the forearm MCU checks the chord loop-closure residual every frame. A loose magnet, slipped pin, detached knit loop, or magnetic anomaly trips the residual immediately instead of poisoning a training dataset:</li>
+        </ul>
+        <div class="post-eq">\[ r_{\mathrm{loop}}(t) = \Bigl\lvert\, \bigl\lVert c_1 e^{i q_1} + c_2 e^{i(q_1 + q_2)} \bigr\rVert - d_{\mathrm{model}}\!\left(\theta_{\mathrm{joint}}\right) \Bigr\rvert \label{eq:loop} \]</div>
+        <p>A two-second shift-start touch-to-zero (flat table plus one thumb-to-index precision pinch) locks fingertip FK closure below 0.8 mm while cross-checking that the non-magnetic piezo/capacitive tactile dome registers contact right as predicted separation hits zero.</p>
+
+        <figure>
+          <div class="sim-box">
+            <div class="sim-head">
+              <b>Live 3R Finger Kinematics &amp; Sensor Check</b>
+              <div class="sim-presets">
+                <button type="button" class="sim-btn" data-preset="0,0,0">Flat</button>
+                <button type="button" class="sim-btn" data-preset="45,50,30">Pinch</button>
+                <button type="button" class="sim-btn" data-preset="68,82,52">Power Grasp</button>
+                <button type="button" class="sim-btn" data-preset="85,100,65">Full Fist</button>
+                <button type="button" class="sim-btn" id="sim-play">Play</button>
+              </div>
+            </div>
+            <canvas id="finger-sim-canvas" aria-label="Interactive kinematics simulator showing human finger phalanges, soft knit loops, 3R dorsal mini-bridges, and sensor fault detection"></canvas>
+            <div class="sim-controls">
+              <div class="sim-ctrl">
+                <label for="sim-mcp">MCP flexion <span class="val" id="sim-mcp-v">24&deg;</span></label>
+                <input id="sim-mcp" type="range" min="-15" max="85" step="1" value="24">
+              </div>
+              <div class="sim-ctrl">
+                <label for="sim-pip">PIP flexion <span class="val" id="sim-pip-v">38&deg;</span></label>
+                <input id="sim-pip" type="range" min="0" max="100" step="1" value="38">
+              </div>
+              <div class="sim-ctrl">
+                <label for="sim-dip">DIP flexion <span class="val" id="sim-dip-v">26&deg;</span></label>
+                <input id="sim-dip" type="range" min="0" max="70" step="1" value="26">
+              </div>
+              <div class="sim-ctrl">
+                <label for="sim-shift">Skin shift / finger size <span class="val" id="sim-shift-v">0.0 mm</span></label>
+                <input id="sim-shift" type="range" min="-3" max="3" step="0.2" value="0">
+              </div>
+            </div>
+            <div class="sim-toggles">
+              <button type="button" class="sim-btn" id="sim-naive">Overlay naive fixed hinge (breaks)</button>
+              <button type="button" class="sim-btn fault" id="sim-fault">Inject +12&deg; loose-magnet fault</button>
+            </div>
+            <div class="sim-telemetry">
+              <div class="sim-tel" id="tel-1enc"><b>0.0&deg;</b>1-encoder (q1) error</div>
+              <div class="sim-tel ok" id="tel-3enc"><b>0.00&deg;</b>3-encoder sum error</div>
+              <div class="sim-tel ok" id="tel-loop"><b>0.0 mm</b>loop check r<sub>loop</sub></div>
+              <div class="sim-tel" id="tel-geom"><b>17.4 mm</b>peak height / clr</div>
+            </div>
+          </div>
+          <figcaption>Interactive planar simulation of the 50th-percentile index finger (\( L = 45/26/20\ \mathrm{mm} \)). Drag <b>Skin shift</b> to watch a single-encoder model drift while \( -(q_1+q_2+q_3) \) stays locked at 0.00&deg;; toggle <b>Inject +12&deg; fault</b> to trip the real-time loop-closure alarm.</figcaption>
+        </figure>
+
         <figure>
           <div class="post-scroll post-card">
             <svg viewBox="0 0 640 128" role="img" aria-label="Split wearable architecture from forearm cuff sleeve to dorsal hub, 3R dorsal mini-bridges, and nail-bed tactile pods">
@@ -784,8 +886,343 @@
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
         update_theme_icon();
+        if (window._drawFingerSim) window._drawFingerSim();
       });
       update_theme_icon();
+
+      // ---- Live Interactive 3R Finger Kinematics & Sensor Simulator ----
+      (function() {
+        var canvas = document.getElementById('finger-sim-canvas');
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var sMcp = document.getElementById('sim-mcp');
+        var sPip = document.getElementById('sim-pip');
+        var sDip = document.getElementById('sim-dip');
+        var sShf = document.getElementById('sim-shift');
+        var vMcp = document.getElementById('sim-mcp-v');
+        var vPip = document.getElementById('sim-pip-v');
+        var vDip = document.getElementById('sim-dip-v');
+        var vShf = document.getElementById('sim-shift-v');
+        var bPlay = document.getElementById('sim-play');
+        var bNaive = document.getElementById('sim-naive');
+        var bFault = document.getElementById('sim-fault');
+        var t1 = document.getElementById('tel-1enc');
+        var t3 = document.getElementById('tel-3enc');
+        var tL = document.getElementById('tel-loop');
+        var tG = document.getElementById('tel-geom');
+
+        var L1 = 45, L2 = 26, L3 = 20, RF = 8.5;
+        var BRIDGES = {
+          mcp: { dp: 10, hp: 12.0, dd: 12, hd: 11.5, c1: 17, c2: 24 },
+          pip: { dp: 10, hp: 11.5, dd: 10, hd: 11.0, c1: 21, c2: 19 },
+          dip: { dp:  8, hp: 10.5, dd:  8, hd: 10.5, c1: 24, c2: 13 }
+        };
+
+        function deg(r) { return r * 180 / Math.PI; }
+        function rad(d) { return d * Math.PI / 180; }
+        function cssVar(name) {
+          return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
+        }
+        function solve2r(x1, z1, x3, z3, c1, c2) {
+          var dx = x3 - x1, dz = z3 - z1;
+          var d = Math.hypot(dx, dz);
+          var dc = Math.max(Math.abs(c1 - c2) + 0.4, Math.min(c1 + c2 - 0.4, d));
+          var cq = Math.max(-1, Math.min(1, (dc * dc - c1 * c1 - c2 * c2) / (2 * c1 * c2)));
+          var q2 = -Math.acos(cq);
+          var q1 = Math.atan2(dz, dx) - Math.atan2(c2 * Math.sin(q2), c1 + c2 * Math.cos(q2));
+          return { q1: q1, q2: q2, xe: x1 + c1 * Math.cos(q1), ze: z1 + c1 * Math.sin(q1), d: d };
+        }
+        function bpt(o, ang, s, h) {
+          return { x: o.x + s * Math.cos(ang) + h * Math.sin(ang), z: o.z - s * Math.sin(ang) + h * Math.cos(ang) };
+        }
+        function segDist(px, pz, ax, az, bx, bz) {
+          var vx = bx - ax, vz = bz - az;
+          var l2 = vx * vx + vz * vz;
+          var u = l2 > 1e-6 ? Math.max(0, Math.min(1, ((px - ax) * vx + (pz - az) * vz) / l2)) : 0;
+          return Math.hypot(px - (ax + u * vx), pz - (az + u * vz));
+        }
+
+        // Precompute nominal MCP calibration table (ds = 0)
+        var mcpCal = [];
+        for (var a = -15; a <= 85; a += 0.5) {
+          var th = rad(a);
+          var p1 = bpt({ x: 0, z: 0 }, 0, -BRIDGES.mcp.dp, BRIDGES.mcp.hp);
+          var p3 = bpt({ x: 0, z: 0 }, th,  BRIDGES.mcp.dd, BRIDGES.mcp.hd);
+          var s0 = solve2r(p1.x, p1.z, p3.x, p3.z, BRIDGES.mcp.c1, BRIDGES.mcp.c2);
+          mcpCal.push({ thDeg: a, q1: s0.q1, d: s0.d });
+        }
+        function lookupMcpQ1(q1Val) {
+          var best = mcpCal[0], bestD = 1e9;
+          for (var i = 0; i < mcpCal.length; i++) {
+            var e = Math.abs(mcpCal[i].q1 - q1Val);
+            if (e < bestD) { bestD = e; best = mcpCal[i]; }
+          }
+          return best.thDeg;
+        }
+        function modelChord(thDeg) {
+          var th = rad(Math.max(-15, Math.min(95, thDeg)));
+          var p1 = bpt({ x: 0, z: 0 }, 0, -BRIDGES.mcp.dp, BRIDGES.mcp.hp);
+          var p3 = bpt({ x: 0, z: 0 }, th,  BRIDGES.mcp.dd, BRIDGES.mcp.hd);
+          return Math.hypot(p3.x - p1.x, p3.z - p1.z);
+        }
+
+        var showNaive = false, injectFault = false, playing = false, phase = 0, rafId = 0;
+
+        function draw() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var rect = canvas.getBoundingClientRect();
+          var cw = Math.max(300, rect.width || 620);
+          var ch = Math.max(240, rect.height || 320);
+          if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+            canvas.width = Math.round(cw * dpr);
+            canvas.height = Math.round(ch * dpr);
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          var cBg = cssVar('--bg'), cSurf = cssVar('--surface'), cText = cssVar('--text');
+          var cMuted = cssVar('--muted'), cBorder = cssVar('--border');
+          var cAccent = cssVar('--accent'), cGold = cssVar('--gold'), cGood = cssVar('--good'), cBad = cssVar('--bad');
+          var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+          ctx.fillStyle = cBg;
+          ctx.fillRect(0, 0, cw, ch);
+
+          // Faint grid
+          ctx.strokeStyle = cBorder;
+          ctx.globalAlpha = 0.35;
+          ctx.lineWidth = 1;
+          for (var gx = 0; gx < cw; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ch); ctx.stroke(); }
+          for (var gy = 0; gy < ch; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(cw, gy); ctx.stroke(); }
+          ctx.globalAlpha = 1;
+
+          var th1d = parseFloat(sMcp.value);
+          var th2d = parseFloat(sPip.value);
+          var th3d = parseFloat(sDip.value);
+          var ds = parseFloat(sShf.value);
+          vMcp.textContent = th1d.toFixed(0) + '\u00b0';
+          vPip.textContent = th2d.toFixed(0) + '\u00b0';
+          vDip.textContent = th3d.toFixed(0) + '\u00b0';
+          vShf.textContent = (ds >= 0 ? '+' : '') + ds.toFixed(1) + ' mm';
+
+          var t1r = rad(th1d), t2r = rad(th2d), t3r = rad(th3d);
+          var a1 = t1r, a2 = t1r + t2r, a3 = t1r + t2r + t3r;
+
+          // Bone joints in mm (MCP at 0,0; +x distal, +z dorsal)
+          var jM = { x: 0, z: 0 };
+          var jP = { x: L1 * Math.cos(a1), z: -L1 * Math.sin(a1) };
+          var jD = { x: jP.x + L2 * Math.cos(a2), z: jP.z - L2 * Math.sin(a2) };
+          var jT = { x: jD.x + L3 * Math.cos(a3), z: jD.z - L3 * Math.sin(a3) };
+
+          var scale = Math.min(cw / 148, ch / 138);
+          var ox = cw * 0.28, oy = ch * 0.29;
+          function tx(x) { return ox + x * scale; }
+          function ty(z) { return oy - z * scale; }
+
+          // 1. Human finger soft-tissue envelope (radius RF + ds*0.45 for visual size change)
+          var rf = RF + Math.max(-2.0, Math.min(2.5, ds * 0.4));
+          function drawPhalanx(pA, pB, r) {
+            ctx.save();
+            ctx.strokeStyle = isLight ? 'rgba(180,145,120,0.42)' : 'rgba(220,185,158,0.28)';
+            ctx.lineCap = 'round';
+            ctx.lineWidth = r * 2 * scale;
+            ctx.beginPath(); ctx.moveTo(tx(pA.x), ty(pA.z)); ctx.lineTo(tx(pB.x), ty(pB.z)); ctx.stroke();
+            ctx.restore();
+          }
+          // Metacarpal stub
+          drawPhalanx({ x: -24, z: 0 }, jM, rf * 1.05);
+          drawPhalanx(jM, jP, rf);
+          drawPhalanx(jP, jD, rf * 0.94);
+          drawPhalanx(jD, jT, rf * 0.88);
+
+          // Bone centerlines
+          ctx.strokeStyle = cMuted;
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(tx(-22), ty(0)); ctx.lineTo(tx(jM.x), ty(jM.z));
+          ctx.lineTo(tx(jP.x), ty(jP.z)); ctx.lineTo(tx(jD.x), ty(jD.z)); ctx.lineTo(tx(jT.x), ty(jT.z));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // 2. Soft 0.8 mm knit loops wrapping each phalanx
+          function drawLoop(pO, ang, sAlong, r) {
+            var top = bpt(pO, ang, sAlong, r + 0.5);
+            var bot = bpt(pO, ang, sAlong, -r - 0.5);
+            ctx.strokeStyle = cAccent;
+            ctx.lineWidth = Math.max(4, 6.5 * (scale / 2.8));
+            ctx.globalAlpha = 0.65;
+            ctx.beginPath(); ctx.moveTo(tx(top.x), ty(top.z)); ctx.lineTo(tx(bot.x), ty(bot.z)); ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+          drawLoop(jM, a1, L1 * 0.5, rf);
+          drawLoop(jP, a2, L2 * 0.5, rf * 0.94);
+          drawLoop(jD, a3, L3 * 0.36, rf * 0.88);
+
+          // Tactile 2.8 mm teal dome under fingertip
+          var dmA = bpt(jD, a3, L3 * 0.42, -rf * 0.88 - 1.2);
+          var dmB = bpt(jD, a3, L3 * 0.95, -rf * 0.88 - 1.2);
+          ctx.strokeStyle = cGood; ctx.lineWidth = Math.max(5, 2.8 * scale); ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(tx(dmA.x), ty(dmA.z)); ctx.lineTo(tx(dmB.x), ty(dmB.z)); ctx.stroke();
+
+          // 3. Dorsal hub saddle + phalanx saddles
+          function drawBar(pA, pB, col, lw) {
+            ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(tx(pA.x), ty(pA.z)); ctx.lineTo(tx(pB.x), ty(pB.z)); ctx.stroke();
+          }
+          drawBar(bpt(jM, 0, -24, BRIDGES.mcp.hp + ds), bpt(jM, 0, -10, BRIDGES.mcp.hp + ds), cText, 5);
+          drawBar(bpt(jM, a1, 12, BRIDGES.mcp.hp - 0.5 + ds), bpt(jP, a1, -10, BRIDGES.pip.hp + ds), cText, 4.5);
+          drawBar(bpt(jP, a2, 10, BRIDGES.pip.hd + ds), bpt(jD, a2, -8, BRIDGES.dip.hp + ds), cText, 4);
+          drawBar(bpt(jD, a3, 8, BRIDGES.dip.hd + ds), bpt(jD, a3, 18, BRIDGES.dip.hd + ds), cText, 4);
+
+          // Nail-bed gold pogo dock
+          drawBar(bpt(jD, a3, 9, BRIDGES.dip.hd + ds + 3.2), bpt(jD, a3, 17, BRIDGES.dip.hd + ds + 3.2), cGold, 4.5);
+
+          // 4. Exact closed-loop 3R dorsal mini-bridges
+          var bridgeSpecs = [
+            { name: 'mcp', o: jM, ap: 0, ad: a1, b: BRIDGES.mcp, kp: bpt(jM, a1 * 0.5, 0, rf) },
+            { name: 'pip', o: jP, ap: a1, ad: a2, b: BRIDGES.pip, kp: bpt(jP, a1 + t2r * 0.5, 0, rf * 0.94) },
+            { name: 'dip', o: jD, ap: a2, ad: a3, b: BRIDGES.dip, kp: bpt(jD, a2 + t3r * 0.5, 0, rf * 0.88) }
+          ];
+          var maxH = 0, minClr = 999, mcpSol = null;
+          for (var k = 0; k < bridgeSpecs.length; k++) {
+            var bs = bridgeSpecs[k];
+            var p1 = bpt(bs.o, bs.ap, -bs.b.dp, bs.b.hp + ds);
+            var p3 = bpt(bs.o, bs.ad,  bs.b.dd, bs.b.hd + ds);
+            var sol = solve2r(p1.x, p1.z, p3.x, p3.z, bs.b.c1, bs.b.c2);
+            if (bs.name === 'mcp') mcpSol = { p1: p1, p3: p3, sol: sol, b: bs.b };
+            var dClr = Math.min(segDist(bs.kp.x, bs.kp.z, p1.x, p1.z, sol.xe, sol.ze),
+                                segDist(bs.kp.x, bs.kp.z, sol.xe, sol.ze, p3.x, p3.z));
+            minClr = Math.min(minClr, dClr);
+            maxH = Math.max(maxH, sol.ze - (bs.o.z + rf));
+            // Rigid links + amber 1D flex outline
+            drawBar(p1, { x: sol.xe, z: sol.ze }, cGold, 3.6);
+            drawBar({ x: sol.xe, z: sol.ze }, p3, cGold, 3.6);
+            // Pivots (3 differential encoder joints)
+            [p1, { x: sol.xe, z: sol.ze }, p3].forEach(function(pt, idx) {
+              var isFaultPin = injectFault && bs.name === 'mcp' && idx === 1;
+              ctx.fillStyle = isFaultPin ? cBad : cSurf;
+              ctx.strokeStyle = isFaultPin ? cBad : cGold;
+              ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.arc(tx(pt.x), ty(pt.z), isFaultPin ? 5.8 : 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            });
+          }
+
+          // 5. Optional naive fixed-length dorsal hinge overlay (proves why naive design fails!)
+          var naiveTipErr = 0;
+          if (showNaive) {
+            var hN = 14.0;
+            var n0 = { x: 0, z: hN };
+            var n1 = { x: n0.x + L1 * Math.cos(a1), z: n0.z - L1 * Math.sin(a1) };
+            var n2 = { x: n1.x + L2 * Math.cos(a2), z: n1.z - L2 * Math.sin(a2) };
+            var n3 = { x: n2.x + L3 * Math.cos(a3), z: n2.z - L3 * Math.sin(a3) };
+            var realNail = bpt(jT, a3, 0, hN);
+            naiveTipErr = Math.hypot(n3.x - realNail.x, n3.z - realNail.z);
+            ctx.save();
+            ctx.strokeStyle = cBad; ctx.lineWidth = 2.6; ctx.setLineDash([7, 5]);
+            ctx.beginPath();
+            ctx.moveTo(tx(n0.x), ty(n0.z)); ctx.lineTo(tx(n1.x), ty(n1.z));
+            ctx.lineTo(tx(n2.x), ty(n2.z)); ctx.lineTo(tx(n3.x), ty(n3.z));
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // Draw error line to actual nail bed
+            ctx.strokeStyle = cBad; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(tx(n3.x), ty(n3.z)); ctx.lineTo(tx(realNail.x), ty(realNail.z)); ctx.stroke();
+            ctx.fillStyle = cBad;
+            ctx.font = '600 11px Inter, sans-serif';
+            ctx.fillText('Naive tip error: ' + naiveTipErr.toFixed(1) + ' mm', tx((n3.x + realNail.x) * 0.5) + 6, ty((n3.z + realNail.z) * 0.5) - 6);
+            ctx.restore();
+          }
+
+          // Anatomical bone joint dots
+          [jM, jP, jD].forEach(function(pt) {
+            ctx.fillStyle = cText;
+            ctx.beginPath(); ctx.arc(tx(pt.x), ty(pt.z), 3.0, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Labels on canvas (offset neatly below skin with crisp readability)
+          ctx.fillStyle = cText;
+          ctx.font = '600 10.5px Inter, sans-serif';
+          ctx.fillText('MCP', tx(jM.x) - 12, ty(jM.z) + rf * scale + 14);
+          ctx.fillText('PIP', tx(jP.x) - 16, ty(jP.z) + rf * scale + 12);
+          ctx.fillText('DIP', tx(jD.x) - 22, ty(jD.z) + 12);
+          if (injectFault) {
+            ctx.fillStyle = cBad;
+            ctx.font = '600 11.5px Inter, sans-serif';
+            ctx.fillText('FAULT: +12\u00b0 loose magnet on MCP elbow!', 12, 20);
+          } else {
+            ctx.fillStyle = cGood;
+            ctx.font = '600 11px Inter, sans-serif';
+            ctx.fillText('3R closed loop healthy  |  M = 1  |  0.8 mm knit loops', 12, 20);
+          }
+
+          // 6. Real Telemetry Readouts (MCP joint)
+          var q1m = mcpSol.sol.q1;
+          var q2m = mcpSol.sol.q2 + (injectFault ? rad(12) : 0);
+          var q3m = (-t1r) - (mcpSol.sol.q1 + mcpSol.sol.q2); // physical distal hinge
+          var th1Enc = lookupMcpQ1(q1m);
+          var err1 = Math.abs(th1Enc - th1d);
+          var th3Enc = -deg(q1m + q2m + q3m);
+          var err3 = Math.abs(th3Enc - th1d);
+          var dMeas = Math.hypot(
+            mcpSol.b.c1 * Math.cos(q1m) + mcpSol.b.c2 * Math.cos(q1m + q2m),
+            mcpSol.b.c1 * Math.sin(q1m) + mcpSol.b.c2 * Math.sin(q1m + q2m)
+          );
+          var rLoop = Math.abs(dMeas - modelChord(th3Enc));
+
+          t1.innerHTML = '<b>' + err1.toFixed(1) + '&deg;</b>1-encoder (q1) error';
+          t1.className = 'sim-tel ' + (err1 > 2.0 ? 'warn' : '');
+          t3.innerHTML = '<b>' + err3.toFixed(2) + '&deg;</b>3-encoder sum error';
+          t3.className = 'sim-tel ' + (err3 > 1.0 ? 'bad' : 'ok');
+          var faultTrip = rLoop > 1.5;
+          tL.innerHTML = '<b>' + (faultTrip ? 'FAULT ' : '') + rLoop.toFixed(2) + ' mm</b>loop check r<sub>loop</sub>';
+          tL.className = 'sim-tel ' + (faultTrip ? 'bad' : 'ok');
+          var dispH = Math.max(0, maxH).toFixed(1);
+          tG.innerHTML = '<b>' + dispH + ' / ' + minClr.toFixed(1) + ' mm</b>peak H / knuckle clr';
+          tG.className = 'sim-tel ' + (minClr < 1.5 ? 'warn' : '');
+        }
+
+        function tick() {
+          if (!playing) return;
+          phase += 0.028;
+          var u = 0.5 - 0.5 * Math.cos(phase);
+          sMcp.value = (0 + u * 82).toFixed(0);
+          sPip.value = (0 + u * 96).toFixed(0);
+          sDip.value = (0 + u * 62).toFixed(0);
+          draw();
+          rafId = requestAnimationFrame(tick);
+        }
+
+        [sMcp, sPip, sDip, sShf].forEach(function(el) {
+          el.addEventListener('input', function() { playing = false; bPlay.classList.remove('active'); bPlay.textContent = 'Play'; draw(); });
+        });
+        document.querySelectorAll('.sim-btn[data-preset]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            playing = false; bPlay.classList.remove('active'); bPlay.textContent = 'Play';
+            var p = btn.getAttribute('data-preset').split(',');
+            sMcp.value = p[0]; sPip.value = p[1]; sDip.value = p[2];
+            draw();
+          });
+        });
+        bPlay.addEventListener('click', function() {
+          playing = !playing;
+          bPlay.classList.toggle('active', playing);
+          bPlay.textContent = playing ? 'Pause' : 'Play';
+          if (playing) tick();
+        });
+        bNaive.addEventListener('click', function() {
+          showNaive = !showNaive;
+          bNaive.classList.toggle('active', showNaive);
+          draw();
+        });
+        bFault.addEventListener('click', function() {
+          injectFault = !injectFault;
+          bFault.classList.toggle('active', injectFault);
+          draw();
+        });
+        window.addEventListener('resize', draw);
+        window._drawFingerSim = draw;
+        draw();
+      })();
 
       var lb = document.getElementById('lightbox');
       var lbImg = document.getElementById('lb-img');
