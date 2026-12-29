@@ -26,6 +26,7 @@
     <!-- Math: write \( ... \) inline and \[ ... \] for display equations -->
     <script>window.MathJax = { tex: { tags: 'all' } };</script>
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
     <style>
       *, *::before, *::after { box-sizing: border-box; }
@@ -232,6 +233,21 @@
         .sim-controls { grid-template-columns: 1fr; }
         .sim-telemetry { grid-template-columns: repeat(2, 1fr); }
         #finger-sim-canvas { height: 270px; }
+      }
+
+      model-viewer.cad-3d {
+        width: 100%; height: 420px; display: block; border-radius: 0.4em;
+        border: 1px solid var(--border);
+        background: radial-gradient(circle at 50% 42%, var(--surface), var(--bg));
+        --poster-color: transparent;
+      }
+      .viewer3d-bar {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+        gap: 0.45em; margin-top: 0.65em;
+      }
+      .viewer3d-hint { font-size: 0.78em; color: var(--muted); }
+      @media (max-width: 680px) {
+        model-viewer.cad-3d { height: 300px; }
       }
 
       #lightbox {
@@ -744,6 +760,44 @@
           <figcaption>Interactive planar simulation of the 50th-percentile index finger (\( L = 45/26/20\ \mathrm{mm} \)). Drag <b>Skin shift</b> to watch a single-encoder model drift while \( -(q_1+q_2+q_3) \) stays locked at 0.00&deg;; toggle <b>Inject +12&deg; fault</b> to trip the real-time loop-closure alarm.</figcaption>
         </figure>
 
+        <figure id="viewer-3d">
+          <div class="sim-box">
+            <div class="sim-head">
+              <b>Interactive 3D Concept CAD</b>
+              <div class="sim-presets" role="group" aria-label="3D model selector">
+                <button type="button" class="sim-btn active" id="v3d-mode-hand" data-model="hand">Full Hand (351 solids)</button>
+                <button type="button" class="sim-btn" id="v3d-mode-finger" data-model="finger">Single Finger + Phantom</button>
+              </div>
+            </div>
+            <model-viewer
+              id="cad-viewer-3d"
+              class="cad-3d"
+              src="assets/gear-dexumi/ergo-hand-3d.glb"
+              poster="assets/gear-dexumi/fig_3d_side_by_side_iso.png"
+              alt="Interactive 3D CAD of the redesigned wearable hand exoskeleton"
+              camera-controls
+              touch-action="pan-y"
+              shadow-intensity="0.8"
+              exposure="1.05"
+              environment-image="neutral"
+              camera-orbit="38deg 62deg 112%"
+              min-camera-orbit="auto auto 35%"
+              max-camera-orbit="auto auto 220%">
+            </model-viewer>
+            <div class="viewer3d-bar">
+              <div class="sim-toggles" style="margin-top:0">
+                <button type="button" class="sim-btn" data-orbit="38deg 62deg 112%">Isometric</button>
+                <button type="button" class="sim-btn" data-orbit="0deg 8deg 118%">Dorsal Top</button>
+                <button type="button" class="sim-btn" data-orbit="90deg 84deg 112%">Radial Side</button>
+                <button type="button" class="sim-btn" id="v3d-reset">Reset</button>
+                <button type="button" class="sim-btn" id="v3d-rotate">Auto-rotate</button>
+              </div>
+              <span class="viewer3d-hint">Drag to orbit &middot; Scroll / pinch to zoom</span>
+            </div>
+          </div>
+          <figcaption>Concept kinematic 3D layout exported directly from Build123d (all outer hardware shells, dry POM bushings, 0.8 mm soft phalanx loops, and 3R mini-bridges). Switch to <b>Single Finger + Phantom</b> to inspect how the soft loops seat around the 50th-percentile finger model. <span class="tag hw">3D CAD</span></figcaption>
+        </figure>
+
         <figure>
           <div class="post-scroll post-card">
             <svg viewBox="0 0 640 128" role="img" aria-label="Split wearable architecture from forearm cuff sleeve to dorsal hub, 3R dorsal mini-bridges, and nail-bed tactile pods">
@@ -1222,6 +1276,61 @@
         window.addEventListener('resize', draw);
         window._drawFingerSim = draw;
         draw();
+      })();
+
+      // ---- Interactive 3D CAD Viewer Controls ----
+      (function() {
+        var mv = document.getElementById('cad-viewer-3d');
+        if (!mv) return;
+        var models = {
+          hand: {
+            src: 'assets/gear-dexumi/ergo-hand-3d.glb',
+            poster: 'assets/gear-dexumi/fig_3d_side_by_side_iso.png',
+            orbit: '38deg 62deg 112%'
+          },
+          finger: {
+            src: 'assets/gear-dexumi/ergo-finger-3d.glb',
+            poster: 'assets/gear-dexumi/fig_3d_finger_closeup.png',
+            orbit: '18deg 78deg 118%'
+          }
+        };
+        var activeModel = 'hand';
+        var bHand = document.getElementById('v3d-mode-hand');
+        var bFinger = document.getElementById('v3d-mode-finger');
+        var bReset = document.getElementById('v3d-reset');
+        var bRotate = document.getElementById('v3d-rotate');
+
+        function selectModel(key) {
+          if (!models[key]) return;
+          activeModel = key;
+          mv.setAttribute('poster', models[key].poster);
+          mv.setAttribute('src', models[key].src);
+          mv.cameraTarget = 'auto auto auto';
+          mv.cameraOrbit = models[key].orbit;
+          if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
+          bHand.classList.toggle('active', key === 'hand');
+          bFinger.classList.toggle('active', key === 'finger');
+        }
+        bHand.addEventListener('click', function() { selectModel('hand'); });
+        bFinger.addEventListener('click', function() { selectModel('finger'); });
+
+        document.querySelectorAll('#viewer-3d .sim-btn[data-orbit]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            mv.cameraTarget = 'auto auto auto';
+            mv.cameraOrbit = btn.getAttribute('data-orbit');
+          });
+        });
+        bReset.addEventListener('click', function() {
+          mv.cameraTarget = 'auto auto auto';
+          mv.cameraOrbit = models[activeModel].orbit;
+          if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
+        });
+        bRotate.addEventListener('click', function() {
+          var on = !mv.hasAttribute('auto-rotate');
+          if (on) mv.setAttribute('auto-rotate', '');
+          else mv.removeAttribute('auto-rotate');
+          bRotate.classList.toggle('active', on);
+        });
       })();
 
       var lb = document.getElementById('lightbox');
