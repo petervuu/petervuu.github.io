@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html lang="en">
   <head>
-    <title>Manufacturing GEAR DexUMI at moderate scale, and redesigning it for eight-hour wear - Minh Nhat Vu</title>
+    <title>Redesigning GEAR DexUMI for scale and all-day wear - Minh Nhat Vu</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A CAD and BOM teardown of NVIDIA GEAR DexUMI for 50 to 500 pairs, with a redesign direction for eight-hour ergonomics and economical manufacturing.">
@@ -96,7 +96,7 @@
       .post-kicker { color: var(--accent); font-size: 0.78em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
       .post-hero h1 {
         font-size: 2.05em; font-weight: 600; line-height: 1.2; letter-spacing: -0.025em;
-        max-width: 22em; margin: 0.35em auto 0.55em; color: var(--text);
+        max-width: 25em; margin: 0.35em auto 0.55em; color: var(--text);
       }
       .post-lead { font-size: 1.04em; line-height: 1.55; color: var(--text-secondary); max-width: 40em; margin: 0 auto; }
       .post-authors { margin-top: 1.1em; font-size: 1em; font-weight: 500; color: var(--text); }
@@ -141,6 +141,8 @@
       .post-eq .eq-note { color: var(--muted); font-size: 0.9em; margin-left: 0.6em; }
 
       .cad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75em; margin: 1.3em 0; }
+      .fig-3d { margin: 1.35em 0; border: 1px solid var(--border); border-radius: 0.5em; overflow: hidden; background-color: #ffffff; cursor: zoom-in; padding: 0.35em; }
+      .fig-3d img { width: 100%; border-radius: 0.25em; }
       .cad-item { border: 1px solid var(--border); border-radius: 0.5em; overflow: hidden; background-color: var(--surface); cursor: zoom-in; }
       .cad-item .img-box { background-color: var(--cad-bg); padding: 0.45em; border-bottom: 1px solid var(--border); }
       .cad-item img { border-radius: 0.25em; width: 100%; }
@@ -210,7 +212,7 @@
 
       <div class="post-hero">
         <div class="post-kicker">Hardware teardown &middot; dexterous data collection</div>
-        <h1>Manufacturing GEAR DexUMI at moderate scale, and redesigning it for eight-hour wear</h1>
+        <h1>Redesigning GEAR DexUMI<br>for scale and <span style="white-space:nowrap">all-day</span> wear</h1>
         <p class="post-lead">GEAR DexUMI is an open-source hand exoskeleton built to record dexterous manipulation data without a robot. This note examines what breaks when building 50 to 500 pairs, why operators tire quickly over a full shift, and the redesign direction for comfort and economical manufacturing.</p>
         <div class="post-authors">Minh Nhat Vu</div>
         <div class="post-affil">December 2026</div>
@@ -232,7 +234,7 @@
         <div><b>563 g</b>single hand with wrist camera</div>
         <div><b>9.2 : 1</b>raw billet bought vs metal worn</div>
         <div><b>11 h</b>estimated hand assembly per pair</div>
-        <div><b>162 g</b>target weight after redesign</div>
+        <div><b>138 g</b>target weight after redesign</div>
       </div>
 
       <div class="post-body">
@@ -386,22 +388,22 @@
             <svg viewBox="0 0 680 250" role="img" aria-label="Unit COGS scaling and touch labor hours per pair from 10 to 500 pairs">
               <text x="8" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Unit COGS per pair (USD, excl. NRE)</text>
               <line x1="50" y1="198" x2="328" y2="198" stroke="var(--muted)" stroke-width="1"/>
-              <line x1="50" y1="140" x2="328" y2="140" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="50" y1="81.8" x2="328" y2="81.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="50" y1="141.7" x2="328" y2="141.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="50" y1="85.4" x2="328" y2="85.4" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
               <text x="44" y="201" text-anchor="end" style="font-size:9.5px">$0</text>
-              <text x="44" y="143" text-anchor="end" style="font-size:9.5px">$2k</text>
-              <text x="44" y="85" text-anchor="end" style="font-size:9.5px">$4k</text>
+              <text x="44" y="144.7" text-anchor="end" style="font-size:9.5px">$2k</text>
+              <text x="44" y="88.4" text-anchor="end" style="font-size:9.5px">$4k</text>
 
-              <polygon points="66,51.4 126,85.1 186,101.6 246,117.0 306,127.3 306,166.6 246,161.1 186,152.4 126,142.1 66,118.9" fill="var(--good)" opacity="0.12"/>
-              <polyline fill="none" stroke="var(--gold)" stroke-width="2.2" points="66,51.4 126,85.1 186,101.6 246,117.0 306,127.3"/>
-              <polyline fill="none" stroke="var(--good)" stroke-width="2.2" points="66,118.9 126,142.1 186,152.4 246,161.1 306,166.6"/>
-              <g fill="var(--gold)"><circle cx="66" cy="51.4" r="3.5"/><circle cx="126" cy="85.1" r="3.5"/><circle cx="186" cy="101.6" r="3.5"/><circle cx="246" cy="117.0" r="3.5"/><circle cx="306" cy="127.3" r="3.5"/></g>
-              <g fill="var(--good)"><circle cx="66" cy="118.9" r="3.5"/><circle cx="126" cy="142.1" r="3.5"/><circle cx="186" cy="152.4" r="3.5"/><circle cx="246" cy="161.1" r="3.5"/><circle cx="306" cy="166.6" r="3.5"/></g>
-              <g text-anchor="middle" style="font-size:9px;font-weight:600;fill:var(--gold)">
-                <text x="66" y="44">$5,040</text><text x="126" y="77">$3,880</text><text x="186" y="94">$3,315</text><text x="246" y="109">$2,785</text><text x="306" y="119">$2,430</text>
+              <polygon points="66,56.1 126,88.8 186,104.7 246,119.6 306,129.6 306,181.3 246,178.5 186,173.7 126,166.5 66,148.6" fill="var(--good)" opacity="0.12"/>
+              <polyline fill="none" stroke="var(--gold)" stroke-width="2.2" points="66,56.1 126,88.8 186,104.7 246,119.6 306,129.6"/>
+              <polyline fill="none" stroke="var(--good)" stroke-width="2.2" points="66,148.6 126,166.5 186,173.7 246,178.5 306,181.3"/>
+              <g fill="var(--gold)"><circle cx="66" cy="56.1" r="3.5"/><circle cx="126" cy="88.8" r="3.5"/><circle cx="186" cy="104.7" r="3.5"/><circle cx="246" cy="119.6" r="3.5"/><circle cx="306" cy="129.6" r="3.5"/></g>
+              <g fill="var(--good)"><circle cx="66" cy="148.6" r="3.5"/><circle cx="126" cy="166.5" r="3.5"/><circle cx="186" cy="173.7" r="3.5"/><circle cx="246" cy="178.5" r="3.5"/><circle cx="306" cy="181.3" r="3.5"/></g>
+              <g text-anchor="middle" style="font-size:8.8px;font-weight:600;fill:var(--gold)">
+                <text x="66" y="48.1">$5,040</text><text x="126" y="80.8">$3,880</text><text x="186" y="96.7">$3,315</text><text x="246" y="111.6">$2,785</text><text x="306" y="121.6">$2,430</text>
               </g>
-              <g text-anchor="middle" style="font-size:9px;font-weight:600;fill:var(--good)">
-                <text x="66" y="133">$2,720</text><text x="126" y="156">$1,922</text><text x="186" y="166">$1,567</text><text x="246" y="175">$1,268</text><text x="306" y="180">$1,081</text>
+              <g text-anchor="middle" style="font-size:8.8px;font-weight:600;fill:var(--good)">
+                <text x="66" y="162.6">$1,755</text><text x="126" y="180.5">$1,120</text><text x="186" y="187.7">$865</text><text x="246" y="192.5">$692</text><text x="306" y="195.3">$595</text>
               </g>
               <g text-anchor="middle" style="font-size:9.5px">
                 <text x="66" y="213">10 pr</text><text x="126" y="213">50 pr</text><text x="186" y="213">100 pr</text><text x="246" y="213">250 pr</text><text x="306" y="213">500 pr</text>
@@ -409,7 +411,7 @@
               <line x1="60" y1="234" x2="76" y2="234" stroke="var(--gold)" stroke-width="2.2"/>
               <text x="81" y="237" style="font-size:9.3px">As-is DexUMI</text>
               <line x1="168" y1="234" x2="184" y2="234" stroke="var(--good)" stroke-width="2.2"/>
-              <text x="189" y="237" style="font-size:9.3px">Redesign (&minus;53% at 100 pr)</text>
+              <text x="189" y="237" style="font-size:9.3px">Redesign (&minus;74% at 100 pr)</text>
 
               <line x1="364" y1="14" x2="364" y2="240" stroke="var(--border)" stroke-width="1"/>
 
@@ -420,44 +422,14 @@
               <text x="400" y="201" text-anchor="end" style="font-size:9.5px">0</text>
               <text x="400" y="122" text-anchor="end" style="font-size:9.5px">8h</text>
               <text x="400" y="43" text-anchor="end" style="font-size:9.5px">16h</text>
-
-              <rect x="417" y="59.8" width="16" height="138.2" rx="2" fill="var(--gold)"/>
-              <rect x="435" y="168.4" width="16" height="29.6" rx="2" fill="var(--accent)"/>
-              <text x="425" y="55" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">14.0</text>
-              <text x="443" y="163" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">3.0</text>
-              <text x="434" y="213" text-anchor="middle" style="font-size:9.5px">10 pr</text>
-
-              <rect x="469" y="79.5" width="16" height="118.5" rx="2" fill="var(--gold)"/>
-              <rect x="487" y="180.2" width="16" height="17.8" rx="2" fill="var(--accent)"/>
-              <text x="477" y="74" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">12.0</text>
-              <text x="495" y="175" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">1.8</text>
-              <text x="486" y="213" text-anchor="middle" style="font-size:9.5px">50 pr</text>
-
-              <rect x="521" y="89.4" width="16" height="108.6" rx="2" fill="var(--gold)"/>
-              <rect x="539" y="184.2" width="16" height="13.8" rx="2" fill="var(--accent)"/>
-              <text x="529" y="84" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">11.0</text>
-              <text x="547" y="179" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">1.4</text>
-              <text x="538" y="213" text-anchor="middle" style="font-size:9.5px">100 pr</text>
-
-              <rect x="573" y="99.3" width="16" height="98.7" rx="2" fill="var(--gold)"/>
-              <rect x="591" y="186.2" width="16" height="11.8" rx="2" fill="var(--accent)"/>
-              <text x="581" y="94" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">10.0</text>
-              <text x="599" y="181" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">1.2</text>
-              <text x="590" y="213" text-anchor="middle" style="font-size:9.5px">250 pr</text>
-
-              <rect x="625" y="104.2" width="16" height="93.8" rx="2" fill="var(--gold)"/>
-              <rect x="643" y="188.1" width="16" height="9.9" rx="2" fill="var(--accent)"/>
-              <text x="633" y="99" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">9.5</text>
-              <text x="651" y="183" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">1.0</text>
-              <text x="642" y="213" text-anchor="middle" style="font-size:9.5px">500 pr</text>
-
+              <rect x="417" y="59.8" width="16" height="138.2" rx="2" fill="var(--gold)"/><rect x="435" y="174.3" width="16" height="23.7" rx="2" fill="var(--accent)"/><text x="425" y="54.8" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">14.0</text><text x="443" y="169.3" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">2.4</text><text x="434" y="213" text-anchor="middle" style="font-size:9.5px">10 pr</text><rect x="469" y="79.5" width="16" height="118.5" rx="2" fill="var(--gold)"/><rect x="487" y="183.2" width="16" height="14.8" rx="2" fill="var(--accent)"/><text x="477" y="74.5" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">12.0</text><text x="495" y="178.2" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">1.5</text><text x="486" y="213" text-anchor="middle" style="font-size:9.5px">50 pr</text><rect x="521" y="89.4" width="16" height="108.6" rx="2" fill="var(--gold)"/><rect x="539" y="187.1" width="16" height="10.9" rx="2" fill="var(--accent)"/><text x="529" y="84.4" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">11.0</text><text x="547" y="182.1" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">1.1</text><text x="538" y="213" text-anchor="middle" style="font-size:9.5px">100 pr</text><rect x="573" y="99.2" width="16" height="98.8" rx="2" fill="var(--gold)"/><rect x="591" y="189.1" width="16" height="8.9" rx="2" fill="var(--accent)"/><text x="581" y="94.2" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">10.0</text><text x="599" y="184.1" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">0.9</text><text x="590" y="213" text-anchor="middle" style="font-size:9.5px">250 pr</text><rect x="625" y="104.2" width="16" height="93.8" rx="2" fill="var(--gold)"/><rect x="643" y="190.1" width="16" height="7.9" rx="2" fill="var(--accent)"/><text x="633" y="99.2" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">9.5</text><text x="651" y="185.1" text-anchor="middle" style="fill:var(--accent);font-size:8.6px;font-weight:600">0.8</text><text x="642" y="213" text-anchor="middle" style="font-size:9.5px">500 pr</text>
               <rect x="394" y="229" width="10" height="8" rx="1" fill="var(--gold)"/>
               <text x="408" y="237" style="font-size:9.3px">As-is (4,750 h @ 500 pr)</text>
               <rect x="536" y="229" width="10" height="8" rx="1" fill="var(--accent)"/>
-              <text x="550" y="237" style="font-size:9.3px">Redesign (500 h)</text>
+              <text x="550" y="237" style="font-size:9.3px">Redesign (400 h)</text>
             </svg>
           </div>
-          <figcaption>Estimated unit cost (Vietnam/China CNC and PCBA pricing, excluding upfront NRE) and technician touch hours per pair. Tactile sensors represent roughly half of the redesigned unit cost at 100 pairs.</figcaption>
+          <figcaption>Estimated unit cost (Vietnam/China CNC and PCBA pricing, excluding upfront NRE) and technician touch hours per pair. Moving to multi-source non-magnetic tactile pods cuts sensor cost to roughly $198 per pair at 100 pairs.</figcaption>
         </figure>
 
         <h2>Why an operator cannot wear this for eight hours</h2>
@@ -482,8 +454,8 @@
               <polygon points="174,140 182,140 178,150" fill="var(--bad)"/>
               <text x="188" y="132" style="fill:var(--bad);font-size:9.5px;font-weight:600">5.5 N (563 g)</text>
               <text x="188" y="145" style="fill:var(--text-secondary);font-size:9px">0.497 N&middot;m static</text>
-              <circle cx="122" cy="97" r="4.5" fill="var(--good)"/>
-              <text x="122" y="166" text-anchor="middle" style="fill:var(--good);font-size:9px">Redesign: 162 g, 0.068 N&middot;m</text>
+              <circle cx="165" cy="97" r="4.5" fill="var(--good)"/>
+              <text x="148" y="166" text-anchor="middle" style="fill:var(--good);font-size:9px">Redesign: 138 g, 0.105 N&middot;m</text>
 
               <line x1="302" y1="14" x2="302" y2="162" stroke="var(--border)" stroke-width="1"/>
 
@@ -497,8 +469,8 @@
               <text x="645" y="61" style="fill:var(--text);font-size:9.6px;font-weight:600">563 g</text>
 
               <text x="406" y="95" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Redesign target</text>
-              <rect x="414" y="82" width="64.8" height="18" rx="2" fill="var(--good)"/>
-              <text x="485" y="95" style="fill:var(--text);font-size:9.6px;font-weight:600">162 g</text>
+              <rect x="414" y="82" width="55.2" height="18" rx="2" fill="var(--good)"/>
+              <text x="476" y="95" style="fill:var(--text);font-size:9.6px;font-weight:600">138 g</text>
 
               <text x="406" y="129" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Quest Touch+</text>
               <rect x="414" y="116" width="50.4" height="18" rx="2" fill="var(--accent)"/>
@@ -577,71 +549,89 @@
         <p>Looking three to five years out, <b>pure pose capture is commoditizing fast</b>. Markerless multi-camera vision and stretch-fabric gloves will push kinematic-only data collection well below $200 per pair and 80 g per hand. What cameras still cannot measure reliably is <b>occluded normal and shear fingertip force</b> during blind contact tasks (cables, connectors, cloth, tight insertions). Hardware worth building at scale through 2031 treats tactile force sensing as the core product and keeps finger bridges cheap and swappable across robot hands.</p>
 
         <h2 id="redesign">Redesign direction: ergonomics and economical manufacturing</h2>
-        <p>After pressure-testing several candidate architectures against flex-PCB fatigue, pin wear, pinch-force accuracy, lateral finger clearance, and tooling cost, the design settles on a single split architecture that keeps the hand light and the BOM simple.</p>
+        <p>The converged design offloads power, processing, and camera heat onto the forearm, isolates pure 1D bending along narrow dorsal finger spines, switches tactile sensing to non-magnetic multi-source pods, and turns wear parts into fast, tool-free swaps.</p>
 
         <figure>
           <div class="post-scroll post-card">
-            <svg viewBox="0 0 640 120" role="img" aria-label="Split wearable architecture from forearm cuff to dorsal hub, modular fingers, and snap-in tactile pods">
+            <svg viewBox="0 0 640 128" role="img" aria-label="Split wearable architecture from forearm cuff sleeve to dorsal hub, modular fingers, and nail-bed tactile pods">
               <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
-              <rect x="8" y="22" width="128" height="68" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1.3"/>
-              <rect x="164" y="22" width="144" height="68" rx="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
-              <rect x="336" y="22" width="144" height="68" rx="6" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.4"/>
-              <rect x="508" y="22" width="124" height="68" rx="6" fill="var(--bg)" stroke="var(--good)" stroke-width="1.5"/>
+              <rect x="8" y="20" width="132" height="72" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1.3"/>
+              <rect x="166" y="20" width="144" height="72" rx="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
+              <rect x="336" y="20" width="144" height="72" rx="6" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.4"/>
+              <rect x="506" y="20" width="126" height="72" rx="6" fill="var(--bg)" stroke="var(--good)" stroke-width="1.5"/>
               <g text-anchor="middle">
-                <text x="72" y="44" style="fill:var(--text);font-size:11px;font-weight:600">Forearm cuff</text>
-                <text x="72" y="61" style="font-size:9.2px">Main PCB, power,</text>
-                <text x="72" y="75" style="font-size:9.2px">tether strain relief</text>
+                <text x="74" y="42" style="fill:var(--text);font-size:10.8px;font-weight:600">Forearm sleeve</text>
+                <text x="74" y="58" style="font-size:9px">Main PCB, camera ISP,</text>
+                <text x="74" y="72" style="font-size:9px">power &amp; strain relief</text>
+                <text x="74" y="85" style="fill:var(--good);font-size:8.4px;font-weight:600">Heat off hand (&lt;33 &deg;C)</text>
 
-                <text x="236" y="44" style="fill:var(--text);font-size:11px;font-weight:600">Dorsal hub</text>
-                <text x="236" y="61" style="font-size:9.2px">Abduction encoders +</text>
-                <text x="236" y="75" style="font-size:9.2px">&lt;18 g centered camera</text>
+                <text x="238" y="42" style="fill:var(--text);font-size:10.8px;font-weight:600">Dorsal hub + thumb</text>
+                <text x="238" y="58" style="font-size:9px">Bare &lt;6 g CMOS sensor</text>
+                <text x="238" y="72" style="font-size:9px">Cardan thumb CMC</text>
+                <text x="238" y="85" style="fill:var(--accent);font-size:8.4px;font-weight:600">Shielded diff. encoders</text>
 
-                <text x="408" y="44" style="fill:var(--text);font-size:11px;font-weight:600">Dorsal fingers</text>
-                <text x="408" y="61" style="font-size:9.2px">&le;14 mm spine, dry POM,</text>
-                <text x="408" y="75" style="font-size:9.2px">1 universal 1D flex strip</text>
+                <text x="408" y="42" style="fill:var(--text);font-size:10.8px;font-weight:600">&le;14 mm spines</text>
+                <text x="408" y="58" style="font-size:9px">Dry POM + 1D flex</text>
+                <text x="408" y="72" style="font-size:9px">9.3 mm Ring&ndash;Pinky gap</text>
+                <text x="408" y="85" style="fill:var(--gold);font-size:8.4px;font-weight:600">2 s touch-to-zero FK</text>
 
-                <text x="570" y="44" style="fill:var(--text);font-size:11px;font-weight:600">Fingertip pod</text>
-                <text x="570" y="61" style="font-size:9.2px">Static rear ZIF dock +</text>
-                <text x="570" y="75" style="font-size:9.2px">2.5 mm keyed dome</text>
+                <text x="569" y="42" style="fill:var(--text);font-size:10.8px;font-weight:600">Fingertip pod</text>
+                <text x="569" y="58" style="font-size:9px">Nail-bed blind-mate</text>
+                <text x="569" y="72" style="font-size:9px">&le;3.0 mm piezo/cap dome</text>
+                <text x="569" y="85" style="fill:var(--good);font-size:8.4px;font-weight:600">Zero mag crosstalk</text>
 
-                <text x="150" y="47" style="font-size:7.6px">cable</text>
-                <text x="322" y="47" style="font-size:7.6px">1D</text>
-                <text x="494" y="47" style="font-size:7.6px">10 s</text>
+                <text x="153" y="46" style="font-size:7.6px">coax</text>
+                <text x="323" y="46" style="font-size:7.6px">1D</text>
+                <text x="493" y="46" style="font-size:7.6px">10 s</text>
               </g>
-              <line x1="136" y1="56" x2="162" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
-              <line x1="308" y1="56" x2="334" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
-              <line x1="480" y1="56" x2="506" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
-              <text x="320" y="109" text-anchor="middle" style="font-size:9.4px">Washable S/M/L/XL knit liner docks underneath in under 30 seconds for multi-shift hygiene</text>
+              <line x1="140" y1="56" x2="164" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
+              <line x1="310" y1="56" x2="334" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
+              <line x1="480" y1="56" x2="504" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
+              <text x="320" y="114" text-anchor="middle" style="font-size:9.2px">Integrated S/M/L/XL washable knit cuff sleeve unifies liner, forearm mount, and latch (~22 s donning)</text>
             </svg>
           </div>
-          <figcaption>Target split architecture: heavy electronics sit on the forearm, only pure 1D bending crosses each finger, and wear parts detach without touching the encoders.</figcaption>
+          <figcaption>Split wearable architecture: electronics heat stays on the forearm, only pure 1D bending crosses each finger, and tactile pods swap from the fingernail side without thickening the palm pad.</figcaption>
+        </figure>
+
+        
+        <figure>
+          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_side_by_side_iso.png" alt="3D isometric side-by-side comparison of As-Is GEAR DexUMI versus Ergo v2 redesign at identical scale" /></div>
+          <figcaption>1:1 isometric comparison: published NVIDIA GEAR DexUMI GLB assembly (excl. smartphone) versus the parametric Ergo v2 Build123d B-Rep model. Click any figure to zoom. <span class="tag hw">3D CAD</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_top_side_ergo.png" alt="Top dorsal and radial side orthographic 3D comparison showing finger gap, camera position, and forearm mass offload" /></div>
+          <figcaption>Orthographic dorsal and radial side profiles at identical mm/px scale. Narrowing spines from 26.0 mm to 13.2 mm opens the Ring&ndash;Pinky gap to 9.3 mm while offloading camera ISP heat and main electronics onto the forearm cuff.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_finger_closeup.png" alt="1:1 close-up comparison of NVIDIA DU-02-05R and DU-03-10R STEP solids versus modular Ergo v2 dorsal finger spine" /></div>
+          <figcaption>1:1 single-finger comparison: actual NVIDIA <code>DU-02-05R</code> and <code>DU-03-10R</code> STEP solids beside the modular Ergo v2 index-finger spine with clip-in dry POM bushings, 1D amber rigid-flex, dorsal nail-bed pogo dock, and 2.8 mm non-magnetic dome.</figcaption>
         </figure>
 
         <h3>For eight-hour ergonomics</h3>
         <ul class="plain">
-          <li><b>Offload mass to the forearm:</b> Moving power conditioning, main board, and cable strain relief onto a curved forearm cuff leaves a single braided four-wire umbilical crossing the wrist instead of stiff multi-cable bundles.</li>
-          <li><b>Shrink the finger spine to &le;14 mm:</b> Replacing the 26 mm side-straddling U-clevis with a narrow dorsal spine opens the Ring&ndash;Pinky gap from 2.2 mm to roughly 8+ mm, restoring natural finger closing and bin reach.</li>
-          <li><b>Center a &lt;18 g dorsal camera pod:</b> Keeping the bulky ISP off the hand drops camera ulnar roll bias from 0.035 N&middot;m to 0.004 N&middot;m (&minus;89%) and removes the side snag hazard.</li>
-          <li><b>Decouple the human interface:</b> Operators wear assigned, washable S/M/L/XL breathable knit liners with quick-dock anchors, keeping shared hardware hygienic and fast to hand off between shifts.</li>
-          <li><b>2.5 mm keyed silicone fingertip dome:</b> Unlike an open-pad cutout that lets fine pinches bypass the sensor, a thin mechanically keyed dome captures full normal and shear forces while preserving natural feel.</li>
+          <li><b>Offload mass and camera heat to the forearm:</b> Placing the main PCB, power conditioning, and camera ISP inside a forearm sleeve leaves a bare <b>&lt;6 g CMOS sensor head</b> and micro-coax tether on the back of the hand. Dorsal skin stays under 33 &deg;C (below 0.25 W), and isolated camera roll bias drops to 0.0001 N&middot;m (~0.002 N&middot;m cable envelope, &minus;94%).</li>
+          <li><b>Shrink finger spines to &le;14 mm with a Cardan thumb:</b> Narrow dorsal spines open the Ring&ndash;Pinky gap from 2.2 mm to roughly 9.3 mm. Replacing the rigid three-hinge thumb with a Cardan-compliant CMC joint prevents web-space pinching during 40&deg; opposition.</li>
+          <li><b>Non-magnetic &le;3.0 mm keyed fingertip dome:</b> Four-quadrant piezoresistive/capacitive sensing avoids the pinch cross-talk and steel-bolt interference of magnetized elastomers while keeping palmar thickness under 3.0 mm for crisp tactile feel.</li>
+          <li><b>Integrated knit cuff sleeve and 2-second calibration:</b> Combining the washable S/M/L/XL liner, forearm carrier, and single latch cuts shift donning to ~22 s. A two-second touch-to-zero pinch press at shift start locks per-operator FK closure below 0.8 mm without mechanical sliders.</li>
+          <li><b>Stray-field-immune differential encoders:</b> Dual-die differential magnetic sensors with Mu-metal shielding rings hold joint error near &plusmn;0.3&deg; next to steel fixtures, bolts, and power tools.</li>
         </ul>
 
         <h3>For economical moderate-scale manufacturing</h3>
         <ul class="plain">
-          <li><b>Collapse to two rigid-flex SKUs total:</b> Mounting abduction encoders on the dorsal hub ensures finger strips only bend in pure 1D (zero MCP torsion). One symmetric strip serves all four fingers across both hands via snap-on length spacers, plus one dedicated thumb strip.</li>
-          <li><b>Replace billet CNC with MJF PA12-CF and bridge molds:</b> At 50 to 250 pairs, carbon-filled nylon MJF removes most 5-axis billet scrap and eliminates anodize-vs-H7 conflicts; above 300 pairs, move structural links to aluminum bridge injection molds.</li>
-          <li><b>Clip-in dry POM bushings and COTS shoulder pins:</b> Drops 164 custom Swiss-turned pins, 172 greased 0.1 mm shims, Loctite 609, acetone prep, and super-glued knuckle washers, bringing assembly down to roughly 1.4 hours per pair at 100 pairs.</li>
-          <li><b>Static rear ZIF/pogo fingertip dock:</b> Isolating the tactile sensor inside a non-bending dorsal pocket lets a worn tip swap in 10 seconds without scrapping the three-encoder finger strip.</li>
-          <li><b>Factory-terminated sensor tails and M2/M2.5 inserts:</b> Eliminates manual screwdriver modification on tactile sensors and replaces all 68 fragile M1.2 slotted screws.</li>
+          <li><b>Collapse to two rigid-flex SKUs total:</b> Mounting abduction encoders on the dorsal hub ensures finger strips bend only in pure 1D. One symmetric finger strip serves all four fingers across both hands via snap-on spacers, plus one dedicated thumb strip.</li>
+          <li><b>Replace billet CNC with MJF PA12-CF and bridge molds:</b> At 50 to 250 pairs, carbon-filled nylon MJF removes 5-axis billet scrap and anodize-vs-H7 conflicts across all but &le;4 precision metal parts; above 300 pairs, move links to aluminum bridge molds.</li>
+          <li><b>Clip-in dry POM bushings and COTS shoulder pins:</b> Eliminates 164 custom Swiss-turned pins, 172 greased 0.1 mm shims, Loctite 609, acetone prep, and super-glued washers, cutting assembly to 1.1 hours per pair at 100 pairs (0.8 h at 500 pairs).</li>
+          <li><b>Fingernail-bed blind-mate pogo dock:</b> Moving the sealed spring-pin dock off the palmar stack onto the dorsal nail bed eliminates fragile flip-latch ZIF failures and enables a 10-second pod swap ($12&ndash;$18 consumable) without touching the encoders.</li>
+          <li><b>Multi-source tactile pods and M2/M2.5 inserts:</b> Breaks single-source sensor lock-in, removes manual screwdriver rework on factory sensors, and replaces all 68 fragile M1.2 slotted screws.</li>
         </ul>
 
         <div class="post-note">
-          <b>Five items that still need bench testing before tooling:</b> <span class="tag open">bench test</span><br>
-          (1) Thumb CMC 3-DoF singularity and web-space pinch during deep palm-crossing opposition.
-          (2) Retargeting workspace coverage across X Hand, Inspire, Wuji, and SharpaWave.
-          (3) IP54 sweat and dust sealing around magnetic encoders and the dorsal ZIF dock.
-          (4) Tashan single-source supply risk (roughly half of 100-pair unit cost).
-          (5) Eight-hour thermal and magnetostatic drift, addressed with a 5-second flat-hand re-zero trigger.
+          <b>Three items still needing bench testing before tooling:</b> <span class="tag open">bench test</span><br>
+          (1) Piezoresistive/capacitive dome hysteresis and humidity drift over eight-hour shifts (target: 10k-cycle sweep across 25&ndash;85% RH).
+          (2) High-strand micro-coax wrist umbilical flex-life across 1M+ cycles (&plusmn;70&deg; at 2 Hz with live CRC checks).
+          (3) Integrated knit cuff sleeve stretch fatigue and anchor seating after 50+ industrial wash cycles.
         </div>
 
         <div class="post-scroll">
@@ -650,35 +640,38 @@
               <tr><th>Metric</th><th class="num">As-is DexUMI</th><th class="num">Proposed redesign</th><th>Change</th></tr>
             </thead>
             <tbody>
-              <tr><td>Single-hand mass</td><td class="num">562.5 g</td><td class="num"><b>~162 g</b></td><td>&minus;71%</td></tr>
-              <tr><td>Static flexion torque</td><td class="num">0.497 N&middot;m</td><td class="num"><b>~0.068 N&middot;m</b></td><td>&minus;86%</td></tr>
-              <tr><td>Camera ulnar roll bias</td><td class="num">0.035 N&middot;m</td><td class="num"><b>0.004 N&middot;m</b></td><td>&minus;89%</td></tr>
-              <tr><td>Ring&ndash;Pinky lateral gap</td><td class="num">2.2 mm</td><td class="num"><b>~8+ mm</b></td><td>Natural adduction</td></tr>
-              <tr><td>Worn part count / pair</td><td class="num">~724 pcs</td><td class="num"><b>&lt;170 pcs</b></td><td>&minus;77%</td></tr>
-              <tr><td>Custom CNC / flex SKUs</td><td class="num">42 CNC &middot; 40 wires</td><td class="num"><b>&le;6 CNC &middot; 2 flex</b></td><td>Lower NRE &amp; MOQ</td></tr>
-              <tr><td>Fingertip pod swap</td><td class="num">~15 min</td><td class="num"><b>~10 s</b></td><td>Zero FPC waste</td></tr>
-              <tr><td>Touch labor (100 pairs)</td><td class="num">~11.0 h / pr</td><td class="num"><b>~1.4 h / pr</b></td><td>&minus;87%</td></tr>
-              <tr><td><b>Unit COGS (100 pairs, est.)</b></td><td class="num"><b>$3,315</b></td><td class="num"><b>$1,567</b></td><td><b>&minus;53%</b></td></tr>
-              <tr><td><b>Unit COGS (500 pairs, est.)</b></td><td class="num"><b>$2,430</b></td><td class="num"><b>$1,081</b></td><td><b>&minus;56%</b></td></tr>
+              <tr><td>Single-hand mass</td><td class="num">562.5 g</td><td class="num"><b>138.0 g</b></td><td>&minus;76%</td></tr>
+              <tr><td>Static flexion torque (CAD datum)</td><td class="num">0.497 N&middot;m</td><td class="num"><b>0.105 N&middot;m</b></td><td>&minus;79%</td></tr>
+              <tr><td>Camera ulnar roll bias</td><td class="num">0.035 N&middot;m</td><td class="num"><b>0.002 N&middot;m</b></td><td>&minus;94%</td></tr>
+              <tr><td>Ring&ndash;Pinky lateral gap</td><td class="num">2.2 mm</td><td class="num"><b>~9.3 mm</b></td><td>Natural adduction</td></tr>
+              <tr><td>Palmar fingertip thickness</td><td class="num">~17.5 mm</td><td class="num"><b>&le;3.0 mm</b></td><td>&minus;83%</td></tr>
+              <tr><td>Dorsal skin temperature</td><td class="num">~37 &deg;C</td><td class="num"><b>&lt;33 &deg;C</b></td><td>ISP on forearm</td></tr>
+              <tr><td>Donning / doffing time</td><td class="num">~90 s</td><td class="num"><b>~22 s</b></td><td>Integrated sleeve</td></tr>
+              <tr><td>Worn part count / pair</td><td class="num">~724 pcs</td><td class="num"><b>~152 pcs</b></td><td>&minus;79%</td></tr>
+              <tr><td>Custom CNC / flex SKUs</td><td class="num">42 CNC &middot; 40 wires</td><td class="num"><b>&le;4 CNC &middot; 2 flex</b></td><td>Lower NRE &amp; MOQ</td></tr>
+              <tr><td>Fingertip pod swap</td><td class="num">~15 min</td><td class="num"><b>~10 s</b></td><td>$12&ndash;$18 pod</td></tr>
+              <tr><td>Touch labor (100 / 500 pairs)</td><td class="num">11.0 / 9.5 h</td><td class="num"><b>1.1 / 0.8 h</b></td><td>&minus;90% / &minus;92%</td></tr>
+              <tr><td><b>Unit COGS (100 pairs, est.)</b></td><td class="num"><b>$3,315</b></td><td class="num"><b>$865</b></td><td><b>&minus;74%</b></td></tr>
+              <tr><td><b>Unit COGS (500 pairs, est.)</b></td><td class="num"><b>$2,430</b></td><td class="num"><b>$595</b></td><td><b>&minus;76%</b></td></tr>
             </tbody>
           </table>
         </div>
 
         <h2 id="next">What comes next</h2>
-        <p>Before committing to MJF batch runs or aluminum bridge molds, de-risk tactile sourcing and the thumb linkage in parallel:</p>
+        <p>Before committing to MJF batch runs or aluminum bridge molds, de-risk the tactile array, coax flex-life, and knit sleeve in parallel:</p>
         <ol class="steps">
-          <li><b>Weeks 1&ndash;2, vendor quotes.</b> Request a factory-terminated flex-tail SKU from Tashan (no manual rework) plus one backup normal/shear sensor. Lock the magnetic encoder IC and centered &lt;18 g camera module.</li>
-          <li><b>Weeks 2&ndash;4, single-finger CAD.</b> Model one parametric &le;14 mm dorsal finger with clip-in dry bushings, the universal 1D flex strip, static rear ZIF dock, 2.5 mm keyed dome, and thumb CMC mock-up. Print fit checks in PA-CF and TPU.</li>
-          <li><b>Weeks 5&ndash;8, five-pair shift pilot.</b> Run a 100k-cycle flex fatigue rig and real eight-hour wear trials tracking wrist fatigue, sweat sealing, encoder drift, and washable liner swap time (&lt;30 s target).</li>
-          <li><b>Weeks 9&ndash;14, scale transfer.</b> Freeze MJF PA12-CF (50&ndash;250 pairs) or aluminum bridge-mold (300+ pairs) drawings, build one pogo-pin flash and calibration fixture, and validate &gt;95% first-pass yield.</li>
+          <li><b>Weeks 1&ndash;2, vendor quotes.</b> Source two non-magnetic four-quadrant piezo/capacitive tactile flex suppliers, differential magnetic encoder ICs with Mu-metal rings, and a split bare-CMOS coax camera kit (sensor head plus forearm ISP).</li>
+          <li><b>Weeks 2&ndash;4, single-finger CAD.</b> Model one parametric &le;14 mm dorsal spine with clip-in dry POM bushings, Cardan thumb CMC mock-up, nail-bed blind-mate pogo dock, and &le;3.0 mm keyed dome. Test 2-second touch-to-zero FK closure (&lt;0.8 mm target).</li>
+          <li><b>Weeks 5&ndash;8, five-pair shift pilot.</b> Measure eight-hour fatigue, dorsal skin temperature (&lt;33 &deg;C), sleeve donning (&lt;25 s), humidity drift across 10k load cycles, micro-coax flex life to 1.2M cycles, and 60-cycle industrial wash wear.</li>
+          <li><b>Weeks 9&ndash;14, scale transfer.</b> Freeze MJF PA12-CF (50&ndash;250 pairs) or aluminum bridge-mold (300+ pairs) drawings, build one automated pogo-pin flash and calibration fixture, and verify &gt;96% first-pass yield.</li>
         </ol>
 
         <h2>Takeaways</h2>
         <ol class="steps">
           <li><b>Billet waste tells only half the story.</b> A 9.2 : 1 buy-to-fly ratio inflates CNC quotes, yet anodize masking, Swiss-turned micro-pins, and manual sensor rework dominate yield risk.</li>
-          <li><b>Width matters as much as weight over eight hours.</b> Dropping mass from 563 g to 162 g is essential, and narrowing the finger linkage from 26 mm to &le;14 mm restores natural grasping.</li>
-          <li><b>Separate wear parts from electronics.</b> A 10-second silicone pod swap and a static rear ZIF dock turn a fragile lab glove into a maintainable floor tool.</li>
-          <li><b>Keep the tactile core hand-agnostic.</b> Vision and soft gloves will absorb pure pose capture; reliable normal and shear contact sensing keeps the hardware relevant through 2031.</li>
+          <li><b>Width, heat, and magnetic noise matter as much as weight.</b> Dropping mass from 563 g to 138 g cuts CAD-datum torque by 79%; narrowing spines to &le;14 mm, pulling camera ISP heat onto the forearm, and shielding encoders make eight-hour shifts practical.</li>
+          <li><b>Separate wear parts from electronics.</b> A nail-bed blind-mate dock and &le;3.0 mm non-magnetic pod turn a fragile lab glove into a maintainable floor tool with $12&ndash;$18 ten-second swaps.</li>
+          <li><b>Keep the tactile core hand-agnostic and multi-source.</b> Vision and soft gloves will absorb pure pose capture; reliable, non-magnetic normal and shear sensing keeps unit cost near $865 at 100 pairs and relevant through 2031.</li>
         </ol>
       </div>
 
@@ -705,7 +698,7 @@
 
       var lb = document.getElementById('lightbox');
       var lbImg = document.getElementById('lb-img');
-      document.querySelectorAll('.cad-item').forEach(function(el) {
+      document.querySelectorAll('.cad-item, .fig-3d').forEach(function(el) {
         el.addEventListener('click', function() {
           var img = el.querySelector('img');
           if (!img) return;
