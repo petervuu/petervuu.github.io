@@ -23,6 +23,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Math: write \( ... \) inline and \[ ... \] for display equations -->
+    <script>window.MathJax = { tex: { tags: 'all' } };</script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
     <style>
       *, *::before, *::after { box-sizing: border-box; }
       :root {
@@ -134,9 +138,10 @@
       .post-card svg text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: var(--muted); font-size: 11px; paint-order: stroke fill; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 
       .post-eq {
-        margin: 0.95em 0; padding: 0.7em 1em; border: 1px solid var(--border); border-radius: 0.45em;
+        margin: 0.95em 0; padding: 0.75em 1.15em; border: 1px solid var(--border); border-radius: 0.45em;
         background-color: var(--surface); text-align: center; color: var(--text); font-size: 1em; overflow-x: auto;
       }
+      .post-eq mjx-container { margin: 0.15em 0 !important; color: var(--text); }
       .post-eq span.sym { font-style: italic; }
       sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
       sup { top: -0.42em; }
@@ -377,8 +382,8 @@
         </div>
 
         <h3>2. Tolerances that collide with anodizing and Swiss turning</h3>
-        <p>Type II sulfuric anodize grows an oxide layer of thickness <span class="sym">t<sub>ox</sub> &approx; 5&ndash;15 &mu;m</span> per surface, shrinking every internal bore and closing thread pitch diameters by</p>
-        <div class="post-eq"><span class="sym">&Delta;d</span> = 2 <span class="sym">t<sub>ox</sub></span> &approx; 10&ndash;30 &mu;m <span class="eq-note">(larger than an H7 band at 6&ndash;8 mm)</span></div>
+        <p>Type II sulfuric anodize grows an oxide layer of thickness \( t_{\mathrm{ox}} \approx 5\text{–}15\ \mu\mathrm{m} \) per surface, shrinking every internal bore and closing thread pitch diameters by</p>
+        <div class="post-eq">\[ \Delta d = 2\, t_{\mathrm{ox}} \approx 10\text{–}30\ \mu\mathrm{m} \qquad (\text{larger than an H7 band at } 6\text{–}8\ \mathrm{mm}) \label{eq:anodize} \]</div>
         <p>Across the drawings, 33 of 42 worn CNC SKUs include cylindrical features at or below 2.1 mm, and critical fits such as <code>&Oslash;6 H7 (+12 &mu;m)</code>, <code>&Oslash;8 H7 (+15 &mu;m)</code>, <code>&Oslash;2.5 H7 (+10 &mu;m)</code>, <code>&Oslash;4 +0/&minus;0.010</code>, and <code>&Oslash;1.5 +0/&minus;0.005</code> (<code>DU-04-01R</code>) sit on green-anodized parts. A vendor must plug hundreds of micro-holes before the bath or re-ream afterward, adding a second setup and exposing raw aluminum to sweat.</p>
         <p>Three more drawing details hurt batch yield: <code>DU-02-07</code> (150/pair, <b>75,000 pins at 500 pairs</b>) calls for a 6 &mu;m <code>&Oslash;2.5 g6</code> shaft with 0.03 mm concentricity and straight knurling; <code>DU-02-08</code> (14/pair) taps an <code>M1.2&times;0.25</code> blind thread inside a &Oslash;2.5 mm SS 304 shaft; and <code>DU-01-05</code> (8/pair) specifies <code>HPb59-1</code> leaded brass (0.8&ndash;1.9% lead), creating a RoHS and skin-contact flag.</p>
 
@@ -437,9 +442,9 @@
 
         <h2>Why an operator cannot wear this for eight hours</h2>
         <p>From the CAD volumes and published component masses, one hand weighs <b>562.5 g</b> (1.125 kg bimanual), roughly <b>4.5&times;</b> a Meta Quest Touch Plus controller (126 g). More than half of the metal sits distally on the fingers (167.4 g across the four fingers and pins).</p>
-        <p>Using the centroid of the assembled GLB parts relative to the wrist datum gives a distal lever arm of <span class="sym">r<sub>x</sub></span> = 90.2 mm. The wrist therefore holds a continuous static torque of</p>
-        <div class="post-eq"><span class="sym">&tau;<sub>x</sub></span> = <span class="sym">m g r<sub>x</sub></span> = (0.5625)(9.81)(0.0902) = <b>0.497 N&middot;m</b>, &nbsp;&nbsp; <span class="sym">&tau;<sub>y,cam</sub></span> = <b>0.035 N&middot;m</b></div>
-        <p>where <span class="sym">&tau;<sub>y,cam</sub></span> is the isolated ulnar roll bias from the 53 g <code>OAK-1-W</code> camera hanging at <span class="sym">Y</span> = +74.3 mm. Over an eight-hour shift, forearm extensors remain loaded before the operator lifts a single object.</p>
+        <p>Using the centroid of the assembled GLB parts relative to the wrist datum gives a distal lever arm of \( r_x = 90.2\ \mathrm{mm} \). The wrist therefore holds a continuous static torque of</p>
+        <div class="post-eq">\[ \begin{gathered} \tau_x = m\, g\, r_x = (0.5625)(9.81)(0.0902) = 0.497\ \mathrm{N{\cdot}m}, \\ \tau_{y,\mathrm{cam}} = 0.035\ \mathrm{N{\cdot}m} \end{gathered} \label{eq:torque} \]</div>
+        <p>where \( \tau_{y,\mathrm{cam}} \) is the isolated ulnar roll bias from the 53 g <code>OAK-1-W</code> camera hanging at \( Y = +74.3\ \mathrm{mm} \). Over an eight-hour shift, forearm extensors remain loaded before the operator lifts a single object.</p>
 
         <figure>
           <div class="post-scroll post-card">
@@ -504,12 +509,8 @@
         <h3>Quantifying comfort: five ergonomic methods <span class="tag sim">biomechanics</span></h3>
         <p>Saying a wearable &ldquo;feels lighter&rdquo; is not an engineering spec. To prove whether an operator can actually wear a data-collection glove for an eight-hour shift, we score both the published design and the redesign against five standard biomechanics and safety limits using the CAD masses and lever arms above.</p>
 
-        <div class="post-eq">
-          <span class="sym">I<sub>wrist</sub></span> = &Sigma; <span class="sym">m<sub>i</sub> r<sub>i</sub></span><sup>2</sup>, &nbsp;&nbsp;
-          %MVC = <span class="sym">&tau; / &tau;<sub>MVC</sub></span>, &nbsp;&nbsp;
-          <span class="sym">p</span> = <span class="sym">F / A</span>, &nbsp;&nbsp;
-          SI = IE &times; DE &times; EM &times; HWP &times; SW &times; DD
-        </div>
+        <div class="post-eq">\[ I_{\mathrm{wrist}} = \sum_{i} m_i\, r_i^2, \qquad \%\mathrm{MVC} = \frac{\tau}{\tau_{\mathrm{MVC}}} \times 100\%, \qquad p = \frac{F}{A} \label{eq:ergo} \]</div>
+        <div class="post-eq">\[ \mathrm{SI} = \mathrm{IE} \times \mathrm{DE} \times \mathrm{EM} \times \mathrm{HWP} \times \mathrm{SW} \times \mathrm{DD} \label{eq:si} \]</div>
 
         <figure>
           <div class="post-scroll post-card">
@@ -586,7 +587,7 @@
           </table>
         </div>
 
-        <p>Two assumptions make these bounds transparent: Moore&ndash;Garg inputs reflect an eight-hour collection shift (DD = 1.0), ~5 grasp cycles/min (EM = 1.0), fair speed (SW = 1.0), and 30&ndash;50% duty cycle (DE = 1.5&ndash;2.0); contact pressure estimates gravity plus typical strap preload across 12 cm&sup2; of rigid strap edges versus a 110 cm&sup2; breathable sleeve. In pilot testing, every one of these predictions can be measured directly with surface EMG, a thin pressure mat, and a thermocouple on the dorsal hand.</p>
+        <p>Two assumptions make these bounds transparent: Moore&ndash;Garg inputs reflect an eight-hour collection shift (\( \mathrm{DD} = 1.0 \)), ~5 grasp cycles/min (\( \mathrm{EM} = 1.0 \)), fair speed (\( \mathrm{SW} = 1.0 \)), and 30&ndash;50% duty cycle (\( \mathrm{DE} = 1.5\text{–}2.0 \)); contact pressure estimates gravity plus typical strap preload across 12 cm&sup2; of rigid strap edges versus a 110 cm&sup2; breathable sleeve. In pilot testing, every one of these predictions can be measured directly with surface EMG, a thin pressure mat, and a thermocouple on the dorsal hand.</p>
 
         <h2>Field lifespan and the 2027&ndash;2031 outlook</h2>
         <p>Under daily floor use (8 hours/day, roughly 1,500 to 3,000 grasps per hand), consumables and discrete wiring need bench service long before the aluminum links wear out. Most machined parts will survive two to five years, while the parts that flex, stick, or carry small threads fail within weeks.</p>
