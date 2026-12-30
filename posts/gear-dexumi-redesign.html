@@ -284,7 +284,7 @@
       <div class="post-hero">
         <div class="post-kicker">Hardware teardown &middot; GEAR DexUMI case study</div>
         <h1>Ergonomics in Robotics<br><span style="white-space:nowrap">Data-Collection</span> Tools</h1>
-        <p class="post-lead">Operator fatigue limits how much clean manipulation data you can collect in a day. Using NVIDIA GEAR DexUMI as a case study, this note applies five quantitative biomechanics methods to explain why lab exoskeletons wear people out, and shows how a universal CNC dorsal optical-inertial datum supports drop-in iPhone ARKit (<code>Record3D</code>, 426&ndash;461 g), standard 1/4&Prime;-20 SteamVR or MoCap trackers (292&ndash;327 g), and phone-free 42 mm global-shutter Stereo-VIO (221&ndash;256 g) while keeping all three below the 15% ISO 11226 wrist endurance limit and cutting unit cost by 72%.</p>
+        <p class="post-lead">Operator fatigue limits how much clean manipulation data you can collect in a day. Using NVIDIA GEAR DexUMI as a case study, this note applies five quantitative biomechanics methods to explain why lab exoskeletons wear people out, and shows how a universal CNC dorsal optical-inertial datum supports an optimal phone-free 42 mm global-shutter Stereo-VIO configuration (218&ndash;253 g), an optional zero-camera fiducial cap for humanoid-head or booth cameras (210&ndash;245 g), and a drop-in With-Phone iPhone ARKit configuration (<code>Record3D</code>, 423&ndash;458 g) while keeping all three below the 15% ISO 11226 wrist endurance limit and cutting unit cost by 72%.</p>
         <div class="post-authors">Minh Nhat Vu</div>
         <div class="post-affil">December 2026</div>
         <div class="post-buttons">
@@ -306,7 +306,7 @@
         <div><b>563 / 825 g</b>as-is hand (cam / +iPhone)</div>
         <div><b>9.2 : 1</b>raw billet bought vs metal worn</div>
         <div><b>11 h</b>estimated hand assembly per pair</div>
-        <div><b>221&ndash;256 g</b>phone-free Stereo-VIO hand</div>
+        <div><b>218&ndash;253 g</b>optimal phone-free Stereo-VIO</div>
       </div>
 
       <div class="post-body">
@@ -768,26 +768,27 @@
         <figure id="viewer-3d">
           <div class="sim-box">
             <div class="sim-head">
-              <b>Interactive 3D Assemblies &amp; Multi-Device Wearability</b>
+              <b>Interactive 3D Wearable Assemblies</b>
               <div class="sim-presets" role="group" aria-label="3D model selector">
-                <button type="button" class="sim-btn active" id="v3d-mode-ergo-iphone" data-model="ergo_iphone">DexUMI-Ready (iPhone ARKit)</button>
-                <button type="button" class="sim-btn" id="v3d-mode-ergo-vive" data-model="ergo_vive">1/4&Prime;-20 Tracker (Vive)</button>
-                <button type="button" class="sim-btn" id="v3d-mode-ergo-human" data-model="ergo_human">Phone-Free Stereo-VIO</button>
+                <button type="button" class="sim-btn active" id="v3d-mode-ergo-human" data-model="ergo_human">Optimal (Phone-Free Stereo-VIO)</button>
+                <button type="button" class="sim-btn" id="v3d-mode-ergo-fid" data-model="ergo_fid">Optional (Zero-Cam Fiducial)</button>
+                <button type="button" class="sim-btn" id="v3d-mode-ergo-iphone" data-model="ergo_iphone">With-Phone (DexUMI ARKit)</button>
                 <button type="button" class="sim-btn" id="v3d-mode-asis-human" data-model="asis_human">As-Is + iPhone</button>
                 <button type="button" class="sim-btn" id="v3d-mode-hand" data-model="hand">Hardware + 4 PCBs</button>
-                <button type="button" class="sim-btn" id="v3d-mode-finger" data-model="finger">3R Finger + Human</button>
+                <button type="button" class="sim-btn" id="v3d-mode-finger" data-model="finger">3R Finger Close-Up</button>
               </div>
             </div>
             <model-viewer
               id="cad-viewer-3d"
               class="cad-3d"
-              src="assets/gear-dexumi/ergo-human-iphone-arkit-3d.glb"
+              src="assets/gear-dexumi/ergo-human-phone-cam-3d.glb"
               poster="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png"
-              alt="Interactive 3D CAD of the universal dorsal datum exoskeleton worn on a 3D human right arm across iPhone ARKit, 1/4-20 Vive Tracker, and phone-free Stereo-VIO modes"
+              alt="Interactive 3D CAD of the wearable hand exoskeleton across Optimal Phone-Free Stereo-VIO, Optional Zero-Camera Fiducial Cap, and With-Phone iPhone ARKit configurations"
               camera-controls
               touch-action="pan-y"
-              shadow-intensity="0.8"
-              exposure="1.05"
+              shadow-intensity="1.0"
+              shadow-softness="0.75"
+              exposure="0.88"
               environment-image="neutral"
               camera-orbit="36deg 64deg 108%"
               min-camera-orbit="auto auto 35%"
@@ -805,48 +806,48 @@
               <span class="viewer3d-hint">Drag to orbit &middot; Scroll / pinch to zoom</span>
             </div>
           </div>
-          <figcaption id="v3d-caption">Drop-in NVIDIA <code>GEAR DexUMI</code> compatible mode worn on a 50th-percentile right human arm: over-wrist low-CG landscape iPhone 15 Pro running <code>Record3D</code> USB ARKit SLAM (100.0% clear 75&deg;&times;60&deg; camera and ToF LiDAR sightlines, 14.94 mm clearance at +60&deg; wrist extension, +16.4 mm bimanual thumb-pinch gap) paired with a &lt;6 g front-brow global-shutter UVC wrist camera (<code>/dev/video0</code>). Switch tabs above to inspect the universal 1/4&Prime;-20 Vive Tracker mode, phone-free 42 mm Stereo-VIO mode, or published baseline. <span class="tag hw">DexUMI-ready 3D</span></figcaption>
+          <figcaption id="v3d-caption">Optimal phone-free Stereo-VIO configuration worn on a 50th-percentile right hand form, combining contoured Pearl-Mist dorsal shells, low-profile elastomer knuckle fairings, four 4-layer and flex PCBs, 45 coaxial <code>igus</code>/SS304 pivots, and a 42.0 mm front-brow global-shutter Stereo-VIO bar with dual 1 kHz IMUs (218.3&ndash;253.3 g distal, 100.0% clear SLAM FOV, 0 phones). Switch tabs above to inspect the Optional Zero-Camera Fiducial Cap or With-Phone <code>DexUMI</code> ARKit mount. <span class="tag hw">optimal 3D</span></figcaption>
         </figure>
 
-        <h3>Universal dorsal datum: drop-in iPhone ARKit, 1/4&Prime;-20 trackers, and phone-free Stereo-VIO <span class="tag hw">multi-device SLAM</span></h3>
-        <p>In the published GEAR DexUMI stack, the upright dorsal iPhone 15 Pro (187 g phone plus 75.7 g printed <code>iphone-holder</code> tower, clip, M3 fasteners, and second USB-C cable) does not act as an operator UI. Its sole job is running Apple ARKit 6-DoF visual-inertial SLAM (<code>Record3D</code> streamed over USB) by combining its forward-looking camera, internal IMU, and ToF LiDAR, while a separate 53 g ulnar <code>OAK-1-W</code> records wrist policy video. Standing vertically up to \( Z = +158.9\ \mathrm{mm} \) at \( X = -41.2\ \mathrm{mm} \), those 315.7 g of vision and SLAM bricks push distal hand-worn mass to <b>825.2 g per hand</b> (1.65 kg per pair). Whenever the operator pitches or rolls the wrist by \( \alpha = 30^\circ \) during tabletop manipulation, the high dorsal center of mass adds an inverted-pendulum overturning moment:</p>
-        <div class="post-eq">\[ \begin{gathered} \tau_{\mathrm{tilt}}(\alpha) = \sum_{i \in \mathrm{distal}} m_i\, g \bigl( r_{x,i}\cos\alpha + \lvert h_{z,i}\rvert\sin\alpha \bigr), \\ \tau_{\mathrm{tilt}}(30^\circ) = 0.629\ \mathrm{N{\cdot}m}\ \text{(as-is)} \quad \text{vs.} \quad 0.300\text{–}0.337\ \mathrm{N{\cdot}m}\ \text{(low-CG iPhone)}, \\ 0.190\text{–}0.226\ \mathrm{N{\cdot}m}\ \text{(phone-free 42 mm Stereo-VIO)} \end{gathered} \label{eq:tilt} \]</div>
+        <h3>One dorsal datum: Optimal Stereo-VIO, Optional Zero-Camera, and With-Phone ARKit <span class="tag hw">modular SLAM</span></h3>
+        <p>In the published GEAR DexUMI stack, the upright dorsal iPhone 15 Pro (187 g phone plus 75.7 g printed <code>iphone-holder</code> tower, clip, M3 fasteners, and second USB-C cable) does not act as an operator UI. Its sole job is running Apple ARKit 6-DoF visual-inertial SLAM (<code>Record3D</code> streamed over USB) by combining its forward-looking camera, internal IMU, and ToF LiDAR, while a separate 53 g ulnar <code>OAK-1-W</code> records wrist policy video. Standing vertically up to \( Z = +158.9\ \mathrm{mm} \) at \( X = -41.2\ \mathrm{mm} \), those 315.7 g of vision and SLAM bricks push distal hand-worn mass to <b>825.2 g per hand</b> (1.65 kg per pair) and add $2,350 per pair in cameras and phones. Whenever the operator pitches or rolls the wrist by \( \alpha = 30^\circ \) during tabletop manipulation, the high dorsal center of mass adds an inverted-pendulum overturning moment:</p>
+        <div class="post-eq">\[ \begin{gathered} \tau_{\mathrm{tilt}}(\alpha) = \sum_{i \in \mathrm{distal}} m_i\, g \bigl( r_{x,i}\cos\alpha + \lvert h_{z,i}\rvert\sin\alpha \bigr), \\ \tau_{\mathrm{tilt}}(30^\circ) = 0.629\ \mathrm{N{\cdot}m}\ \text{(as-is)} \quad \text{vs.} \quad 0.297\text{–}0.334\ \mathrm{N{\cdot}m}\ \text{(with-phone)}, \\ 0.186\text{–}0.223\ \mathrm{N{\cdot}m}\ \text{(optimal phone-free Stereo-VIO)} \end{gathered} \label{eq:tilt} \]</div>
         <p>Combined with a 350 g manipulated object (\( 0.549\ \mathrm{N{\cdot}m} \)), the baseline dorsal-phone rig reaches <b>16.8% MVC</b> for a 5th-percentile female wrist (\( 7.0\ \mathrm{N{\cdot}m} \)), exceeding the 15% ISO 11226 continuous endurance limit while driving 3D wrist rotational inertia to <b>100.1 kg&middot;cm&sup2;</b> and Moore&ndash;Garg Strain Index to <b>13.5</b>.</p>
-        <p>Simply strapping the iPhone onto the forearm cuff breaks SLAM and wrist kinematics. Ray-casting the 3D human-arm assembly confirms three failure modes: a forearm phone only tracks forearm pose rather than true palm pose across a bending wrist, laying it flat face-up points its rear cameras and LiDAR (\( -Z \)) straight into the aluminum cuff lid (<b>0.0% scene visibility</b>), and standing it upright (\( 90^\circ \)) on the forearm places the operator&rsquo;s moving dorsal hand inside <b>25.4%</b> of the wide-angle camera frustum.</p>
-        <p>At the same time, labs running the existing open-source NVIDIA <code>DexUMI</code> pipeline often want plug-and-play compatibility with Apple <code>Record3D</code> smartphones or SteamVR / OptiTrack pucks on day one before migrating production fleets to phone-free Stereo-VIO. To support every workflow with <b>zero PCB changes</b>, the 1.6 mm CNC Al 6061-T6 dorsal plate (<code>DH-03</code>) provides both front-brow M2 optical datum bores (\( X = -74.5\ \mathrm{mm},\, Y = \pm 21.0\ \mathrm{mm} \)) and rear over-wrist M2 accessory bores (\( X = -42.0\ \mathrm{mm},\, Y = \pm 24.0\ \mathrm{mm} \)), accepting three interchangeable bolt-on modules:</p>
+        <p>Note why an iPhone running Apple ARKit cannot simply lie flat or move onto the forearm. Apple ARKit fuses rear-camera optical flow with the iPhone&rsquo;s internal IMU using a factory-locked rigid transform inside closed iOS firmware, so laying a phone flat aims its camera into the hand (\( 0\% \) scene) or ceiling (and a 45&deg; mirror reflects optical flow against the IMU axes), while standing a phone on the forearm places the flexing dorsal hand inside <b>25.4%</b> of the SLAM FOV and misses wrist rotation.</p>
+        <p>Instead, a single 1.6 mm CNC Al 6061-T6 dorsal datum plate provides both front-brow M2 optical bores (\( X = -74.5\ \mathrm{mm},\, Y = \pm 21.0\ \mathrm{mm} \)) and rear over-wrist M2 accessory bores (\( X = -42.0\ \mathrm{mm},\, Y = \pm 24.0\ \mathrm{mm} \)), supporting three clean configurations with <b>zero PCB changes</b>:</p>
         <ul class="plain">
-          <li><b>Mode 1, Drop-in NVIDIA <code>DexUMI</code> / Apple <code>Record3D</code> iPhone ARKit (425.8&ndash;460.8 g distal, 12.1&ndash;12.7% MVC):</b> An over-wrist 13.9 g low-CG landscape smartphone clamp (68&ndash;82 mm width, covering iPhone 15/16 Pro, Pro Max, and Android ARCore phones) locks onto the universal shoe at \( Z_{\mathrm{top}} = 120.1\ \mathrm{mm} \) (39 mm lower than the 159 mm baseline tower) while still moving rigidly with the palm for true 6-DoF wrist pose. Shifting the landscape phone +12.0 mm ulnar (\( Y \in [-61.3, +85.3\ \mathrm{mm}] \)) tucks its radial edge inside the thumb envelope for <b>+16.4 mm phone-to-phone clearance</b> during bimanual pinch, leaves the rear triple-camera and ToF LiDAR <b>100.0% unobstructed</b> (625/625 ARKit rays and 441/441 LiDAR rays clear), routes the ulnar <code>Record3D</code> USB-C cable cleanly to a forearm clip, and preserves <b>14.94 mm positive 3D clearance</b> against the forearm heatsink even at full <b>+60&deg; dorsal wrist extension</b>. Below it on the front brow, a &lt;6 g global-shutter UVC wrist camera pod replaces the 53 g ulnar <code>OAK-1-W</code> as a standard <code>/dev/video0</code> stream, while the <code>RP2350A</code> maps the 15 closed-loop <code>-(q1+q2+q3)</code> joint sums 1-to-1 into <code>DexUMI</code>&rsquo;s serial packet.</li>
-          <li><b>Mode 2, Universal 1/4&Prime;-20 UNC + 15 mm ARRI Tracker Shoe (292.2&ndash;327.2 g distal, 10.9&ndash;11.5% MVC):</b> Removing the phone clamp exposes a standard 1/4&Prime;-20 UNC brass insert flanked by dual &Oslash;3.0 mm anti-twist locating pin bores at 15.0 mm ARRI pitch on an arched bridge that keeps the 22&times;30 mm dorsal skin vent 100% open. Teams using Lighthouse or optical motion capture bolt on an <b>HTC Vive Tracker 3.0 (75 g)</b>, <b>Vive Ultimate Tracker (94 g)</b>, or <b>OptiTrack / Vicon marker plate</b> alongside the &lt;6 g front-brow UVC wrist camera.</li>
-          <li><b>Mode 3, Phone-Free 42.00 mm Global-Shutter Stereo-VIO Fleet Mode (221.1&ndash;256.1 g distal, 10.6&ndash;11.2% MVC, 0 phones):</b> Two &lt;5.5 g global-shutter CMOS heads bolt onto the front brow at \( Y = \pm 21.0\ \mathrm{mm} \) and \( Z = 60.1\ \mathrm{mm} \) with &lt;10 &mu;s hardware <code>FSYNC</code> to the 1 kHz palm IMU (<code>ICM-42688-P</code>) and a second 1 kHz forearm IMU, streaming both UVC cameras and 15-DoF hand telemetry over a single USB 2.0 High-Speed cable per arm. Ray-casting verifies <b>100.0% clear sightlines</b> (475/475 rays per camera) for stereo VIO (<code>cuVSLAM</code> / <code>OpenVINS</code>) plus 0.25 mm pinch stereo depth at 137 mm range (inside iPhone LiDAR&rsquo;s &lt;250 mm blind zone), saving $2,000 in smartphones per bimanual station.</li>
+          <li><b>Optimal (Phone-Free 42.0 mm Global-Shutter Stereo-VIO, 218.3&ndash;253.3 g distal, 10.6&ndash;11.2% MVC, $90/pair):</b> Two 3.35 g bare global-shutter CMOS heads bolt onto the front brow at \( Y = \pm 21.0\ \mathrm{mm} \) and \( Z = 60.1\ \mathrm{mm} \) (only 23 mm tall) with &lt;10 &mu;s hardware <code>FSYNC</code> to the onboard 1 kHz palm IMU (<code>ICM-42688-P</code>) and a second 1 kHz forearm IMU, offloading both UVC bridges under the forearm heatsink over a single USB-C cable. Ray-casting verifies <b>100.0% clear sightlines</b> (475/475 rays per camera) for host-side stereo VIO (<code>cuVSLAM</code> / <code>OpenVINS</code>) plus 0.25 mm valley-aligned pinch depth at 137 mm range (inside iPhone LiDAR&rsquo;s &lt;250 mm blind zone), saving $2,000 in smartphones per pair.</li>
+          <li><b>Optional (Zero-Camera Fiducial &amp; MoCap Cap, 210.0&ndash;245.0 g distal, 10.5&ndash;11.1% MVC, $12/pair):</b> When a humanoid robot or fixed tabletop booth already observes the workspace from ego-head or overhead cameras, putting any camera on the human wrist or robot gripper adds unnecessary payload and snag volume. Leaving the wrist camera ports unpopulated and bolting a 12.3 g passive AprilTag and 4-ball IR MoCap cap onto the over-wrist arch fuses drift-free external 6-DoF wrist pose with the onboard 1 kHz dual IMUs across brief occlusions, while the five non-magnetic fingertip tactile pods capture blind contact forces (an interchangeable 1/4&Prime;-20 UNC + 15 mm ARRI shoe also accepts SteamVR Vive Trackers).</li>
+          <li><b>With-Phone (Drop-in NVIDIA <code>DexUMI</code> / <code>Record3D</code> iPhone ARKit, 423.0&ndash;458.0 g distal, 12.1&ndash;12.6% MVC):</b> For immediate compatibility with NVIDIA&rsquo;s stock <code>Record3D</code> pipeline, a 13.9 g low-CG landscape smartphone clamp (68&ndash;82 mm phones) sits directly over the wrist at \( Z_{\mathrm{top}} = 120.1\ \mathrm{mm} \) (39 mm lower than the 159 mm baseline tower) shifted +12.0 mm ulnar for <b>+16.4 mm bimanual thumb-pinch clearance</b>, <b>100.0% clear ARKit and LiDAR sightlines</b>, and <b>14.94 mm positive 3D clearance</b> at full <b>+60&deg; dorsal wrist extension</b>, paired with a &lt;6 g front-brow UVC wrist camera (<code>/dev/video0</code>) replacing the 53 g <code>OAK-1-W</code>.</li>
         </ul>
 
         <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png" alt="1:1 three-column 3D human wearability and ray-cast SLAM sightline comparison across As-Is GEAR DexUMI with iPhone tower, Universal Low-CG iPhone ARKit mode for drop-in DexUMI Record3D use, and Phone-Free 42 mm Stereo-VIO mode" /></div>
-          <figcaption>1:1 human wearability and ray-cast sightline verification across three 6-DoF SLAM configurations on the same 50th-percentile right arm. Left: published GEAR DexUMI cantilevers 825.2 g distal to the wrist (16.8% MVC &gt; 15% ISO 11226 limit) and splays four fingers to 99.3 mm. Center: universal over-wrist iPhone ARKit mode stays drop-in compatible with NVIDIA <code>DexUMI</code> and <code>Record3D</code> at 426&ndash;461 g distal (12.1&ndash;12.7% MVC) with 100.0% clear ARKit/LiDAR rays, a &lt;6 g valley UVC wrist camera, and 14.9 mm clearance at +60&deg; wrist extension. Right: phone-free 42.0 mm Stereo-VIO drops distal mass to 221&ndash;256 g (10.6&ndash;11.2% MVC) with zero smartphones. <span class="tag hw">3D SLAM fit</span></figcaption>
+          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png" alt="1:1 three-column 3D wearability and ray-cast SLAM sightline comparison across As-Is GEAR DexUMI with iPhone tower, With-Phone Low-CG iPhone ARKit mode, and Optimal Phone-Free 42 mm Stereo-VIO mode" /></div>
+          <figcaption>1:1 wearability and ray-cast sightline verification across three 6-DoF SLAM configurations on the same 50th-percentile hand form. Left: published GEAR DexUMI cantilevers 825.2 g distal to the wrist (16.8% MVC &gt; 15% ISO 11226 limit) and splays four fingers to 99.3 mm. Center: the With-Phone low-CG landscape iPhone mode stays drop-in compatible with NVIDIA <code>DexUMI</code> and <code>Record3D</code> at 423&ndash;458 g distal (12.1&ndash;12.6% MVC) with 100.0% clear ARKit/LiDAR rays and 14.9 mm clearance at +60&deg; wrist extension. Right: the Optimal Phone-Free 42.0 mm Stereo-VIO configuration drops distal mass to 218&ndash;253 g (10.6&ndash;11.2% MVC) with zero smartphones. <span class="tag hw">3D SLAM fit</span></figcaption>
         </figure>
 
         <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_universal_mounts_verification.png" alt="Universal 1/4-20 UNC SteamVR HTC Vive Tracker 3.0 mode and front-workspace optical, ToF LiDAR, ulnar USB-C, and +16.4 mm bimanual thumb clearance verification of the iPhone ARKit mode" /></div>
-          <figcaption>Multi-device optical and kinematic verification on the universal <code>DH-03</code> CNC dorsal datum. Left: standard 1/4&Prime;-20 UNC + 15 mm ARRI shoe carrying an HTC Vive Tracker 3.0 above the open 22&times;30 mm skin vent alongside the &lt;6 g front-brow UVC wrist camera (292&ndash;327 g distal, 10.9&ndash;11.5% MVC). Right: front-workspace view of the over-wrist iPhone ARKit mode confirming 100.0% unobstructed triple-camera and ToF LiDAR optics beside the offset clamp spine, ulnar <code>Record3D</code> USB-C strain relief, and +16.4 mm bimanual phone-to-phone clearance tucked inside the radial thumb contour. <span class="tag hw">universal mount</span></figcaption>
+          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_universal_mounts_verification.png" alt="Optional Zero-Camera AprilTag and 4-ball IR MoCap fiducial cap mode alongside front-workspace optical, ToF LiDAR, ulnar USB-C, and +16.4 mm bimanual thumb clearance verification of the With-Phone ARKit mode" /></div>
+          <figcaption>Modular dorsal options on the same CNC datum plate. Left: Optional Zero-Camera configuration carrying a 12.3 g passive AprilTag and 4-ball IR MoCap cap over the open 22&times;30 mm skin vent for humanoid-head or fixed-booth tracking with zero phones and zero gripper cameras (210&ndash;245 g distal, 10.5&ndash;11.1% MVC, $12/pair). Right: front-workspace view of the With-Phone ARKit mode confirming 100.0% unobstructed triple-camera and ToF LiDAR optics beside the offset clamp spine, ulnar <code>Record3D</code> USB-C strain relief, and +16.4 mm bimanual phone-to-phone clearance tucked inside the radial thumb contour. <span class="tag hw">modular options</span></figcaption>
         </figure>
 
         <div class="post-scroll">
           <table>
             <thead>
-              <tr><th>6-DoF mode</th><th class="num">Distal mass</th><th class="num">30&deg; torque / inertia</th><th class="num">%MVC</th><th>FOV &amp; host interface</th></tr>
+              <tr><th>Configuration</th><th class="num">Distal mass</th><th class="num">30&deg; torque / inertia</th><th class="num">%MVC</th><th>Vision &amp; host interface</th></tr>
             </thead>
             <tbody>
               <tr><td><b>As-is + iPhone</b></td><td class="num">825 g</td><td class="num">0.63 N&middot;m / 100 kg&middot;cm&sup2;</td><td class="num"><b>16.8%</b></td><td><code>Record3D</code> + 53 g ulnar <code>OAK-1-W</code></td></tr>
-              <tr><td><b>Universal iPhone</b></td><td class="num"><b>426&ndash;461 g</b></td><td class="num"><b>0.30&ndash;0.34 / 34&ndash;38</b></td><td class="num"><b>12.1&ndash;12.7%</b></td><td>100% ARKit/LiDAR, +60&deg; ext, 1:1 <code>DexUMI</code></td></tr>
-              <tr><td><b>1/4&Prime;-20 Vive</b></td><td class="num"><b>292&ndash;327 g</b></td><td class="num"><b>0.22&ndash;0.25 / 24&ndash;29</b></td><td class="num"><b>11.0&ndash;11.5%</b></td><td>SteamVR / MoCap + &lt;6 g UVC cam</td></tr>
-              <tr><td><b>42 mm Stereo-VIO</b></td><td class="num"><b>221&ndash;256 g</b></td><td class="num"><b>0.19&ndash;0.23 / 22&ndash;27</b></td><td class="num"><b>10.6&ndash;11.1%</b></td><td>100% SLAM, &lt;10 &mu;s FSYNC, 0 phones</td></tr>
+              <tr><td><b>With-Phone (ARKit)</b></td><td class="num"><b>423&ndash;458 g</b></td><td class="num"><b>0.30&ndash;0.33 / 33&ndash;38</b></td><td class="num"><b>12.1&ndash;12.6%</b></td><td>100% ARKit/LiDAR, +60&deg; ext, 1:1 <code>DexUMI</code></td></tr>
+              <tr><td><b>Optimal (Stereo-VIO)</b></td><td class="num"><b>218&ndash;253 g</b></td><td class="num"><b>0.19&ndash;0.22 / 22&ndash;26</b></td><td class="num"><b>10.6&ndash;11.2%</b></td><td>100% SLAM, &lt;10 &mu;s FSYNC, 0 phones ($90/pr)</td></tr>
+              <tr><td><b>Optional (Zero-Cam)</b></td><td class="num"><b>210&ndash;245 g</b></td><td class="num"><b>0.18&ndash;0.21 / 21&ndash;26</b></td><td class="num"><b>10.5&ndash;11.1%</b></td><td>Head/booth cam + AprilTag/IR + 1 kHz IMU ($12/pr)</td></tr>
             </tbody>
           </table>
         </div>
 
         <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_complete_assembly_inspection.png" alt="Complete unified 34-SKU 3D assembly and exploded-lid view exposing the populated 4-layer forearm mainboard PCB, U-frame dorsal hub PCB around the 22x30 mm skin vent, and 1D flex ribbons" /></div>
-          <figcaption>Complete unified mechanical and PCB assembly (34 custom SKUs including modular iPhone/1/4&Prime;-20/Stereo-VIO adapters, 43 watertight STLs, 45 coaxial &Oslash;3.0 mm pivots). Removing the CNC heatsink and universal dorsal optical-inertial datum plate (right) exposes the 56&times;34 mm four-layer forearm mainboard (<code>RP2350A</code>, <code>FE1.1s</code> USB 2.0 hub, dual global-shutter UVC ports, 2nd 1 kHz IMU) and the 42&times;78 mm U-frame dorsal hub PCB around the sky-open 22&times;30 mm skin vent. <span class="tag hw">ECAD-MCAD</span></figcaption>
+          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_complete_assembly_inspection.png" alt="Complete unified 35-SKU 3D assembly and exploded-lid view exposing the populated 4-layer forearm mainboard PCB, U-frame dorsal hub PCB around the 22x30 mm skin vent, and 1D flex ribbons" /></div>
+          <figcaption>Complete unified mechanical and PCB assembly (35 custom SKUs across Optimal Stereo-VIO, Optional Zero-Camera Fiducial, and With-Phone adapters, 44 watertight STLs, 45 coaxial &Oslash;3.0 mm pivots). Removing the CNC heatsink and universal dorsal optical-inertial datum plate (right) exposes the 56&times;34 mm four-layer forearm mainboard (<code>RP2350A</code>, <code>FE1.1s</code> USB 2.0 hub, dual global-shutter UVC ports, 2nd 1 kHz IMU) and the 42&times;78 mm U-frame dorsal hub PCB around the sky-open 22&times;30 mm skin vent. <span class="tag hw">ECAD-MCAD</span></figcaption>
         </figure>
 
         <figure>
@@ -908,7 +909,7 @@
 
         <h3>For eight-hour ergonomics</h3>
         <ul class="plain">
-          <li><b>Universal CNC dorsal datum (iPhone ARKit, 1/4&Prime;-20 trackers, or 20.5 g Stereo-VIO):</b> A single 1.6 mm CNC Al 6061-T6 plate supports drop-in NVIDIA <code>DexUMI</code> iPhone <code>Record3D</code> capture (426&ndash;461 g, 12.1&ndash;12.7% MVC, 14.9 mm clearance at +60&deg; wrist extension), 1/4&Prime;-20 Vive or MoCap trackers (292&ndash;327 g), and phone-free 42.0 mm global-shutter Stereo-VIO (221&ndash;256 g, 0 phones) while keeping UVC bridge heat on the forearm (&lt;33 &deg;C skin).</li>
+          <li><b>One CNC dorsal datum (Optimal Stereo-VIO, Optional Zero-Camera, or With-Phone ARKit):</b> Supports phone-free 42.0 mm global-shutter Stereo-VIO (218&ndash;253 g, $90/pair), a zero-camera passive AprilTag and IR MoCap cap for humanoid-head or booth cameras (210&ndash;245 g, $12/pair), and drop-in NVIDIA <code>DexUMI</code> iPhone <code>Record3D</code> capture (423&ndash;458 g, 14.9 mm clearance at +60&deg; wrist extension) while keeping UVC bridge heat on the forearm (&lt;33 &deg;C skin).</li>
           <li><b>Zero rigid hardware between fingers:</b> Skin-flush 12 mm dorsal saddles and 0.8 mm breathable knit loops fit inside the 2.0 mm bare Ring&ndash;Pinky gap, while self-aligning 3R mini-bridges maintain at least 2.35 mm knuckle clearance to full fist with zero joint lockup.</li>
           <li><b>Cardan-compliant thumb CMC:</b> Replaces the rigid three-hinge thumb chain to prevent web-space pinching during 40&deg; pronation and pinky opposition.</li>
           <li><b>Non-magnetic 2.8 mm keyed fingertip dome:</b> Four-quadrant piezoresistive/capacitive sensing avoids pinch cross-talk and steel-bolt interference of magnetized elastomers while keeping palmar thickness under 3.0 mm for crisp tactile feel.</li>
@@ -937,12 +938,12 @@
               <tr><th>Metric</th><th class="num">As-is (cam / +iPhone)</th><th class="num">Stereo-VIO redesign</th><th>Change</th></tr>
             </thead>
             <tbody>
-              <tr><td>Smartphones / trackers supported</td><td class="num">2 iPhones (fixed tower)</td><td class="num"><b>0 phones</b> (or iPhone / 1/4&Prime;-20)</td><td>Drop-in <code>Record3D</code>, Vive, or phone-free Stereo-VIO</td></tr>
-              <tr><td>On-hand vision + SLAM sensor mass</td><td class="num">53.0 / <b>315.7 g</b></td><td class="num"><b>20.5 g</b> (Stereo-VIO)</td><td>&minus;93.5% (42 mm GS stereo + 1 kHz IMU)</td></tr>
-              <tr><td>Distal hand-worn mass</td><td class="num">562.5 / 825.2 g</td><td class="num"><b>221.1&ndash;256.1 g</b> (426&ndash;461 w/ phone)</td><td>&minus;44% w/ iPhone &middot; &minus;73% Stereo-VIO (+104.2 g forearm)</td></tr>
-              <tr><td>Wrist torque (horiz / 30&deg; tilt)</td><td class="num">0.497 / 0.629 N&middot;m</td><td class="num"><b>0.198&ndash;0.238 N&middot;m</b></td><td>&minus;52% to &minus;70% (0.300&ndash;0.337 w/ low-CG iPhone @ 30&deg;)</td></tr>
-              <tr><td>3D wrist rotational inertia</td><td class="num">74.0 / 100.1 kg&middot;cm&sup2;</td><td class="num"><b>22.1&ndash;26.8 kg&middot;cm&sup2;</b></td><td>&minus;62% w/ low-CG iPhone &middot; &minus;78% Stereo-VIO</td></tr>
-              <tr><td>5th-pct female %MVC (w/ 350 g)</td><td class="num">14.9% / <b>16.8%</b></td><td class="num"><b>10.6&ndash;11.2%</b> (12.1&ndash;12.7% phone)</td><td>Every mode stays safely below 15% ISO 11226 limit</td></tr>
+              <tr><td>Smartphones / cameras on hand</td><td class="num">2 iPhones + 2 OAK-1-W</td><td class="num"><b>0 phones</b> (Stereo or Zero-Cam)</td><td>Optional drop-in iPhone <code>Record3D</code> mount</td></tr>
+              <tr><td>On-hand vision + SLAM sensor mass</td><td class="num">53.0 / <b>315.7 g</b></td><td class="num"><b>20.5 g</b> (<b>12.3 g</b> Zero-Cam)</td><td>&minus;93.5% Stereo-VIO &middot; &minus;96.1% Zero-Cam cap</td></tr>
+              <tr><td>Distal hand-worn mass</td><td class="num">562.5 / 825.2 g</td><td class="num"><b>218&ndash;253 g</b> (210&ndash;245 Opt.)</td><td>423&ndash;458 g w/ iPhone (+104.2 g forearm cuff)</td></tr>
+              <tr><td>Wrist torque (horiz / 30&deg; tilt)</td><td class="num">0.497 / 0.629 N&middot;m</td><td class="num"><b>0.195&ndash;0.234 N&middot;m</b></td><td>&minus;53% to &minus;70% (0.297&ndash;0.334 w/ low-CG iPhone @ 30&deg;)</td></tr>
+              <tr><td>3D wrist rotational inertia</td><td class="num">74.0 / 100.1 kg&middot;cm&sup2;</td><td class="num"><b>21.6&ndash;26.4 kg&middot;cm&sup2;</b></td><td>&minus;62% w/ low-CG iPhone &middot; &minus;78% Stereo-VIO</td></tr>
+              <tr><td>5th-pct female %MVC (w/ 350 g)</td><td class="num">14.9% / <b>16.8%</b></td><td class="num"><b>10.6&ndash;11.2%</b> (12.1&ndash;12.6% phone)</td><td>Every configuration stays below 15% ISO 11226 limit</td></tr>
               <tr><td>Forward / upper SLAM FOV clear</td><td class="num">ARKit (159 mm tower)</td><td class="num"><b>100.0%</b> (ARKit, LiDAR &amp; Stereo)</td><td>14.9 mm clr @ +60&deg; wrist ext &middot; +16.4 mm bimanual gap</td></tr>
               <tr><td>Camera ulnar roll bias</td><td class="num">0.035 N&middot;m</td><td class="num"><b>0.002 N&middot;m</b></td><td>&minus;94%</td></tr>
               <tr><td>Four-finger MCP span &amp; gap</td><td class="num">99.3 mm (26 mm clevis)</td><td class="num"><b>62.0 mm (0.8 mm loops)</b></td><td>Zero metal between fingers</td></tr>
@@ -950,7 +951,7 @@
               <tr><td>Palmar fingertip thickness</td><td class="num">~17.5 mm</td><td class="num"><b>2.8 mm</b></td><td>&minus;84%</td></tr>
               <tr><td>Dorsal skin temperature</td><td class="num">~37&ndash;43.5 &deg;C</td><td class="num"><b>&lt;33 &deg;C</b></td><td>Dual UVC on forearm + 22&times;30 mm vent</td></tr>
               <tr><td>Donning / doffing time</td><td class="num">~90 s</td><td class="num"><b>~22 s</b></td><td>Integrated washable sleeve</td></tr>
-              <tr><td>Custom CNC / flex SKUs</td><td class="num">42 CNC &middot; 40 wires</td><td class="num"><b>3 CNC &middot; 28 MJF &middot; 2 flex</b></td><td>43 watertight fab STLs across all 3 mounts</td></tr>
+              <tr><td>Custom CNC / flex SKUs</td><td class="num">42 CNC &middot; 40 wires</td><td class="num"><b>3 CNC &middot; 29 MJF &middot; 2 flex</b></td><td>44 watertight fab STLs across all options</td></tr>
               <tr><td>Fingertip pod swap</td><td class="num">~15 min</td><td class="num"><b>~10 s</b></td><td>$12&ndash;$18 nail-bed pogo pod</td></tr>
               <tr><td>Touch labor (100 / 500 pairs)</td><td class="num">11.0 / 9.5 h</td><td class="num"><b>1.25 / 0.9 h</b></td><td>&minus;89% / &minus;91%</td></tr>
               <tr><td><b>Unit COGS (100 pairs, excl. phones)</b></td><td class="num"><b>$3,315</b> (+$2k phones)</td><td class="num"><b>$920</b> ($0 phones)</td><td><b>&minus;72%</b> (&minus;83% vs phone-equipped rig)</td></tr>
@@ -971,7 +972,7 @@
         <h2>Takeaways</h2>
         <ol class="steps">
           <li><b>Billet waste tells only half the story.</b> A 9.2 : 1 buy-to-fly ratio inflates CNC quotes, yet anodize masking, Swiss-turned micro-pins, and manual sensor rework dominate yield risk.</li>
-          <li><b>One universal dorsal datum bridges existing iPhone pipelines and phone-free fleets.</b> Instead of strapping a phone to the forearm where wrist flexion occludes 25.4% of SLAM features, a single CNC Al 6061-T6 dorsal plate supports low-CG over-wrist iPhone <code>Record3D</code> capture for immediate NVIDIA <code>DexUMI</code> compatibility (426&ndash;461 g, 12.1&ndash;12.7% MVC), standard 1/4&Prime;-20 Vive or MoCap pucks (292&ndash;327 g), and phone-free 42.0 mm global-shutter Stereo-VIO (221&ndash;256 g, 10.6&ndash;11.2% MVC, saving $2,000 per pair in smartphones).</li>
+          <li><b>One dorsal datum supports phone-free Stereo-VIO, zero-camera booths, and drop-in iPhone pipelines.</b> Instead of strapping a phone to the forearm where wrist flexion occludes 25.4% of SLAM features, a single CNC Al 6061-T6 dorsal plate supports Optimal phone-free 42.0 mm global-shutter Stereo-VIO (218&ndash;253 g, $90/pair), an Optional zero-camera passive AprilTag and IR MoCap cap for humanoid-head or booth cameras (210&ndash;245 g, $12/pair), and With-Phone over-wrist iPhone <code>Record3D</code> capture for immediate NVIDIA <code>DexUMI</code> compatibility (423&ndash;458 g, 12.1&ndash;12.6% MVC).</li>
           <li><b>Separate wear parts from electronics.</b> A nail-bed blind-mate dock and &le;3.0 mm non-magnetic pod turn a fragile lab glove into a maintainable floor tool with $12&ndash;$18 ten-second swaps.</li>
           <li><b>Keep the tactile core hand-agnostic and multi-source.</b> Vision and soft gloves will absorb pure pose capture. Reliable, non-magnetic normal and shear sensing paired with lightweight stereo VIO keeps unit cost near $920 at 100 pairs and relevant through 2031.</li>
         </ol>
@@ -1333,50 +1334,50 @@
         draw();
       })();
 
-      // ---- Interactive 3D CAD Viewer Controls (6 Full 3D Multi-Device Assemblies) ----
+      // ---- Interactive 3D CAD Viewer Controls (6 Clean Wearable Configurations) ----
       (function() {
         var mv = document.getElementById('cad-viewer-3d');
         var cap = document.getElementById('v3d-caption');
         if (!mv) return;
         var models = {
-          ergo_iphone: {
-            src: 'assets/gear-dexumi/ergo-human-iphone-arkit-3d.glb',
-            poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
-            orbit: '36deg 64deg 108%',
-            caption: 'Drop-in NVIDIA <code>GEAR DexUMI</code> compatible mode worn on a 50th-percentile right human arm: over-wrist low-CG landscape iPhone 15 Pro running <code>Record3D</code> USB ARKit SLAM (100.0% clear 75&deg;&times;60&deg; camera and ToF LiDAR sightlines, 14.94 mm clearance at +60&deg; wrist extension, +16.4 mm bimanual thumb-pinch gap) paired with a &lt;6 g front-brow global-shutter UVC wrist camera (<code>/dev/video0</code>, 425.8&ndash;460.8 g distal, 12.1&ndash;12.7% MVC). <span class="tag hw">DexUMI-ready 3D</span>'
-          },
-          ergo_vive: {
-            src: 'assets/gear-dexumi/ergo-human-vive-tracker-3d.glb',
-            poster: 'assets/gear-dexumi/fig_3d_universal_mounts_verification.png',
-            orbit: '36deg 64deg 108%',
-            caption: 'Universal 1/4&Prime;-20 UNC + 15 mm ARRI anti-twist tracker shoe carrying an HTC Vive Tracker 3.0 (75 g) above the open 22&times;30 mm dorsal skin vent alongside the &lt;6 g front-brow UVC wrist policy camera (292.2&ndash;327.2 g distal, 10.9&ndash;11.5% MVC, zero PCB changes). Also accepts Vive Ultimate and OptiTrack / Vicon marker plates. <span class="tag hw">1/4&Prime;-20 tracker 3D</span>'
-          },
           ergo_human: {
             src: 'assets/gear-dexumi/ergo-human-phone-cam-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 108%',
-            caption: 'Phone-free fleet mode worn on a 50th-percentile right human arm, including all custom mechanical SKUs, four 4-layer and flex PCBs, 45 coaxial <code>igus</code>/SS304 pivots, and the 42.0 mm front-brow global-shutter Stereo-VIO bar with dual 1 kHz IMUs (221.1&ndash;256.1 g distal, 100.0% clear forward SLAM FOV, 0 phones). <span class="tag hw">3D SLAM fit</span>'
+            caption: 'Optimal phone-free Stereo-VIO configuration worn on a 50th-percentile right hand form, combining contoured Pearl-Mist dorsal shells, low-profile elastomer knuckle fairings, four 4-layer and flex PCBs, 45 coaxial <code>igus</code>/SS304 pivots, and a 42.0 mm front-brow global-shutter Stereo-VIO bar with dual 1 kHz IMUs (218.3&ndash;253.3 g distal, 100.0% clear SLAM FOV, 0 phones). <span class="tag hw">optimal 3D</span>'
+          },
+          ergo_fid: {
+            src: 'assets/gear-dexumi/ergo-human-fiducial-cap-3d.glb',
+            poster: 'assets/gear-dexumi/fig_3d_universal_mounts_verification.png',
+            orbit: '36deg 64deg 108%',
+            caption: 'Optional Zero-Camera configuration for humanoid-head or fixed-booth cameras: a 12.3 g passive AprilTag and 4-ball IR MoCap cap arches over the open 22&times;30 mm dorsal vent and fuses external 6-DoF wrist tracking with the onboard 1 kHz dual IMUs and five fingertip tactile pods (210.0&ndash;245.0 g distal, 0 phones, 0 wrist cameras, $12/pair). <span class="tag hw">zero-camera 3D</span>'
+          },
+          ergo_iphone: {
+            src: 'assets/gear-dexumi/ergo-human-iphone-arkit-3d.glb',
+            poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
+            orbit: '36deg 64deg 108%',
+            caption: 'With-Phone drop-in NVIDIA <code>GEAR DexUMI</code> mode: over-wrist low-CG landscape iPhone 15 Pro running <code>Record3D</code> USB ARKit SLAM (100.0% clear 75&deg;&times;60&deg; camera and ToF LiDAR sightlines, 14.94 mm clearance at +60&deg; wrist extension, +16.4 mm bimanual thumb-pinch gap) paired with a &lt;6 g front-brow global-shutter UVC wrist camera (<code>/dev/video0</code>, 423.0&ndash;458.0 g distal). <span class="tag hw">with-phone 3D</span>'
           },
           asis_human: {
             src: 'assets/gear-dexumi/asis-human-phone-cam-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 112%',
-            caption: 'Published NVIDIA GEAR DexUMI 3D CAD worn on the same 50th-percentile human right arm with its dorsal cantilevered iPhone 15 Pro ARKit tower (Z = +159 mm) and ulnar 53 g <code>OAK-1-W</code> camera (825.2 g distal on hand, 99.3 mm forced finger splay, 16.8% MVC with 350 g load). <span class="tag hw">baseline 3D</span>'
+            caption: 'Published NVIDIA GEAR DexUMI 3D CAD worn on the same 50th-percentile right arm with its dorsal cantilevered iPhone 15 Pro ARKit tower (Z = +159 mm) and ulnar 53 g <code>OAK-1-W</code> camera (825.2 g distal on hand, 99.3 mm forced finger splay, 16.8% MVC with 350 g load). <span class="tag hw">baseline 3D</span>'
           },
           hand: {
             src: 'assets/gear-dexumi/ergo-hand-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_complete_assembly_inspection.png',
             orbit: '38deg 62deg 110%',
-            caption: 'Complete unified hardware and PCB assembly without the human mesh: orbit freely to inspect the universal CNC dorsal datum plate, 42.0 mm valley-aligned Stereo-VIO bar, sky-open 22&times;30 mm dorsal skin vent, curved phalanx saddles, 2.8 mm non-magnetic palmar tactile domes, 2-axis CNC Cardan thumb yoke, and vented forearm heatsink cuff. <span class="tag hw">all-in-one 3D</span>'
+            caption: 'Complete unified hardware and PCB assembly without the hand form: orbit freely to inspect the universal CNC dorsal datum plate, 42.0 mm valley-aligned Stereo-VIO bar, sky-open 22&times;30 mm dorsal skin vent, contoured phalanx saddles, 2.8 mm non-magnetic palmar tactile pads, 2-axis CNC Cardan thumb yoke, and vented forearm heatsink cuff. <span class="tag hw">hardware 3D</span>'
           },
           finger: {
             src: 'assets/gear-dexumi/ergo-finger-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_finger_closeup.png',
             orbit: '16deg 78deg 114%',
-            caption: 'Close-up of the production sealed 3R index-finger module on a 50th-percentile human index finger: three 0.8 mm breathable knit loops, &ge;1.05 mm sealed clevis walls, flush pivot medallions, TPU wipe-clean flex shrouds, dorsal nail-bed pogo dock, and 2.8 mm palmar tactile dome. <span class="tag hw">3R module</span>'
+            caption: 'Close-up of the contoured sealed 3R index-finger module on a 50th-percentile index finger: three 0.8 mm breathable knit bands, Pearl-Mist dorsal saddles, color-matched flush pivot caps, low-profile sloped elastomer fairings, dorsal nail-bed pogo dock, and 2.8 mm palmar tactile pad. <span class="tag hw">3R module</span>'
           }
         };
-        var activeModel = 'ergo_iphone';
+        var activeModel = 'ergo_human';
         var modeBtns = document.querySelectorAll('#viewer-3d .sim-presets .sim-btn[data-model]');
         var bReset = document.getElementById('v3d-reset');
         var bRotate = document.getElementById('v3d-rotate');
