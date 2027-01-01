@@ -63,6 +63,21 @@ summary:hover {color:var(--accent)}
 .grid {padding-bottom:2em; color:var(--text-secondary)}
 .grid section {scroll-margin-top:5em}
 .grid [hidden] {display:none}
+.talk-year {display:grid; grid-template-columns:5em minmax(0,1fr); column-gap:1em; font-size:.94rem}
+.talk-year + .talk-year {border-top:1px solid var(--border)}
+.talk-year h3 {padding-top:1.05em; font-size:1.05em; color:var(--text); font-variant-numeric:tabular-nums}
+.talk-year li {display:flex; justify-content:space-between; gap:1em; padding:1.1em 0}
+.talk-year li + li {border-top:1px solid var(--border)}
+.talk-year li span {color:var(--muted); font-size:.93em; flex:none}
+.talk-year a {font-weight:550; color:var(--text)}
+.talk-year a:hover {color:var(--accent)}
+.talk-year a::after {content:"\00a0↗"; color:var(--accent); font-size:.88em}
+.talk-year p {margin-top:.22em; font-size:.94em}
+@media(max-width:760px){
+  .talk-year {grid-template-columns:1fr}
+  .talk-year h3 {padding-top:.8em; color:var(--muted)}
+  .talk-year li {flex-direction:column; gap:.3em; padding:.8em 0}
+}
 .service {font-size:.94rem}
 .service > div {display:grid; grid-template-columns:10em minmax(0,1fr) 6em; gap:.45em 1em; padding:1.1em 0}
 .service > div + div {border-top:1px solid var(--border)}
