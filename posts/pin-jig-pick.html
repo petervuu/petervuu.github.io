@@ -1,10 +1,10 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
   <head>
-    <title>How our humanoid picks up and carries a 6 kg battery-cell jig - Minh Nhat Vu</title>
+    <title>How our humanoid carries a 6 kg battery jig without a trained policy | Minh Nhat Vu</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A tutorial note on autonomous bimanual handling of a 6 kg Pin-JIG with a humanoid robot, using a readable skill graph instead of a trained policy.">
+    <meta name="description" content="How a humanoid uses a graph of skills to lift a battery jig, why a 2 cm error matters and what we tested in simulation.">
 
     <script>
       (function() {
@@ -21,6 +21,8 @@
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 
     <link rel="stylesheet" href="../style.css?v=7">
+    <link rel="stylesheet" href="../article.css">
+    <script defer src="../article.js"></script>
   </head>
 
   <body id="body">
@@ -28,39 +30,50 @@
     <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"></button>
 
     <div class="post">
-      <a class="post-back" href="../index.html">&larr; Minh Nhat Vu</a>
+      <a class="post-back" href="../index.html#blog">← Minh Nhat Vu · Blog</a>
 
       <div class="post-hero">
-        <div class="post-kicker">Tutorial note &middot; bimanual loco-manipulation</div>
-        <h1>How our humanoid picks up and carries a 6&nbsp;kg battery-cell jig without a trained policy</h1>
-        <p class="post-lead">The robot walks to a pick cell, clamps a 6&nbsp;kg Pin-JIG between two tools, lifts it, and carries it to its place position. This note explains how the behaviour is built, how we improved it in simulation, and where simulation misled us.</p>
+        <div class="post-kicker">Tutorial · Two-arm manipulation</div>
+        <h1>How our humanoid carries a 6 kg battery jig without a trained policy</h1>
+        <p class="post-lead">In simulation, the robot lifted the jig in all 30 final trials. On the real robot, each tool landed about 2&nbsp;cm from its target. Here’s how we traced that gap back to an assumption about what the robot could see.</p>
         <div class="post-authors">Minh Nhat Vu and the VinRobotics team</div>
         <div class="post-affil">VinRobotics &middot; November 2026</div>
         <div class="post-buttons">
           <a href="https://youtu.be/LUkIpisAO1s">&#9654; Video</a>
           <a href="https://arxiv.org/abs/2607.05369">Graph-as-Policy paper</a>
-          <a href="mailto:minh.vn@vinuni.edu.vn">Contact</a>
+          <a href="#pose-error">The 2 cm error</a>
+          <a href="#results">Results</a>
         </div>
       </div>
 
       <figure>
         <div class="post-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/LUkIpisAO1s" title="Autonomous battery-cell jig handling with the VR-H5-D humanoid" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="video-cover" href="https://youtu.be/LUkIpisAO1s" data-embed="https://www.youtube-nocookie.com/embed/LUkIpisAO1s">
+            <img src="https://i.ytimg.com/vi/LUkIpisAO1s/hqdefault.jpg" alt="VR-H5-D at the battery jig station" referrerpolicy="no-referrer">
+            <span>▶ Play demo</span>
+          </a>
         </div>
         <figcaption style="text-align:center">One continuous run on the real robot. <span class="tag hw">hardware</span></figcaption>
       </figure>
 
       <div class="post-stats">
         <div><b>6 kg</b>jig carried with two arms</div>
-        <div><b>0</b>demonstrations or trained policies</div>
+        <div><b>0</b>task demonstrations used for training</div>
         <div><b>57% &rarr; 100%</b>success after ten rounds in simulation</div>
         <div><b>2 cm</b>hardware error that simulation missed</div>
       </div>
 
+      <nav class="reading-nav" aria-label="In this article">
+        <a href="#steps">Six steps</a>
+        <a href="#graph">Skill graph</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#pose-error">Hardware error</a>
+        <a href="#results">Results</a>
+      </nav>
       <div class="post-body">
-      <h2>The task</h2>
-      <p>A Pin-JIG is a fixture that holds battery cells. It weighs 6&nbsp;kg and is too wide for one hand, so the robot has to carry it with both arms. It does not grasp the jig with fingers. Each arm carries a tool that slides under a rail and rises into a V-shaped groove, which we call a <b>seat</b>. Once both tools sit in their seats, the jig is clamped and can be lifted.</p>
-      <p>This is why we say the task goes beyond grasping. The robot has to make contact in the right place with two arms at once, share the load, and then walk with it.</p>
+      <h2 id="task">How the robot holds the jig</h2>
+      <p>A battery jig holds cells in place during assembly. This one weighs 6&nbsp;kg and is too wide for a single hand. Each arm slides a tool under a rail, then raises it into a V-shaped groove called a <b>seat</b>.</p>
+      <p>Both tools must sit in their grooves before the robot lifts. The arms then share the load as the robot walks to the next station.</p>
       <div class="post-scroll">
         <table>
           <tbody>
@@ -105,11 +118,11 @@
         <figcaption>Side view of one tool. The tool tip \(p_i\) has to rise into the V-groove seat \(s_i\). The pick can succeed only if the error \(e_i\) stays inside the tolerance \(\varepsilon\).</figcaption>
       </figure>
 
-      <h2>Step by step: what you see in the video</h2>
+      <h2 id="steps">Six steps from pickup to placement</h2>
       <ol class="steps">
         <li><b>Hold the body still.</b> The legs, waist and head keep their pose. Only the two arms move, and they receive new joint targets 50 times per second.</li>
         <li><b>Find the jig.</b> The depth camera in the head sees the jig, and we fit the jig's CAD model to the depth points. The output is a single pose: where the robot believes the jig is.</li>
-        <li><b>Plan the arm motion.</b> From that pose we compute six waypoints for both arms: approach from the side, line up with the slot, go under the rails, rise into the two seats, and lift.</li>
+        <li><b>Plan the arm motion.</b> We use the estimated pose to compute six waypoints for each arm. These guide the tools under the rails, into the seats and through the lift.</li>
         <li><b>Seat the tools.</b> Each tool must end up within 15&nbsp;mm of its seat. If a tool catches under a rail, the robot lowers it, shifts it sideways, and pushes up again.</li>
         <li><b>Lift and tuck.</b> Both arms raise the jig together and pull it close to the body. The robot then checks that the jig really left the station and hangs less than 3&deg; tilted.</li>
         <li><b>Carry and place.</b> The robot walks to the place position and lowers the jig into its slot.</li>
@@ -118,9 +131,9 @@
       <div class="post-eq">\[ q_k = \arg\min_{q}\ \sum_{i \in \{L,R\}} \big\lVert \log\!\big( \mathrm{FK}_i(q)^{-1}\, \hat{T}\, W_{i,k} \big) \big\rVert^2 \quad \text{s.t.}\quad q_{\min} \le q \le q_{\max} . \label{eq:ik} \]</div>
       <p>Notice that \eqref{eq:ik} uses the estimate \(\hat{T}\), not the true pose \(T\). The arms go where the robot believes the jig is. Keep this in mind for the section on the 2&nbsp;cm error.</p>
 
-      <h2>The idea: a skill graph instead of a trained policy</h2>
-      <p>The six steps above are not learned from data. Each one is a small, named piece of code, a <b>skill</b>, such as "fit the CAD model" or "seat the tool". The skills are connected in a graph that says which skill runs after which, and what each one passes to the next.</p>
-      <p>We did not write this graph by hand. We follow a method called <a href="https://arxiv.org/abs/2607.05369">Graph-as-Policy</a> (GaP), which works like this:</p>
+      <h2 id="graph">How a skill graph controls the robot</h2>
+      <p>Each step calls a small piece of code, or <b>skill</b>. One skill fits the CAD model to the camera data. Another seats the tools. A graph specifies when each skill runs and what information it passes to the next one.</p>
+      <p>We used <a href="https://arxiv.org/abs/2607.05369">Graph-as-Policy</a> to build and refine that sequence in four stages.</p>
       <ol class="steps">
         <li><b>Write.</b> A language model composes the skills into a graph for the task.</li>
         <li><b>Rehearse.</b> A simulator runs the graph on many variations of the scene.</li>
@@ -162,7 +175,7 @@
       <div class="post-eq">\[ G_{k+1} = \mathrm{Edit}_{\mathrm{LLM}}\big( G_k,\ \mathcal{F}_k \big). \label{eq:edit} \]</div>
       <p>For a factory cell this is attractive for three reasons. An engineer can open the graph and read it. It needs no demonstrations. And when something fails, the log names the skill that failed and shows its inputs, so a fix is a small change in a file that can be reviewed before it reaches the robot.</p>
 
-      <h2>Improving the graph in simulation <span class="tag sim">simulation</span></h2>
+      <h2 id="simulation">Improving the graph in simulation <span class="tag sim">simulation</span></h2>
       <p>We ran this loop on our pick for ten rounds. In each round the graph was tested on \(N = 30\) new scenes and the language model made one edit, as in \eqref{eq:edit}. Between scenes we moved the station by up to &plusmn;35&nbsp;mm and &plusmn;8&deg;, changed its height, and varied colours, lighting and depth noise.</p>
       <figure>
         <div class="post-scroll post-chart post-card">
@@ -183,9 +196,9 @@
       </figure>
       <p><b>A lesson from this stage.</b> The biggest improvement came from a single number. The tools were sent 5&nbsp;mm too deep into the slot, so they caught on the rail and the robot had to retry the seating. Setting that offset to zero made every tool seat on the first try. Note that the success rate alone could not reveal this, because the pick succeeded either way. We only found it because we also tracked the cycle time and how close each tool came to the 15&nbsp;mm limit. If you tune a system like this, measure more than pass or fail.</p>
 
-      <h2>The catch: simulation knew too much</h2>
-      <p>After ten rounds the pick worked every time in simulation. On the real robot, each hand lands about 2&nbsp;cm away from where the plan put it. Why the difference?</p>
-      <p>In simulation, the robot's estimate of the jig pose was accurate to 1&nbsp;mm. We had varied where the jig <em>is</em>, but never the gap between where the jig is and where the robot <em>thinks</em> it is. On hardware that gap comes from camera calibration, the detector, and small offsets in each arm.</p>
+      <h2 id="pose-error">Why the simulator missed a 2 cm error</h2>
+      <p>We moved the jig between trials, but the simulated robot always knew its position to within 1&nbsp;mm. That made even a displaced jig easy to find.</p>
+      <p>On the real robot, camera calibration, detection errors and small offsets in each arm can put the tools about 20&nbsp;mm off target. The allowed error is only 15&nbsp;mm. To reproduce the failure, we needed to vary the robot’s estimate independently of the jig’s actual position.</p>
       <p>The equations make the problem visible. Write the estimate as the true pose plus a small error, \(\hat{T} = T \exp(\delta^{\wedge})\) with \(\delta \in \mathbb{R}^6\), and let \(b_i\) be the offset of arm \(i\) from imperfect kinematic calibration. Because the targets in \eqref{eq:ik} are built from \(\hat{T}\), a perfect controller still misses the seat by approximately</p>
       <div class="post-eq">\[ e_i \;\approx\; \big\lVert\, A_i\, \delta + b_i \,\big\rVert , \label{eq:miss} \]</div>
       <p>where the matrix \(A_i\) maps a pose error of the jig to a displacement of seat \(i\). Our rehearsal sampled the scene \(\xi\) in \eqref{eq:obj} but kept \(\delta \approx 0\) and \(b_i = 0\). The objective was therefore maximized in a region where \(e_i\) never comes close to \(\varepsilon\).</p>
@@ -219,7 +232,7 @@
       <p>A graph is robust when \(S_G(\sigma)\) stays high up to the error we expect on hardware, here \(\sigma \approx 20\) mm.</p>
       <p>So the run in the video succeeds for two reasons: the skills that react to contact (the re-seating in step 4), and a cell that we calibrated carefully by hand. Better tuning of the open-loop motion would not have helped.</p>
 
-      <h2>What we changed in the method</h2>
+      <h2>How we tested the proposed fixes</h2>
       <p>These findings led to five changes on top of Graph-as-Policy. Each one is labelled with how far it has been tested.</p>
 
       <h3>1. Rehearse the robot's own error, not only the scene <span class="tag sim">built, tested in simulation</span></h3>
@@ -246,7 +259,7 @@
       <p>Concretely, take \(n\) held-out cases where both the simulated gain \(\Delta^{\mathrm{sim}}_j\) and the real gain \(\Delta^{\mathrm{real}}_j\) are known, and compute the residuals \(r_j = |\Delta^{\mathrm{real}}_j - \Delta^{\mathrm{sim}}_j|\). Let \(\hat{q}\) be their \(\lceil (n+1)(1-\alpha) \rceil / n\) quantile. A new change with simulated gain \(\Delta^{\mathrm{sim}}\) is adopted without hardware trials only if</p>
       <div class="post-eq">\[ \Delta^{\mathrm{sim}} - \hat{q} > 0 . \label{eq:conformal} \]</div>
 
-      <h2>Summary of results</h2>
+      <h2 id="results">What we tested on the robot and in simulation</h2>
       <div class="post-scroll">
         <table>
           <thead><tr><th>Claim</th><th>Evidence today</th><th>Where</th></tr></thead>
@@ -262,7 +275,8 @@
       </div>
 
       <h2>What comes next</h2>
-      <p>First, ten logged trials on the robot. For each one we will record the estimated pose, the measured pose, the distance of each tool to its seat, and the tilt of the pelvis. This tells us how much of the 2&nbsp;cm a better camera calibration removes and how much needs a correction per arm. It also turns the bar chart above into a prediction of the real success rate, which the following ten trials can confirm or reject.</p>
+      <p>We plan to log ten hardware trials. For each pick, we’ll compare the estimated jig pose with the measured pose, record how far each tool lands from its seat and measure pelvic tilt.</p>
+      <p>These measurements should help separate camera error from arm calibration error. We’ll use them to predict the success rate, then check that prediction in ten more trials.</p>
       <p>After that come the press-triggered re-seat and the contact model at larger scale. The goal is a robot that adapts a two-arm contact skill to a new part in minutes, with fewer than ten trials on hardware, and that can say how much error it tolerates.</p>
 
       <h2>Takeaways</h2>
@@ -270,10 +284,24 @@
         <li><b>Readable policies are practical.</b> A graph of named skills can do a real two-arm task, and you can debug it by reading it.</li>
         <li><b>Measure more than success.</b> Cycle time and margins found a bug that the pass rate hid.</li>
         <li><b>Randomize what the robot believes.</b> Varying the scene is not enough if perception stays perfect.</li>
-        <li><b>Contact feedback beats tuning.</b> At 2&nbsp;cm of error, only the skills that react to contact keep the pick alive.</li>
+        <li><b>Test contact feedback.</b> In simulation, a 2&nbsp;cm error reduced the success rate of the original plan to 2%. We still need to measure how much contact feedback helps on hardware.</li>
       </ol>
 
       </div>
+
+      <aside class="article-end">
+        <a href="gear-dexumi-redesign.html">Read next · Redesigning GEAR DexUMI to reduce wrist strain →</a>
+        <details class="coffee">
+          <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2"/></svg> Buy me a coffee</summary>
+          <p>If this note helped you, you’re welcome to send a coffee via PayPal. Copy my email and paste it into the recipient field.</p>
+          <div class="support-actions">
+            <span class="recipient">peterming92@gmail.com</span>
+            <button type="button" hidden>Copy email</button>
+            <a href="https://www.paypal.com/us/digital-wallet/send-receive-money" target="_blank" rel="noopener noreferrer">Open PayPal ↗</a>
+          </div>
+          <span role="status"></span>
+        </details>
+      </aside>
 
       <div class="post-footer">Built on Graph-as-Policy (arXiv 2607.05369). Robot: VR-H5-D with Toolkep tools. Simulator: MuJoCo with the robot's own arm controller. Questions or ideas? <a href="mailto:minh.vn@vinuni.edu.vn">Reach out</a>.</div>
     </div>
@@ -292,5 +320,6 @@
       });
       update_theme_icon();
     </script>
+    <script defer src="../analytics.js"></script>
   </body>
 </html>

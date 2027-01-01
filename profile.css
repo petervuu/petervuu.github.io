@@ -1,97 +1,85 @@
 :root {
   color-scheme: dark;
   --bg: #101113;
-  --ink: #faf9f6;
-  --text: #b5b8bf;
-  --line: #323438;
+  --text: #faf9f6;
+  --text-secondary: #c5c6cb;
+  --muted: #a0a3ab;
+  --border: #313337;
+  --surface: #191a1d;
   --accent: #ff955d;
 }
-:root[data-theme=light] {
+:root[data-theme="light"] {
   color-scheme: light;
   --bg: #fcfbf8;
-  --ink: #17191c;
-  --text: #52565d;
-  --line: #d7d9dd;
+  --text: #17191c;
+  --text-secondary: #42464c;
+  --muted: #62656b;
+  --border: #deddd9;
+  --surface: #f5f4f0;
   --accent: #a53d08;
 }
-* {box-sizing:border-box}
-body {
-  margin:auto;
-  width:min(1100px,90%);
-  background:var(--bg);
-  color:var(--text);
-  font: 16px/1.6 Inter, sans-serif;
-  letter-spacing:-.014em;
-  overflow-wrap:anywhere;
+#main {width:min(56em, 91%); overflow-wrap:anywhere}
+#body {line-height:1.55; letter-spacing:-.012em}
+#theme-toggle {display:grid; place-items:center; width:36px; height:36px}
+a:hover {border:none; text-decoration:underline; text-underline-offset:3px}
+#intro {padding-top:3em; align-items:center; gap:2.4em}
+#intro-text {flex:1; width:auto; color:var(--text-secondary)}
+#intro-image {margin:0; flex:none}
+#intro-image img {height:auto}
+h1 {color:var(--text); line-height:1.2; letter-spacing:-.045em; font-weight:580}
+#intro-text p {margin-top:.75em}
+#intro nav {display:flex; flex-wrap:wrap; gap:.3em 1.35em; margin-top:1em; font-size:.94em; font-weight:500}
+#news, #research {margin-top:1.9em}
+#news h2, #research h2 {font-weight:550; letter-spacing:-.03em; margin-bottom:.4em; line-height:1.4}
+.news-list {max-height:none; overflow:visible; font-size:.91em; padding:.35em 1.05em .7em}
+.news-item {display:grid; grid-template-columns:5.25em 1fr; margin:0; padding:.72em 0; line-height:1.48}
+.news-item + .news-item, details {border-top:1px solid var(--border)}
+.news-item .news-text, .news-item .news-date {width:auto}
+.news-item .news-date {font-size:.88em; line-height:1.7; font-variant-numeric:tabular-nums}
+summary {color:var(--muted); font-size:.9em; cursor:pointer; padding-top:.7em}
+summary:hover {color:var(--accent)}
+.research-item {padding-left:.9em; font-size:.96em}
+.research-item b, h3 {font-weight:580}
+.research-links {font-size:.92em}
+.research-collab {font-size:.95em}
+#filters {display:flex; flex-wrap:wrap; gap:0 1.6em; margin-top:2em; border-bottom:1px solid var(--border)}
+#filters a {float:none; margin:0; font-size:1.17em; font-weight:520; letter-spacing:-.025em}
+#filters a[aria-current] {color:var(--text); box-shadow:inset 0 -2px var(--accent)}
+.grid {padding-bottom:2em; color:var(--text-secondary)}
+.grid section {scroll-margin-top:5em}
+.list-item {line-height:1.55}
+.previews {height:auto; grid-auto-rows:auto; margin-bottom:.6em}
+.previews a {font-size:.875em; line-height:1.35}
+.previews img {display:block; width:100%; border-radius:6px; margin-bottom:.5em}
+#highlights h3 {margin-top:1.25em; color:var(--text)}
+.publication {display:flow-root; padding-bottom:.9em; border-bottom:1px solid var(--border)}
+.thumbnail video {height:auto; aspect-ratio:16/9}
+.award {color:var(--accent)}
+#footer {position:static; font-size:.85em; padding-bottom:1.5em}
+@media(max-width:1040px){
+  #theme-toggle {position:absolute; top:12px; right:4.5%}
+  #intro {padding-top:3.5em}
 }
-a {color:var(--ink); text-underline-offset:4px; text-decoration-color:var(--line)}
-header, nav, .brand, .links, footer, .metrics {display:flex; align-items:center; gap:28px}
-header {height:82px; font-size:15px; font-weight:520}
-.brand {margin-right:auto; gap:12px; font-size:18px; font-weight:650; letter-spacing:-.04em}
-header a,.links a,.projects a,.note,.metrics {text-decoration:none}
-button {border:1px solid var(--line); background:none; color:var(--ink); border-radius:50%; width:39px; height:39px; display:grid; place-items:center; cursor:pointer}
-a:hover,button:hover,summary:hover,.projects a:hover h3,.note:hover h3 {color:var(--accent)}
-section, footer {border-top:1px solid var(--line); padding:44px 0}
-#about {display:grid; grid-template-columns:1fr 34%; gap:7%; align-items:center; padding:60px 0}
-.portrait {grid-area:1/2; width:100%; height:auto; border-radius:18px}
-.label,small {font-size:12px; font-weight:650; color:var(--accent); letter-spacing:.085em; text-transform:uppercase}
-.label {display:flex;align-items:center;gap:12px}
-.label:before {content:""; width:30px; height:2px; background:currentColor}
-h1,h2,h3 {color:var(--ink); font-weight:590; margin:0; line-height:1.15; letter-spacing:-.045em}
-h1 {font-size:clamp(48px,6.45vw,82px); letter-spacing:-.065em; margin:12px 0 16px; line-height:1.04}
-h2 {font-size:clamp(30px,3vw,40px); margin-bottom:28px}
-h3 {font-size:21px; letter-spacing:-.03em; line-height:1.32}
-p {margin:14px 0 0}
-.lead {font-size:clamp(20px,2vw,26px); line-height:1.36; letter-spacing:-.032em; color:var(--ink); max-width:45ch; text-wrap:balance}
-.links {margin-top:28px; gap:14px 24px; flex-wrap:wrap; font-weight:560; font-size:15px}
-.primary {background:#ff8950; color:#161616; border-radius:8px; padding:11px 18px}
-.primary:hover {background:#ffab80;color:black}
-.projects {display:grid;grid-template-columns:repeat(3,1fr); gap:24px}
-.projects img {width:100%;aspect-ratio:1.6; display:block; border-radius:11px; margin-bottom:17px}
-.projects small {font-size:11px;letter-spacing:.065em}
-.projects h3 {margin-top:6px}
-.projects p, .list-item p {color:var(--text); font-size:15px; margin-top:7px}
-.note {display:grid;grid-template-columns:105px 1fr auto;align-items:center; gap:15px;padding:17px 0}
-.note + .note,details,.list-item,.news-item {border-top:1px solid var(--line)}
-.metrics,footer {justify-content:space-between}
-.metrics {margin:36px 0;flex-wrap:wrap}
-.metrics span {display:grid}
-.metrics b {font-weight:550; font-size:36px; line-height:1.2; letter-spacing:-.05em}
-summary {font-weight:560;font-size:20px; color:var(--ink); cursor:pointer;padding:18px 0}
-details[open] {padding-bottom:22px}
-.list-item,.news-item {padding:18px 0}
-.publication {display:flex;gap:26px; align-items:center}
-video {width:212px;display:block;aspect-ratio:16/9;background:#080808}
-.date,.news-date {display:inline-block;width:100px;margin:0;color:var(--accent)}
-.news-col {margin-top:30px}
-#contact h2 {margin-bottom:10px}
-#contact a {display:inline-block;margin-top:12px;color:var(--accent);font-size:21px}
-footer {font-size:14px}
-@media(max-width:920px) {
-  #about {gap:4%; grid-template-columns:1fr 31%}
-  .links {gap:14px;font-size:14px}
-  .projects {gap:15px}
+@media(max-width:760px){
+  #intro {display:block; padding-top:2em}
+  #intro-image {position:absolute; top:1.4em; left:0; width:76px; height:76px; border-radius:11px}
+  #intro-image img {width:100%}
+  h1 {display:flex; align-items:center; margin-left:92px; min-height:76px; font-size:clamp(23px,5.9vw,34px)}
+  #intro-text {float:none}
+  #theme-toggle {top:8px; right:8px; width:30px; height:30px}
+  #news {display:grid; grid-template-columns:1fr}
+  #filters {gap:0 1em}
+  #filters a {font-size:clamp(14px,3.55vw,18px)}
+  .thumbnail {width:35%; margin-right:4%}
+  .project-description {width:61%}
 }
-@media(max-width:740px) {
-  header {height:auto;padding:16px 0;flex-wrap:wrap;gap:14px}
-  nav {order:3; width:100%; justify-content:space-between; gap:6px}
-  #about {display:block;padding:32px 0}
-  .portrait {float:right;width:24%;margin:0 0 14px 10px;border-radius:10px}
-  h1 {font-size:8.9vw}
-  .label {font-size:10px;gap:6px}
-  .label:before {width:14px}
-  .lead {clear:both}
-  section {padding:32px 0}
-  .links {display:grid; grid-template-columns:max-content max-content;gap:16px 22px}
-  .projects {grid-template-columns:1fr;gap:30px}
-  .projects img {margin-bottom:10px}
-  .note {grid-template-columns:1fr auto;gap:6px}
-  .note small {grid-column:span 2}
-  .metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:14px}
-  .metrics span:last-child {grid-column:span 3;display:flex;justify-content:space-between;align-items:center}
-  .metrics br {display:none}
-  .metrics b {font-size:28px}
-  .publication {display:block}
-  video {width:100%;margin-bottom:14px}
-  footer {align-items:start;flex-direction:column;gap:6px}
+@media(max-width:520px){
+  #intro nav {gap:.4em 1.1em}
+  .thumbnail,.project-description {float:none; width:100%}
+  .thumbnail {margin-bottom:.5em}
+  #filters {gap:0 .7em}
+  .research-links {line-height:1.8}
+}
+@media(prefers-reduced-motion:reduce){
+  #body, #theme-toggle {transition:none}
 }

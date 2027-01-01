@@ -1,10 +1,10 @@
 <!DOCTYPE HTML>
 <html lang="en">
   <head>
-    <title>Ergonomics in Robotics Data-Collection Tools - Minh Nhat Vu</title>
+    <title>Redesigning GEAR DexUMI to reduce wrist strain | Minh Nhat Vu</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Five quantitative biomechanics methods for evaluating eight-hour comfort in robotics data-collection wearables, demonstrated on NVIDIA GEAR DexUMI.">
+    <meta name="description" content="A CAD study of hand weight, wrist load and manufacturing cost for NVIDIA GEAR DexUMI, with three tracking options in an interactive 3D model.">
 
     <script>
       (function() {
@@ -319,24 +319,27 @@
         figure, .cad-item, table { page-break-inside: avoid; }
       }
     </style>
+    <link rel="stylesheet" href="../article.css">
+    <script defer src="../article.js"></script>
   </head>
 
   <body id="body">
     <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"></button>
 
     <div class="post">
-      <a class="post-back" href="../index.html">&larr; Minh Nhat Vu</a>
+      <a class="post-back" href="../index.html#blog">← Minh Nhat Vu · Blog</a>
 
       <div class="post-hero">
         <div class="post-kicker">Hardware teardown &middot; GEAR DexUMI case study</div>
-        <h1>Ergonomics in Robotics<br><span style="white-space:nowrap">Data-Collection</span> Tools</h1>
-        <p class="post-lead">Operator fatigue limits how much clean manipulation data a team can collect in a day. Using NVIDIA GEAR DexUMI as a case study, this note scores eight-hour wearability with five biomechanics checks and shows how one modular dorsal datum supports phone-free Stereo-VIO, zero-camera booths, and drop-in iPhone tracking at 72% lower unit cost.</p>
+        <h1>Redesigning GEAR DexUMI to reduce wrist strain</h1>
+        <p class="post-lead">Adding a phone to the GEAR DexUMI glove brings the weight on each hand to about 825&nbsp;g. Could we keep the tracking data and move most of that weight off the wrist? I compared three designs using NVIDIA’s published hardware files.</p>
         <div class="post-authors">Minh Nhat Vu</div>
         <div class="post-affil">December 2026</div>
         <div class="post-buttons">
           <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/index.html" target="_blank" rel="noopener">GEAR DexUMI docs</a>
           <a href="#viewer-3d">Interactive 3D CAD</a>
-          <a href="#redesign">Redesign direction</a>
+          <a href="#wrist-load">Wrist load</a>
+          <a href="#redesign">Proposed design</a>
           <a href="#next">What comes next</a>
         </div>
       </div>
@@ -349,16 +352,25 @@
       </figure>
 
       <div class="post-stats">
-        <div><b>563 / 825 g</b>as-is hand (cam / +iPhone)</div>
-        <div><b>9.2 : 1</b>raw billet bought vs metal worn</div>
-        <div><b>11 h</b>estimated hand assembly per pair</div>
-        <div><b>218&ndash;253 g</b>optimal phone-free Stereo-VIO</div>
+        <div><b>563 / 825 g</b>per hand with camera alone or with camera and phone</div>
+        <div><b>9.2 : 1</b>ratio of raw stock to finished metal by weight</div>
+        <div><b>11 h</b>estimated assembly time per pair</div>
+        <div><b>218&ndash;253 g</b>estimated weight per hand with stereo tracking</div>
       </div>
 
+      <nav class="reading-nav" aria-label="In this article">
+        <a href="#hardware">Parts</a>
+        <a href="#manufacturing">Manufacturing</a>
+        <a href="#wrist-load">Ergonomics</a>
+        <a href="#finger">Finger simulator</a>
+        <a href="#viewer-3d">3D model</a>
+        <a href="#next">Test plan</a>
+      </nav>
       <div class="post-body">
-        <h2>What goes into one pair</h2>
-        <p>This review covers all 45 exoskeleton STEP files, 45 CNC engineering drawings, 13 STL meshes, 13 assembled GLB subassemblies, the four-layer palm board Gerber package, and the published bill of materials and assembly guide. It focuses on the wearable hand exoskeleton and its <code>OAK-1-W</code> wrist camera.</p>
-        <p>Tracking 15 finger joints and five tactile fingertips quickly multiplies part count once linkages, micro-pins, shims, and discrete jumper harnesses are counted individually.</p>
+        <h2 id="hardware">What goes into a pair of gloves</h2>
+        <p>I started with the wearable exoskeleton and its <code>OAK-1-W</code> wrist camera. I used the parts list and assembly guide to identify what the operator wears and the CAD models to estimate where the weight sits.</p>
+        <p>The review covers 45 STEP files, 45 CNC drawings, 13 STL meshes, 13 GLB assemblies and the manufacturing files for the four-layer palm circuit board.</p>
+        <p>Each glove tracks 15 finger joints and senses contact at five fingertips. The small parts add up quickly, especially the linkage pins, shims and cables.</p>
 
         <div class="post-scroll">
           <table>
@@ -380,8 +392,8 @@
 
         <p>The custom four-layer palm board (<code>DexUMI-P</code>) is the cleanest part of the build. It combines a Raspberry Pi <code>RP2350A</code>, a <code>TPS54302</code> buck regulator, <code>W25Q80DVUX</code> flash, and seven <code>USBLC6-2P6</code> ESD arrays, putting assembled board cost around $12 to $18 at 100 to 500 units. Its main durability limit is the six 0.6 mm pitch <code>X0600WRS-06</code> headers, which are typically rated for 20 to 30 mating cycles.</p>
 
-        <h2>Where moderate-scale manufacturing breaks</h2>
-        <p>Building one or two pairs in a research lab rewards custom machined brackets and careful hand assembly. Scaling the same design to <b>50 to 500 pairs</b> (100 to 1,000 hands) hits five concrete bottlenecks: billet waste, anodize tolerance conflicts, Swiss-turned micro-pins, manual sensor rework, and bench assembly time.</p>
+        <h2 id="manufacturing">What changes when you build 50 to 500 pairs?</h2>
+        <p>For a lab prototype, a technician can fit each bracket and adjust each sensor by hand. At 100 to 1,000 individual gloves, that work becomes expensive. The main costs come from wasted metal, tight tolerances after anodizing, custom pins, sensor rework and assembly time.</p>
 
         <h3>1. Billet waste across 40 CNC SKUs <span class="tag hw">CAD</span></h3>
         <p>Comparing every STEP solid against its raw rectangular stock bounding box shows <b>5.55 kg</b> of raw metal bought to produce <b>0.63 kg</b> of worn hardware per pair (<b>9.18 : 1</b> average, with 89.1% removed as chips). Counting the optional <code>OIM-03</code> X Hand adapters brings that to 6.51 kg bought and 0.73 kg kept (9.21 : 1). At 100 to 500 pairs, spindle time roughing away empty billet volume drives machining cost.</p>
@@ -552,11 +564,12 @@
           <figcaption>Estimated unit cost (Vietnam/China CNC and PCBA pricing, excluding upfront NRE) and technician touch hours per pair. Moving to multi-source non-magnetic tactile pods cuts sensor cost to roughly $198 per pair at 100 pairs.</figcaption>
         </figure>
 
-        <h2>Why an operator cannot wear this for eight hours</h2>
-        <p>From the CAD volumes and published component masses, one hand weighs <b>562.5 g</b> (1.125 kg bimanual), roughly <b>4.5&times;</b> a Meta Quest Touch Plus controller (126 g). More than half of the metal sits distally on the fingers (167.4 g across the four fingers and pins).</p>
-        <p>Using the centroid of the assembled GLB parts relative to the wrist datum gives a distal lever arm of \( r_x = 90.2\ \mathrm{mm} \). The wrist therefore holds a continuous static torque of</p>
-        <div class="post-eq">\[ \begin{gathered} \tau_x = m\, g\, r_x = (0.5625)(9.81)(0.0902) = 0.497\ \mathrm{N{\cdot}m}, \\ \tau_{y,\mathrm{cam}} = 0.035\ \mathrm{N{\cdot}m} \end{gathered} \label{eq:torque} \]</div>
-        <p>where \( \tau_{y,\mathrm{cam}} \) is the isolated ulnar roll bias from the 53 g <code>OAK-1-W</code> camera hanging at \( Y = +74.3\ \mathrm{mm} \). Over an eight-hour shift, forearm extensors remain loaded before the operator lifts a single object.</p>
+        <h2 id="wrist-load">How much load reaches the wrist?</h2>
+        <p>Using CAD volumes and published component weights, I estimate that each glove weighs <b>562.5&nbsp;g</b> before adding the phone. That’s about 4.5 times the weight of a 126&nbsp;g Meta Quest Touch Plus controller.</p>
+        <p>Where the weight sits matters. The four fingers and their pins account for 167.4&nbsp;g, well away from the wrist. The longer the lever arm, the more torque the wrist must resist.</p>
+        <p>In the assembled CAD model, the center of mass sits 90.2&nbsp;mm from the wrist. With the hand horizontal, the glove alone creates about 0.50&nbsp;N·m of torque.</p>
+        <div class="post-eq">\[ \begin{aligned} \tau_x &amp;= m\, g\, r_x \\ &amp;= (0.5625)(9.81)(0.0902) \\ &amp;= 0.497\ \mathrm{N{\cdot}m} \\ \tau_{y,\mathrm{cam}} &amp;= 0.035\ \mathrm{N{\cdot}m} \end{aligned} \label{eq:torque} \]</div>
+        <p>The camera also pulls the hand sideways. The 53&nbsp;g <code>OAK-1-W</code> sits 74.3&nbsp;mm off center, adding a roll torque of 0.035&nbsp;N·m before the operator picks anything up.</p>
 
         <figure>
           <div class="post-scroll post-card">
@@ -629,7 +642,7 @@
 
         
         <h3>Quantifying comfort: five ergonomic methods <span class="tag sim">biomechanics</span></h3>
-        <p>Saying a wearable &ldquo;feels lighter&rdquo; is not an engineering spec. To prove whether an operator can actually wear a data-collection glove for an eight-hour shift, we score both the published design and the redesign against five standard biomechanics and safety limits using the CAD masses and lever arms above.</p>
+        <p>I used five ergonomic checks to compare the original glove with the proposed design. The calculations use estimated masses and lever arms. They help identify what to test, but only a wear trial can show how the glove feels over eight hours.</p>
 
         <div class="post-eq">\[ I_{\mathrm{wrist}} = \sum_{i} m_i\, r_i^2, \qquad \%\mathrm{MVC} = \frac{\tau}{\tau_{\mathrm{MVC}}} \times 100\%, \qquad p = \frac{F}{A} \label{eq:ergo} \]</div>
         <div class="post-eq">\[ \mathrm{SI} = \mathrm{IE} \times \mathrm{DE} \times \mathrm{EM} \times \mathrm{HWP} \times \mathrm{SW} \times \mathrm{DD} \label{eq:si} \]</div>
@@ -711,7 +724,7 @@
 
         <p>Two assumptions make these bounds transparent. Moore&ndash;Garg inputs reflect an eight-hour collection shift (\( \mathrm{DD} = 1.0 \)), ~5 grasp cycles/min (\( \mathrm{EM} = 1.0 \)), fair speed (\( \mathrm{SW} = 1.0 \)), and 30&ndash;50% duty cycle (\( \mathrm{DE} = 1.5\text{–}2.0 \)). Contact pressure sums gravity plus strap preload across 12 cm&sup2; of rigid strap edges versus a 110 cm&sup2; breathable sleeve. In pilot testing, every one of these predictions can be measured directly with surface EMG, a thin pressure mat, and a thermocouple on the dorsal hand.</p>
 
-        <h2>Field lifespan and the 2027&ndash;2031 outlook</h2>
+        <h2>Which parts are likely to wear out first?</h2>
         <p>Under daily floor use (8 hours/day, roughly 1,500 to 3,000 grasps per hand), consumables and discrete wiring need bench service long before the aluminum links wear out. Most machined parts will survive two to five years, while the parts that flex, stick, or carry small threads fail within weeks.</p>
 
         <figure>
@@ -762,10 +775,11 @@
 
         <p>Looking three to five years out, <b>pure pose capture is commoditizing fast</b>. Markerless multi-camera vision and stretch-fabric gloves will push kinematic-only data collection well below $200 per pair and 80 g per hand. What cameras still cannot measure reliably is <b>occluded normal and shear fingertip force</b> during blind contact tasks (cables, connectors, cloth, tight insertions). Hardware worth building at scale through 2031 treats tactile force sensing as the core product and keeps finger bridges cheap and swappable across robot hands.</p>
 
-        <h2 id="redesign">Redesign direction: ergonomics and economical manufacturing</h2>
-        <p>The redesigned architecture offloads power, processing, and camera heat onto the forearm, holds every phalanx with soft knit loops inside the bare finger gap, bridges each human joint with a self-aligning dorsal 3R mechanism, and switches tactile sensing to non-magnetic multi-source pods.</p>
+        <h2 id="redesign">A lighter glove with replaceable parts</h2>
+        <p>I propose moving power and processing to the forearm to reduce weight and heat on the hand. Soft knit loops hold each finger segment in place. A self-aligning linkage with three rotary joints follows each knuckle as it bends.</p>
+        <p>The fingertip sensors would plug into separate mounts, so a worn sensor could be replaced without rebuilding the glove.</p>
 
-        <h3>How it holds the finger without locking the joints <span class="tag hw">kinematics</span></h3>
+        <h3 id="finger">How it holds the finger without locking the joints <span class="tag hw">kinematics</span></h3>
         <p>The anatomical joint axes of a human finger sit roughly 8.5 mm below the dorsal skin. Any rigid hinge placed directly on the back of the finger sits about \( h \approx 14\ \mathrm{mm} \) above the bone center, so curling into a fist (85&deg; MCP, 100&deg; PIP, 65&deg; DIP) stretches the dorsal path by</p>
         <div class="post-eq">\[ \Delta L = h\,(\theta_{\mathrm{MCP}} + \theta_{\mathrm{PIP}} + \theta_{\mathrm{DIP}}) = 20.8 + 24.4 + 15.9 = 61.1\ \mathrm{mm} \label{eq:arc} \]</div>
         <p>Strapping a fixed-length dorsal hinge straight onto the phalanges locks the finger solid (over-constrained, \( M = 0 \)), while leaving the middle phalanges unstrapped misses the fingertip by 22.9 mm. At the same time, bare human finger gaps at rest are only <b>3.0 mm</b> (Index&ndash;Middle), <b>2.5 mm</b> (Middle&ndash;Ring), and <b>2.0 mm</b> (Ring&ndash;Pinky), so any rigid wall or magnetic encoder placed between fingers forces uncomfortable splay.</p>
@@ -774,11 +788,12 @@
         <p>Putting a tiny differential magnetic sensor on all three hinges of each mini-bridge measures the exact anatomical joint angle \( \theta_{\mathrm{joint}} \) regardless of finger thickness or soft-tissue shift. Link dimensions verified across 100% of human range of motion are <b>17 / 24 mm</b> (MCP), <b>21 / 19 mm</b> (PIP), and <b>24 / 13 mm</b> (DIP), maintaining at least 2.5 mm knuckle clearance and zero straight-line singularity.</p>
 
         <h3>How angles are measured and verified <span class="tag sim">sensing</span></h3>
-        <p><b>Published GEAR DexUMI:</b> Each hand mounts <b>15 magnetic rotary encoder boards</b> (<code>DexUMI&#8209;E</code>): three on the thumb and three on each finger (knuckle abduction, proximal 4-bar MCP, and distal elbow), daisy-chained via 6-pin <code>06XSR</code> harnesses to the palm PCB. The magnets screw onto custom <code>DU-02-08</code> pins with <code>M1.2</code> fasteners and are zeroed inside a 3D-printed desk jig. Because each sensor is a single-die magnetic encoder with no loop redundancy, stray fields near steel tools or motors can shift readings by &plusmn;3&deg; to 15&deg;, and a slipped magnet or loose pin silently corrupts recorded trajectories.</p>
-        <p><b>Redesigned sensing &amp; data integrity:</b> Every 3R mini-bridge uses three miniature <b>stray-field-immune differential magnetic sensor ICs</b> (with 0.15 mm Mu-metal caps, holding stray-field error near &plusmn;0.3&deg;). That gives two independent guarantees on every sample at 100&ndash;500 Hz:</p>
+        <p><b>Original sensors.</b> Each hand has 15 magnetic encoder boards, three per finger including the thumb. Six-pin cables connect them to the palm board. Each magnet sits on a custom pin, and a 3D-printed jig sets the zero position.</p>
+        <p>With a single reading per joint, the system has no independent way to detect a slipped magnet. Stray magnetic fields near motors or steel tools can also distort the recorded motion.</p>
+        <p><b>Proposed sensors.</b> Each bridge would use three differential magnetic sensors with 0.15&nbsp;mm shielding caps. The target is to limit interference to about ±0.3°. Sampling at 100 to 500&nbsp;Hz would allow two checks.</p>
         <ul class="plain">
-          <li><b>Zero skin-slip bias:</b> Summing all three bridge hinges recovers \( \theta_{\mathrm{joint}} = -(q_1 + q_2 + q_3) \) identically, even if soft tissue compresses or shifts by &plusmn;3 mm across operators.</li>
-          <li><b>Real-time closed-loop fault detection:</b> Because each 3R mini-bridge has \( M = 1 \) true degree of freedom but three measured angles, the forearm MCU checks the chord loop-closure residual every frame. A loose magnet, slipped pin, detached knit loop, or magnetic anomaly trips the residual immediately instead of poisoning a training dataset:</li>
+          <li><b>Joint angle.</b> In the ideal linkage model, the three hinge angles give \( \theta_{\mathrm{joint}} = -(q_1 + q_2 + q_3) \). The simulator lets you test how that estimate changes with up to 3&nbsp;mm of skin movement.</li>
+          <li><b>Fault detection.</b> The linkage has one degree of freedom but three angle readings. The forearm controller can check whether those readings describe a physically possible position. A mismatch could flag a loose magnet or a detached loop before the sample enters the dataset.</li>
         </ul>
         <div class="post-eq">\[ r_{\mathrm{loop}}(t) = \Bigl\lvert\, \bigl\lVert c_1 e^{i q_1} + c_2 e^{i(q_1 + q_2)} \bigr\rVert - d_{\mathrm{model}}\!\left(\theta_{\mathrm{joint}}\right) \Bigr\rvert \label{eq:loop} \]</div>
         <p>A two-second shift-start touch-to-zero (flat table plus one thumb-to-index precision pinch) locks fingertip FK closure below 0.8 mm while cross-checking that the non-magnetic piezo/capacitive tactile dome registers contact right as predicted separation hits zero.</p>
@@ -1112,8 +1127,8 @@
           </table>
         </div>
 
-        <h2 id="next">What comes next</h2>
-        <p>Before committing to MJF batch runs or aluminum bridge molds, de-risk the tactile array, coax flex-life, and knit sleeve in parallel:</p>
+        <h2 id="next">How I would test the redesign</h2>
+        <p>Before ordering tooling, I’d test the fingertip sensors, cable durability and knit sleeve in parallel. The proposed schedule runs for 14 weeks.</p>
         <ol class="steps">
           <li><b>Weeks 1&ndash;2, vendor quotes.</b> Source two non-magnetic four-quadrant piezo/capacitive tactile flex suppliers, differential magnetic encoder ICs with Mu-metal rings, and a synchronized dual bare-CMOS global-shutter coax camera kit (42 mm stereo heads plus forearm UVC bridges).</li>
           <li><b>Weeks 2&ndash;4, single-finger CAD.</b> Model one parametric &le;14 mm dorsal spine with clip-in dry POM bushings, Cardan thumb CMC mock-up, nail-bed blind-mate pogo dock, and &le;3.0 mm keyed dome. Test 2-second touch-to-zero FK closure (&lt;0.8 mm target).</li>
@@ -1124,11 +1139,25 @@
         <h2>Takeaways</h2>
         <ol class="steps">
           <li><b>Billet waste tells only half the story.</b> A 9.2 : 1 buy-to-fly ratio inflates CNC quotes, yet anodize masking, Swiss-turned micro-pins, and manual sensor rework dominate yield risk.</li>
-          <li><b>One dorsal datum covers Stereo-VIO, zero-camera booths, and iPhone ARKit.</b> A single CNC Al 6061-T6 plate supports Optimal 42 mm Stereo-VIO (218&ndash;253 g, logged raw in a pocket pack for offline batch SLAM), Optional zero-camera fiducial caps (210&ndash;245 g), and drop-in iPhone <code>Record3D</code> mounts (423&ndash;458 g), all below 15% MVC.</li>
-          <li><b>Separate wear parts from electronics.</b> A nail-bed blind-mate dock and &le;3.0 mm non-magnetic pod turn a fragile lab glove into a maintainable floor tool with $12&ndash;$18 ten-second swaps.</li>
-          <li><b>Keep the tactile core hand-agnostic and multi-source.</b> Vision and soft gloves will absorb pure pose capture. Reliable, non-magnetic normal and shear sensing paired with lightweight stereo VIO keeps unit cost near $920 at 100 pairs and relevant through 2031.</li>
+          <li><b>Use one mounting plate for three tracking setups.</b> The projected weights per hand are 218&ndash;253 g for stereo cameras, 210&ndash;245 g for external marker tracking and 423&ndash;458 g for an iPhone running <code>Record3D</code>.</li>
+          <li><b>Make worn sensors easy to replace.</b> The proposed connector sits above the fingernail. The target is a ten-second swap for a $12&ndash;$18 sensor.</li>
+          <li><b>Verify the cost estimate.</b> At 100 pairs, the model puts the cost near $920 per pair. Supplier quotes and a pilot build are still needed.</li>
         </ol>
       </div>
+
+      <aside class="article-end">
+        <a href="pin-jig-pick.html">Read next · How our humanoid carries a 6 kg battery jig without a trained policy →</a>
+        <details class="coffee">
+          <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2"/></svg> Buy me a coffee</summary>
+          <p>If this note helped you, you’re welcome to send a coffee via PayPal. Copy my email and paste it into the recipient field.</p>
+          <div class="support-actions">
+            <span class="recipient">peterming92@gmail.com</span>
+            <button type="button" hidden>Copy email</button>
+            <a href="https://www.paypal.com/us/digital-wallet/send-receive-money" target="_blank" rel="noopener noreferrer">Open PayPal ↗</a>
+          </div>
+          <span role="status"></span>
+        </details>
+      </aside>
 
       <div class="post-footer">
         Source CAD, drawings, BOM, and assembly guide: <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/index.html" target="_blank" rel="noopener">NVIDIA GEAR DexUMI</a>.
@@ -1583,5 +1612,6 @@
       lb.addEventListener('click', function() { lb.classList.remove('open'); lbImg.src = ''; });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { lb.classList.remove('open'); lbImg.src = ''; } });
     </script>
+    <script defer src="../analytics.js"></script>
   </body>
 </html>

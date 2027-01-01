@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Minh Nhat Vu · Robotics notes and papers</title>
+    <link>https://petervuu.github.io/</link>
+    <atom:link href="https://petervuu.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Engineering notes and recent research on robot learning and control.</description>
+    <language>en</language>
+    <item>
+      <title>Redesigning GEAR DexUMI to reduce wrist strain</title>
+      <link>https://petervuu.github.io/posts/gear-dexumi-redesign.html</link>
+      <guid>https://petervuu.github.io/posts/gear-dexumi-redesign.html</guid>
+      <pubDate>Tue, 29 Dec 2026 08:59:57 GMT</pubDate>
+      <description>A look at wrist load, tracking and manufacturing cost with an interactive model of three wearable designs.</description>
+    </item>
+    <item>
+      <title>CASTOR</title>
+      <link>https://arxiv.org/abs/2612.34405</link>
+      <guid>https://arxiv.org/abs/2612.34405</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to plan and revise robot paths while checking for collisions against point clouds.</description>
+    </item>
+    <item>
+      <title>Robo3DSG</title>
+      <link>https://arxiv.org/abs/2612.09378</link>
+      <guid>https://arxiv.org/abs/2612.09378</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How well do vision-language-action models understand spatial relationships?</description>
+    </item>
+    <item>
+      <title>How our humanoid carries a 6 kg battery jig without a trained policy</title>
+      <link>https://petervuu.github.io/posts/pin-jig-pick.html</link>
+      <guid>https://petervuu.github.io/posts/pin-jig-pick.html</guid>
+      <pubDate>Mon, 23 Nov 2026 01:22:58 GMT</pubDate>
+      <description>How a skill graph controls a two-arm pickup and why a small error matters on real hardware.</description>
+    </item>
+    <item>
+      <title>Humanoid balance under unknown payloads</title>
+      <link>https://arxiv.org/abs/2610.12972</link>
+      <guid>https://arxiv.org/abs/2610.12972</guid>
+      <pubDate>Fri, 09 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Adaptive whole-body control for lifting and carrying objects of unknown weight.</description>
+    </item>
+    <item>
+      <title>Trajectory optimization through path segments and waypoints</title>
+      <link>https://doi.org/10.1007/s10846-026-02457-y</link>
+      <guid>https://doi.org/10.1007/s10846-026-02457-y</guid>
+      <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Planning robot movements that combine free motion with precise path tracking.</description>
+    </item>
+  </channel>
+</rss>
