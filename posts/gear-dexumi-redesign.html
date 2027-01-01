@@ -1,10 +1,10 @@
 <!DOCTYPE HTML>
 <html lang="en">
   <head>
-    <title>A lighter GEAR DexUMI for recording hand motion | Minh Nhat Vu</title>
+    <title>The ergonomics of robot data collection with GEAR DexUMI | Minh Nhat Vu</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="We compared three ways to reduce wrist load on GEAR DexUMI. See the original glove, the redesigned mechanics, the PCB layout strategy and the limits of the CAD estimates.">
+    <meta name="description" content="A design note on GEAR DexUMI. I estimated wrist load and grip constraints, then compared three tracking layouts, material use and the cost of building 100 pairs.">
     <script>
       (function() {
         var params = new URLSearchParams(window.location.search);
@@ -356,6 +356,23 @@
       .post .notes {border-block:1px solid var(--border);margin:1.25rem 0}
       .notes > summary {cursor:pointer;color:var(--accent);font-weight:550;padding:.9rem 0;line-height:1.5}
       .notes > p {font-size:.96rem;line-height:1.65}
+      .bom-sheet tr > :first-child {width:43%}
+      .bom-sheet td {white-space:nowrap;vertical-align:middle}
+      .bom-sheet tbody td:last-child {position:relative}
+      .bom-sheet tbody td:last-child::after {content:"";position:absolute;bottom:.36rem;right:6%;width:calc(var(--share) * .88);height:3px;border-radius:3px;background:var(--accent)}
+      .bom-sheet tfoot {font-weight:700;border-top:2px solid var(--border)}
+      #viewer-3d .library-views .sim-presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;padding:.7rem}
+      #viewer-3d .library-views button {border-radius:.6rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;white-space:normal;padding:0;gap:0;overflow:hidden;font-size:.94rem;line-height:1.3}
+      #viewer-3d .library-views img {width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;display:block;background:#f2f4f6;margin:0;border-radius:0}
+      #viewer-3d .library-views span {padding:.6rem .2rem;text-align:center}
+      #viewer-3d .library-views button.active {outline:2px solid var(--accent);outline-offset:-2px}
+      #viewer-3d .library-views button:focus-visible {outline:2px solid var(--text);outline-offset:2px}
+      @media(max-width:600px){
+        #viewer-3d .library-views .sim-presets {grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:.5rem}
+        #viewer-3d .library-views button {font-size:.875rem}
+      }
+      #viewer-3d .board-switch {display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap;padding:0 .7rem .75rem;color:var(--text-secondary);font-size:.92rem;line-height:1.45}
+      #electronics {min-height:44px;scroll-margin-top:1rem}
       .post .file-request {margin:1.5rem 0;padding:1.15rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface)}
       .post .file-request h3 {margin:0}
       .file-request a {font-weight:600;overflow-wrap:anywhere}
@@ -368,6 +385,8 @@
         .post .comparison table {font-size:.875rem}
         .comparison :is(th,td) {padding:.65rem .28rem}
         .comparison tr > :first-child {width:32%}
+        .bom-sheet tr > :first-child {width:39%}
+        .bom-sheet tbody td:last-child::after {bottom:.2rem}
       }
     </style>
     <script defer src="../article.js"></script>
@@ -377,25 +396,26 @@
     <div class="post">
       <a class="post-back" href="../index.html#blog">← Minh Nhat Vu · Blog</a>
       <div class="post-hero">
-        <div class="post-kicker">Design review &middot; GEAR DexUMI</div>
-        <h1>A lighter GEAR DexUMI for recording hand motion</h1>
-        <p class="post-lead">We redesigned the glove to reduce the weight people carry while demonstrating tasks for robots. With stereo cameras and a forearm cuff, the estimated mass on each hand drops from 825 g to <span style="white-space:nowrap">218&ndash;253 g</span>.</p>
+        <div class="post-kicker">Design notes &middot; GEAR DexUMI</div>
+        <h1>The ergonomics of robot data collection with GEAR DexUMI</h1>
+        <p class="post-lead">A recording glove can change the movement it records. In my model, the GEAR DexUMI glove and phone put as much torque on the wrist as a 350 g screwdriver. That comparison drove the redesign.</p>
         <div class="post-authors">Minh Nhat Vu</div>
         <div class="post-buttons">
-          <a href="#ergonomics">Ergonomics</a>
-          <a href="#viewer-3d">Compare in 3D</a>
+        <a href="#ergonomics">Ergonomics</a>
+          <a href="#library">3D library</a>
+        <a href="#assembly">Assembly</a>
+          <a href="#bom">BOM and cost</a>
           <a href="#request-title">Request files</a>
         </div>
       </div>
       <div class="post-body">
-        <figure>
-          <button type="button" class="fig-3d" aria-label="Enlarge Original glove and stereo redesign"><img width="1680" height="740" src="assets/gear-dexumi/fig_3d_side_by_side_iso.png" alt="Original glove and stereo redesign. The upright phone on the left gives way to two small cameras and a forearm cuff on the right."></button>
-          <figcaption class="fig-split"><strong>Original glove and stereo redesign</strong><br>The upright phone on the left gives way to two small cameras and a forearm cuff on the right.</figcaption>
-        </figure>
-        <h2 id="hardware">Why we redesigned the glove</h2>
-        <p><a href="https://arxiv.org/abs/2505.21864">DexUMI</a> records how people manipulate objects so robots can learn from those movements. The <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/index.html">NVIDIA GEAR glove</a> records finger motion, fingertip contact and wrist video. In the configuration we studied, a phone also tracks the wrist in space.</p>
-        <p>Imagine turning a screwdriver. A camera has to see the work, but a phone high above the wrist makes the hand harder to hold at an angle. A wide linkage can also change the grip we are trying to record. We redesigned both the tracking system and the finger mechanism for that reason.</p>
-        <h2 id="wrist-load">What changed at the wrist</h2>
+        <h2 id="hardware">Why ergonomics matters for demonstration data</h2>
+        <p><a href="https://arxiv.org/abs/2505.21864">DexUMI</a> records human demonstrations so robots can learn to manipulate objects. I started with the <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/index.html">NVIDIA GEAR glove</a> and its upright phone mount.</p>
+        <p>From the CAD and parts list, I estimated <strong>825.2 g on each hand</strong>. Even with the phone and its mount removed, the glove and wrist camera account for 562.5 g.</p>
+        <p>An operator who turns hundreds of screws might brace a forearm on the bench, switch grips or pause between turns. A robot learning from those demonstrations could pick up a habit caused by the glove. For any wearable recording tool, preserving the operator&rsquo;s natural grip and range of motion is part of data quality.</p>
+        <h2 id="ergonomics"><span id="wrist-load">Ergonomics comparison for the two gloves</span></h2>
+        <p>A 350 g tool held 160 mm from the wrist adds 0.55 N&middot;m of torque. With the hand level, the original glove and phone add another 0.56 N&middot;m. <strong>The recording equipment roughly doubles the torque at the wrist.</strong></p>
+        <p>We moved the controller to the forearm, replaced the upright phone with a small stereo camera pair and moved rigid links above the fingers.That puts less weight at the wrist and leaves more space between the fingers.</p>
         <div class="comparison">
           <table aria-label="Estimated load per hand with a horizontal wrist">
             <thead><tr><th scope="col">Per hand</th><th scope="col">Upright phone</th><th scope="col">Stereo</th></tr></thead>
@@ -409,7 +429,7 @@
         </div>
         <p class="scope">CAD estimates for a level hand. The object weighs 350 g and its centre is 160 mm from the wrist. The ranges cover two material choices.</p>
         <p><strong>Hand mass falls by 69&ndash;74%.</strong> Including the cuff, the stereo assembly weighs about 323&ndash;358 g per arm. The cameras account for only part of the saving. Even without its phone, the original glove weighs an estimated 562.5 g.</p>
-        <p><strong>Loaded wrist torque falls by 29&ndash;33%.</strong> The object alone adds 0.55 N&middot;m in both cases. As the payload grows, the glove accounts for a smaller share of the effort. We still need wear trials to measure fatigue.</p>
+        <p><strong>Loaded wrist torque falls by 29&ndash;33%.</strong> The object alone adds 0.55 N&middot;m in both cases. As the payload grows, the glove accounts for a smaller share of the effort.</p>
         <p><strong>Tilt makes the difference clearer.</strong> In our 30&deg; model, the upright phone assembly produces 0.629 N&middot;m before picking anything up. The stereo version produces 0.186&ndash;0.223 N&middot;m. Moving the phone lower helps, but even that design reaches 0.297&ndash;0.334 N&middot;m.</p>
         <figure class="load-demo">
           <figcaption><strong>How the payload changes the comparison</strong><br>Total wrist torque with the hand level. Camera only is the original glove without its phone. Stereo uses the heavier build.</figcaption>
@@ -447,81 +467,41 @@
         </div>
         <p>Ranges span two material choices. All three proposals add a separate 104.2 g cuff. A second comparison sums \(m_i r_i^2\) using each component&rsquo;s full distance from the wrist. This gives 100.1 kg&middot;cm&sup2; for the upright phone, 33&ndash;38 for the lower phone, 22&ndash;26 for stereo and 21&ndash;26 for external tracking. This proxy omits each part&rsquo;s own inertia and does not resolve rotation about a specific axis.</p>
         </details>
-        <h2 id="ergonomics">What a lighter glove changes during a shift</h2>
-        <p>Holding a tool still, reversing direction and wearing a strap for hours put different demands on the hand. We looked at each separately.</p>
+        <h2 id="repetition">Repeated turns, grip and pressure</h2>
+        <p>A screwdriver puts the wrist through three different loads. Holding it steady takes torque. Reversing each turn takes extra effort to accelerate the glove. The straps press on the hand throughout the task.</p>
         <div class="comparison">
           <table aria-label="Ergonomic estimates for the upright phone and stereo designs">
             <thead><tr><th scope="col">Model estimate</th><th scope="col">Upright phone</th><th scope="col">Stereo</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Load at 30&deg; with object</th><td>16.8%</td><td>10.5&ndash;11.0%</td></tr>
+              <tr><th scope="row">Wrist torque at 30&deg; (% of reference)</th><td>16.8%</td><td>10.5&ndash;11.0%</td></tr>
               <tr><th scope="row">Inertia proxy (kg&middot;cm&sup2;)</th><td>100.1</td><td>21.6&ndash;26.4</td></tr>
               <tr><th scope="row">Mean pressure (kPa)</th><td>20.08</td><td>0.69&ndash;0.73</td></tr>
+              <tr><th scope="row">Knuckle span in CAD</th><td>99.3 mm</td><td>62.0 mm</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="scope">Load uses a 7 N&middot;m reference and the same 350 g object. Pressure depends on assumed strap tension and contact area. These estimates cannot establish a safe shift length.</p>
-        <p><strong>Repeated turns.</strong> Mass far from the wrist matters more when the hand changes direction. Our inertia estimate falls by 74&ndash;78% with stereo. We would expect less resistance when turning a tool, although the exact saving depends on the axis of rotation.</p>
-        <p><strong>Pressure and heat.</strong> We replaced narrow contact edges with a wider knit sleeve, left an opening over the hand and moved processing electronics to the cuff. The cuff could create a new hot spot, so both locations need measurement.</p>
+        <p class="scope">The model uses a 350 g object and a reference wrist torque of 7 N&middot;m. The percentages describe mechanical load. They do not predict fatigue or comfortable wearing time.</p>
+        <p><strong>Repeated turns.</strong> Moving mass closer to the wrist reduces its effect on rotation. The estimated inertia falls by 74&ndash;78%. The exact change depends on the axis of rotation.</p>
+        <p><strong>Grip.</strong> In the original CAD, the rigid brackets spread the index and little finger knuckles across 99.3 mm. Moving the links above the fingers lets them follow the 62 mm span of the model hand. This gives the fingers more room to close around a narrow handle.</p>
+        <p><strong>Pressure.</strong> The knit sleeve spreads the load over a wider area. The large drop in estimated mean pressure depends on how much of the sleeve actually touches the skin and how tightly it fits.</p>
         <details class="notes">
           <summary>How we estimated pressure, heat and repetitive effort</summary>
           <p>We estimated mean pressure as weight plus strap preload divided by contact area. The upright assembly gives (0.8252 &times; 9.81 + 16) / 0.0012 = 20,079 Pa, or about 20.1 kPa. The heavier stereo version gives (0.2533 &times; 9.81 + 5.5) / 0.011 = 726 Pa, or 0.73 kPa.</p>
           <p>Most of that difference comes from assuming 110 cm&sup2; of contact instead of 12 cm&sup2; and less strap tension. If only half the sleeve makes contact, the mean doubles to 1.45 kPa. Local pressure at a seam can be higher still.</p>
-          <p>The original model assigned 38.5 &deg;C to the phone configuration and 32.5 &deg;C to stereo. Those temperatures were inputs. To test the design we need measurements under the glove and cuff at the same room temperature and workload.</p>
+          <p>The original model assigned 38.5 &deg;C to the phone configuration and 32.5 &deg;C to stereo. Those temperatures were inputs.</p>
           <p>Our first review also assumed <a href="https://pubmed.ncbi.nlm.nih.gov/7754975/">Moore and Garg Strain Index</a> scores of 13.5 and 1.5. We cannot infer those scores from mass alone. A defensible comparison needs observed force, exertion duration, repetition rate, wrist posture, work speed and hours per day.</p>
         </details>
 
-        <h2 id="redesign">Why we chose stereo</h2>
-        <p>We compared three ways to track the wrist. The lower phone mount preserves the phone workflow but still puts 423&ndash;458 g on the hand. External tracking is lightest at 210&ndash;245 g, but the room camera can lose sight of the marker when the hands overlap.</p>
-        <p>The main tradeoff is who supplies the wrist pose. The phone provides its own estimate. The marker needs an external camera. Stereo requires us to combine the camera images with motion sensors and reconstruct the path ourselves.</p>
-        <p>Stereo adds about 8 g over the marker design and lets both cameras move with the hand. We need to verify <a href="https://docs.openvins.com/gs-calibration.html">camera alignment and timing</a> and compare tracking accuracy against an independent reference.</p>
-        <figure id="viewer-3d">
-          <div class="sim-box">
-            <div class="sim-head">
-              <b>Wearable CAD views</b>
-              <div class="sim-presets" role="group" aria-label="3D model selector">
-                <button type="button" class="sim-btn active" id="v3d-mode-ergo-human" data-model="ergo_human">Stereo</button>
-                <button type="button" class="sim-btn" id="v3d-mode-ergo-fid" data-model="ergo_fid">External tracking</button>
-                <button type="button" class="sim-btn" id="v3d-mode-ergo-iphone" data-model="ergo_iphone">Lower phone</button>
-                <button type="button" class="sim-btn" id="v3d-mode-asis-human" data-model="asis_human">Upright phone</button>
-                <button type="button" class="sim-btn" id="v3d-mode-hand" data-model="hand">Hardware only</button>
-                <button type="button" class="sim-btn" id="v3d-mode-finger" data-model="finger">Finger detail</button>
-              </div>
-            </div>
-            <model-viewer
-              id="cad-viewer-3d"
-              class="cad-3d"
-              src="assets/gear-dexumi/ergo-human-phone-cam-3d.glb"
-              poster="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png"
-              alt="Stereo wearable with a dorsal bar and forearm cuff"
-              orientation="0deg -90deg 0deg"
-              scale="0.001 0.001 0.001"
-              camera-controls
-              interaction-prompt="none"
-              touch-action="pan-y"
-              shadow-intensity="1.0"
-              shadow-softness="0.75"
-              exposure="0.64"
-              environment-image="neutral"
-              camera-orbit="36deg 64deg 108%"
-              min-camera-orbit="auto 8deg 35%"
-              max-camera-orbit="auto 175deg 220%">
-            </model-viewer>
-            <div class="viewer3d-bar">
-              <div class="sim-toggles" style="margin-top:0">
-                <button type="button" class="sim-btn" data-orbit="36deg 64deg 108%">Isometric</button>
-                <button type="button" class="sim-btn" data-orbit="0deg 8deg 116%">Dorsal Top</button>
-                <button type="button" class="sim-btn" data-orbit="0deg 90deg 110%">Side</button>
-                <button type="button" class="sim-btn" data-orbit="0deg 170deg 112%">Palm</button>
-                <button type="button" class="sim-btn" id="v3d-reset">Reset</button>
-                <button type="button" class="sim-btn" id="v3d-rotate">Auto-rotate</button>
-              </div>
-              <span class="viewer3d-hint">Drag to orbit &middot; Scroll / pinch to zoom</span>
-            </div>
-          </div>
-          <figcaption id="v3d-caption" class="fig-split">
-            <strong>Stereo</strong><br>Two cameras sit across the back of the hand. The cuff carries part of the electronics.
-          </figcaption>
+        <h2 id="redesign">How we chose the tracking layout</h2>
+        <p>An operator moving between workbenches can carry the tracking cameras on the glove or rely on cameras installed around the room. The choice affects both wrist load and where the glove works.</p>
+        <figure>
+          <button type="button" class="fig-3d" aria-label="Enlarge Original glove and stereo redesign"><img width="1680" height="740" src="assets/gear-dexumi/fig_3d_side_by_side_iso.png" alt="Original glove and stereo redesign. The upright phone on the left gives way to two small cameras and a forearm cuff on the right."></button>
+          <figcaption class="fig-split"><strong>Original glove and stereo redesign</strong><br>The upright phone on the left gives way to two small cameras and a forearm cuff on the right.</figcaption>
         </figure>
+        <p>The lower phone mount preserves the phone workflow but still puts 423&ndash;458 g on the hand. External tracking is lightest at 210&ndash;245 g, but the room camera can lose sight of the marker when the hands overlap.</p>
+        <p>The phone supplies a wrist pose directly. External tracking depends on a clear view of the marker. With stereo, software reconstructs the wrist path from images and motion readings after the session.</p>
+        <p>We chose stereo because an extra 8 g over the marker design lets both cameras move with the hand.</p>
+        <p><a href="#viewer-3d">Compare all six models in 3D</a></p>
         <details class="notes">
           <summary>Phone and marker alternatives in detail</summary>
         <figure>
@@ -536,13 +516,13 @@
         <details class="notes">
           <summary>From stereo video to a wrist trajectory</summary>
           <p><strong>Camera clearance.</strong> In one CAD pose, 475 sampled forward and upward rays per stereo camera cleared the model. That check covers the selected directions only. Hands, tools and the workpiece can still block the view. In the lower phone model, the sampled gap to the cuff dropped from about 46 mm at neutral to 15 mm at 60&deg; extension.</p>
-          <p>During a demonstration, the recorder would save timestamped stereo images, inertial measurements, joint readings and fingertip forces. The immediate checks are missing frames, unexpected timing gaps and touch events that disagree with finger motion.</p>
-          <p>After recording, the software estimates the wrist path from images and inertial data, refines it across the sequence and aligns the finger and contact signals. At 100 Hz, the estimated wrist path differed from the simulated path by 0.52 mm RMS over 1.8 seconds. We supplied the starting pose and velocity. Real recordings must establish how much the pose drifts and whether a contact event lines up with the video.</p>
-          <p>Depth also depends on distance. For a 42 mm optical baseline and a 400 pixel focal length, 56 pixels of disparity imply 300 mm of depth. A one-pixel error changes the estimate by roughly 5.4 mm. Doubling the distance makes that sensitivity about four times worse. The actual optical baseline requires calibration.</p>
+          <p>During a demonstration, the recorder is designed to save timestamped stereo images, inertial measurements, joint readings and fingertip forces. The immediate checks are missing frames, unexpected timing gaps and touch events that disagree with finger motion.</p>
+          <p>After recording, the software estimates the wrist path from images and inertial data, refines it across the sequence and aligns the finger and contact signals. At 100 Hz, the estimated wrist path differed from the simulated path by 0.52 mm RMS over 1.8 seconds. We supplied the starting pose and velocity.</p>
+          <p>Depth also depends on distance. For a 42 mm optical baseline and a 400 pixel focal length, 56 pixels of disparity imply 300 mm of depth. A one-pixel error changes the estimate by roughly 5.4 mm. Doubling the distance makes that sensitivity about four times worse.</p>
         </details>
         <h2 id="finger">How we narrowed the finger mechanism</h2>
         <p>In the original CAD, each rigid bracket is 26 mm wide. The distance from the index knuckle to the little-finger knuckle is 99.3 mm. Our model uses a 62.0 mm span. We moved the rigid links above the fingers and used thin bands between them.</p>
-        <p>The tightest pair explains the geometry change. The ring and little finger brackets are 28.2 mm apart centre to centre. Subtracting the 26 mm bracket width leaves just 2.2 mm between them. The 62 mm redesign is one modelled hand size. A fit trial must cover different hand widths.</p>
+        <p>The tightest pair explains the geometry change. The ring and little finger brackets are 28.2 mm apart centre to centre. Subtracting the 26 mm bracket width leaves just 2.2 mm between them. The 62 mm redesign is one modelled hand size.</p>
         <figure>
           <button type="button" class="fig-3d" aria-label="Enlarge A bridge that folds with the finger"><img width="1680" height="760" src="assets/gear-dexumi/fig_3d_finger_closeup.png" loading="lazy" alt="A bridge that folds with the finger. Two links and three pivots span each joint. As the finger bends, the bridge changes its reach while the saddles remain on the finger."></button>
           <figcaption class="fig-split"><strong>A bridge that folds with the finger</strong><br>Two links and three pivots span each joint. As the finger bends, the bridge changes its reach while the saddles remain on the finger.</figcaption>
@@ -550,7 +530,7 @@
         <p>The extra pivots also give us a way to check the readings. At 50&deg; of simulated knuckle flexion, a 12&deg; sensor offset produces a 4.13 mm mismatch between the measured and expected bridge lengths. A loose band can cause a similar mismatch, so the warning tells us to inspect the fit and the sensor.</p>
         <details class="notes">
           <summary>Finger simulation and assumptions</summary>
-          <p>Our nominal design uses 12 mm saddles and two adjacent 0.8 mm bands. In a modelled 2 mm gap that leaves only 0.4 mm for variation. A 2.8 mm tactile pad also puts less material between finger and object than the original 17.5 mm fingertip assembly. Those dimensions describe different parts of the contact stack, so we still need to compare actual grasp reach.</p>
+          <p>Our nominal design uses 12 mm saddles and two adjacent 0.8 mm bands. In a modelled 2 mm gap that leaves only 0.4 mm for variation. A 2.8 mm tactile pad also puts less material between finger and object than the original 17.5 mm fingertip assembly. Those dimensions describe different parts of the contact stack, so their difference cannot predict grasp reach.</p>
           <p>A hinge 14 mm above the anatomical axis follows about \(14\pi/2 = 22\) mm of extra arc in a 90&deg; bend. Rigidly fixing both ends can make a strap slide or pull. The folding bridge lets the attachment points move relative to one another.</p>
           <p>The knuckle, middle and end bridges use link pairs of 17 and 24 mm, 21 and 19 mm, and 24 and 13 mm respectively. The knuckle bridge can span 7 to 41 mm in the planar model. Its flat anchor separation is 22.01 mm, well inside those limits.</p>
           <p>Joints 1, 2 and 3 run from the knuckle to the fingertip. We modelled the finger with 45, 26 and 20 mm segments. The bridge solver uses <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/">planar inverse kinematics</a>.</p>
@@ -614,78 +594,186 @@
           <figcaption class="fig-split"><strong>Hand assembly and forearm cuff</strong><br>The cable crossing the wrist lets us move the main board off the hand. It also introduces a failure point where the cable bends repeatedly.</figcaption>
         </figure>
         <p>The stereo version uses five board designs. Four identical finger circuits, a thumb circuit, the hub, the stereo board and the main board bring the total to eight boards per hand.</p>
+        <p><a href="#electronics" id="show-electronics">Explore the glove electronics in 3D</a></p>
         <p><strong>Why we slowed the scan.</strong> We originally allowed 2 ms to read the whole glove. On the bus carrying the most data, transmitting the readings alone would take at least 5.04 ms. We now read each motion sensor once per scan and target 100 scans per second.</p>
-        <p>That gives us 10 ms per scan. At 400 kHz, the two buses work in parallel and need at least 4.12 ms and 4.66 ms respectively. The slower bus leaves about 5.34 ms for delays, processing and data transfer. We still need to measure that margin while both cameras are streaming.</p>
+        <p>That gives us 10 ms per scan. At 400 kHz, the two buses work in parallel and need at least 4.12 ms and 4.66 ms respectively. The slower bus leaves about 5.34 ms for delays, processing and data transfer. That margin is a calculation for a 100 Hz target.</p>
         <details class="notes">
           <summary>How we check for missing or stale readings</summary>
           <p>At startup, the firmware checks all 45 encoder positions and reads back the sensor settings. We corrected the magnetic sensing axes, range and averaging, and configured both motion sensors to receive the camera timing pulse.</p>
           <p>Both processor cores must report the same scan number before we combine their readings. A failed read discards the frame. A gap in the sequence tells us where data went missing.</p>
-          <p>The firmware compiled for the glove processor. In simulated bus tests we disconnected each encoder in turn and injected incorrect settings. The firmware caught those faults. A physical test still has to confirm that the recorded movement lines up with the video.</p>
+          <p>The firmware compiled for the glove processor. In simulated bus tests we disconnected each encoder in turn and injected incorrect settings. The firmware caught those faults.</p>
         </details>
-        <figure>
-          <button type="button" class="fig-3d" aria-label="Enlarge Stereo assembly from above"><img width="1680" height="760" src="assets/gear-dexumi/fig_3d_top_side_ergo.png" loading="lazy" alt="Stereo assembly from above. The gap between the hand and cuff gives the wrist room to bend. Cable tension through that motion still needs testing."></button>
-          <figcaption class="fig-split"><strong>Stereo assembly from above</strong><br>The gap between the hand and cuff gives the wrist room to bend. Cable tension through that motion still needs testing.</figcaption>
-        </figure>
-        <h2 id="manufacturing">What changes in production</h2>
-        <p>We found a manufacturing cost hidden in the original geometry. The right palm plate uses only 5.6% of the rectangular block that encloses it. We kept machined parts where alignment matters and designed the contoured shells for 3D printing.</p>
-        <p>The redesign has 35 custom part types, including three machined types. Nine mirrored parts bring the release to 44 geometries. A removable fingertip pod lets us service the contact sensor without taking apart the whole finger.</p>
-        <p>At 100 pairs, our parts estimate is <strong>$781.92 per pair</strong>. The $920 assembled estimate leaves about $138 for labour, inspection and rework. Supplier quotes and a timed build will tell us whether that allowance is realistic.</p>
+        <h2 id="manufacturing">Machining waste in the original and redesigned gloves</h2>
+        <p>For every 100 cm&sup3; of starting metal, the original design would remove about <strong>89 cm&sup3;</strong>. Our redesign would remove about <strong>45 cm&sup3;</strong>. The biggest change was deciding which parts to machine in the first place.</p>
+        <div class="comparison">
+          <table aria-label="Estimated machining volumes from CAD for one left and right glove pair">
+            <thead><tr><th scope="col">cm&sup3; per pair</th><th scope="col">Original</th><th scope="col">Redesign</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Starting metal</th><td>2,021.45</td><td>50.28</td></tr>
+              <tr><th scope="row">Finished metal</th><td>220.11</td><td>27.68</td></tr>
+              <tr><th scope="row">Metal removed</th><td>1,801.34</td><td>22.59</td></tr>
+              <tr><th scope="row">Share removed</th><td>89.1%</td><td>44.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We moved the curved links and housings to batch printing in reinforced nylon. Only the cuff lid, hand plate and thumb yoke still require precision machining. That cuts the estimated volume of metal removed per pair by <strong>98.7%</strong>.</p>
+        <p class="scope">These estimates cover custom machined parts only. They exclude waste from printing, purchased hardware and the optional adapter. Actual stock sizes and cutting setups vary, and metal chips can be recycled.</p>
         <details class="notes">
-          <summary>Original hardware, part volumes and sources</summary>
+          <summary>How the two designs compare in CAD</summary>
+          <p>For each part, we used the smallest rectangular block aligned with its CAD axes and subtracted the volume of the finished solid. We added those differences for both hands and divided by the combined block volume to get the share removed. Figures are rounded after calculation.</p>
+          <p>For example, the original palm plate fills just 5.6% of its block. The redesigned hand plate fills 78.6%. The two plates serve different assemblies, so the table compares the full set of machined parts in each design.</p>
+        </details>
+        <p><strong>Four examples from the original glove.</strong> Each image shows the finished part. The percentage is the share of its starting block machined away.</p>
+        <div class="cad-grid">
+          <div class="cad-item">
+            <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-03-10r.png" alt="DU-03-10R CAD view" /></div>
+            <div class="cad-meta"><b>DU-03-10R</b> &middot; 4 per pair<br>Solid volume 3,889 mm&sup3;<br><strong>82.8% removed</strong> at 5.80:1</div>
+          </div>
+          <div class="cad-item">
+            <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-01-01r.png" alt="DU-01-01R CAD view" /></div>
+            <div class="cad-meta"><b>DU-01-01R</b> &middot; 1 per pair<br>Solid volume 19,431 mm&sup3;<br><strong>94.4% removed</strong> at 17.75:1</div>
+          </div>
+          <div class="cad-item">
+            <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-01-02.png" alt="DU-01-02 CAD view" /></div>
+            <div class="cad-meta"><b>DU-01-02</b> &middot; 2 per pair<br>Solid volume 12,169 mm&sup3;<br><strong>92.3% removed</strong> at 12.98:1</div>
+          </div>
+          <div class="cad-item">
+            <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-02-05r.png" alt="DU-02-05R CAD view" /></div>
+            <div class="cad-meta"><b>DU-02-05R</b> &middot; 4 per pair<br>Solid volume 2,635 mm&sup3;<br><strong>91.4% removed</strong> at 11.57:1</div>
+          </div>
+        </div>
+          <p class="scope">Original hardware imagery and geometry courtesy of NVIDIA GEAR under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We rendered the comparisons from the wearable models. Each view is framed independently.</p>
+        <p><strong>Only three part types require precision machining.</strong> We kept it for the cuff lid, hand plate and thumb yoke, where alignment matters. The curved links and housings can be printed together in batches, so each shape no longer needs its own machining setup.</p>
+        <h2 id="assembly">What makes the glove easier to assemble?</h2>
+        <p>The original pair contains 404 pins, washers and screws. Each joint has to move freely after the assembler fits the pins and washers.</p>
+        <p><strong>Fewer cables to route.</strong> Each digit uses one flexible circuit. Across two hands, that replaces 40 separate sensor harnesses with 10 flexible strips. The same strip fits all four fingers on each hand. Only the thumb has a different layout.</p>
+        <p><strong>One part to replace.</strong> On the original glove, the assembler widens the cable opening in each fingertip cap by hand. Our sensor fits into a removable pod. If it wears out, the pod can be changed without taking the finger mechanism apart.</p>
+        <div class="comparison">
+          <table aria-label="Assembly work for one pair of gloves">
+            <thead><tr><th scope="col">Operation</th><th scope="col">Original</th><th scope="col">Redesign</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fit pivots</th><td>150 knurled pins and 14 tapped pins</td><td>90 shafts with bushings and clips</td></tr>
+              <tr><th scope="row">Fit hardware</th><td>172 washers and 68 small screws</td><td>90 washers and 48 inserts or screws</td></tr>
+              <tr><th scope="row">Route signals</th><td>40 sensor harnesses</td><td>10 finger and thumb flex circuits</td></tr>
+              <tr><th scope="row">Labour estimate per pair</th><td>11 hours</td><td>1 hour 15 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scope">Assembly times are estimates for a batch of 100 pairs.</p>
+        <details class="notes">
+          <summary>Assembly sources and machining tolerances</summary>
           <p>We used NVIDIA&rsquo;s <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/bom.html">parts list and CAD files</a>. Quantities cover both hands. The ratio compares each part&rsquo;s rectangular envelope with its solid volume. Actual machining waste depends on the stock and setup.</p>
-          <p><strong>Assembly adds up.</strong> The original pair uses 150 knurled pins, 14 tapped pins, 172 thin washers, 68 slotted M1.2 screws and 40 small encoder and sensor harnesses. The redesigned flex circuits reduce individual cable runs but add bend and connector reliability tests.</p>
           <p><strong>Stock and tolerance.</strong> Across the original machined set excluding the optional X Hand adapter, total bounding volume is about 9.18 times finished volume. That is a geometric comparison. Stock orientation and fixturing determine actual waste.</p>
-          <p>A bore with a 12 &micro;m tolerance illustrates the finishing risk. If coating grows 4 &micro;m inward on each wall, a 6.006 mm hole becomes 5.998 mm. That would miss a 6.000 mm lower limit. Our production drawings need to identify the fits that require inspection after finishing.</p>
-          <p><strong>Sensor work.</strong> The original assembly guide describes widening the cable opening in a fingertip cap. One extra minute per fingertip across 100 pairs adds 16.7 hours. The replaceable pod is intended to shorten both assembly and repair time. We have yet to time either operation.</p>
-          <p><strong>Assembly time.</strong> Our original 100-pair scenario assumed 11 hours of hands-on work per original pair and 1.25 hours for the redesign. At 500 pairs the assumptions fell to 9.5 and 0.9 hours. We need a timed assembly trial to check those assumptions.</p>
-          <p><strong>Cost sensitivity.</strong> At 100 pairs, the first study allowed $3,315 per original pair excluding phones versus $920 for stereo. That 72% projected reduction depends on labour and yield. Two hours of work at $40 per hour would leave only $58.08 in the stereo budget for inspection, scrap and other costs. At 500 pairs the earlier projection was $2,430 versus $638 per pair. Neither volume has been quoted or demonstrated.</p>
+          <p>A bore with a 12 &micro;m tolerance illustrates the finishing risk. If coating grows 4 &micro;m inward on each wall, a 6.006 mm hole becomes 5.998 mm. That would miss a 6.000 mm lower limit. The critical dimension is the finished bore.</p>
+          <p>The earlier 500-pair scenario assumed $2,430 for the original and $638 for stereo per pair. Neither volume has been quoted or demonstrated.</p>
       <figure>
         <div class="hero-media">
           <img width="1200" height="900" src="assets/gear-dexumi/dexumi-assembled.jpg" alt="Assembled NVIDIA GEAR DexUMI right-hand exoskeleton" />
         </div>
         <figcaption>GEAR DexUMI before the phone mount and external cables. From the <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/hardware.html">NVIDIA GEAR hardware guide</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
       </figure>
-        <div class="cad-grid">
-          <div class="cad-item">
-            <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-03-10r.png" alt="DU-03-10R CAD view" /></div>
-            <div class="cad-meta"><b>DU-03-10R</b> &middot; 4 per pair<br>Solid volume 3,889 mm&sup3;<br>Box to solid ratio 5.80 to 1</div>
-          </div>
-          <div class="cad-item">
-            <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-01-01r.png" alt="DU-01-01R CAD view" /></div>
-            <div class="cad-meta"><b>DU-01-01R</b> &middot; 1 per pair<br>Solid volume 19,431 mm&sup3;<br>Box to solid ratio 17.75 to 1</div>
-          </div>
-          <div class="cad-item">
-            <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-01-02.png" alt="DU-01-02 CAD view" /></div>
-            <div class="cad-meta"><b>DU-01-02</b> &middot; 2 per pair<br>Solid volume 12,169 mm&sup3;<br>Box to solid ratio 12.98 to 1</div>
-          </div>
-          <div class="cad-item">
-            <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-02-05r.png" alt="DU-02-05R CAD view" /></div>
-            <div class="cad-meta"><b>DU-02-05R</b> &middot; 4 per pair<br>Solid volume 2,635 mm&sup3;<br>Box to solid ratio 11.57 to 1</div>
-          </div>
+        </details>
+        <h2 id="bom">What would a pair cost?</h2>
+        <figure>
+          <button type="button" class="fig-3d" aria-label="Enlarge Stereo assembly from above"><img width="1680" height="760" src="assets/gear-dexumi/fig_3d_top_side_ergo.png" loading="lazy" alt="Stereo assembly from above. One hand with its stereo cameras and forearm cuff. The parts estimate below covers two hands."></button>
+          <figcaption class="fig-split"><strong>Stereo assembly from above</strong><br>One hand with its stereo cameras and forearm cuff. The parts estimate below covers two hands.</figcaption>
+        </figure>
+        <p>Our bill of materials (BOM) covers a left and right stereo glove. At 100 pairs, the joint encoders and fingertip pods alone cost an estimated $304.80 per pair, or 39% of the parts budget. That makes sensor pricing a bigger cost driver than all the printed and machined parts combined.</p>
+        <div class="comparison bom-sheet">
+          <table aria-label="Estimated parts cost in US dollars per pair by batch size">
+            <thead><tr><th scope="col">Parts per pair</th><th scope="col">10 pairs</th><th scope="col">100 pairs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Joint encoders</th><td>$211.50</td><td style="--share:100.0%">$154.80</td></tr>
+              <tr><th scope="row">Fingertip pods</th><td>$220.00</td><td style="--share:96.9%">$150.00</td></tr>
+              <tr><th scope="row">Flex circuits, cables and docks</th><td>$212.00</td><td style="--share:84.6%">$131.00</td></tr>
+              <tr><th scope="row">Boards and electronics</th><td>$141.74</td><td style="--share:54.2%">$83.94</td></tr>
+              <tr><th scope="row">Pivots, magnets and screws</th><td>$147.96</td><td style="--share:54.2%">$83.88</td></tr>
+              <tr><th scope="row">Printed and machined parts</th><td>$140.00</td><td style="--share:51.7%">$80.00</td></tr>
+              <tr><th scope="row">Stereo cameras</th><td>$72.00</td><td style="--share:33.6%">$52.00</td></tr>
+              <tr><th scope="row">Sleeves and seals</th><td>$91.20</td><td style="--share:29.9%">$46.30</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>$1,236.40</td><td>$781.92</td></tr></tfoot>
+          </table>
         </div>
-          <p>Original hardware imagery and geometry courtesy of NVIDIA GEAR under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We rendered the comparisons from the wearable models. Each view is framed independently.</p>
-        </details>
-        <h2 id="next">What we verified and what remains open</h2>
-        <p><strong>What passed.</strong> All 44 part meshes were watertight and the corresponding solid models passed geometry checks. KiCad reported no electrical or layout violations, unrouted connections or schematic mismatches across the five main designs and three experimental designs.</p>
-        <p>We added 3D models for 219 component placements across those eight designs. We found no overlap between components on each board. Four package types use approximate shapes, so we still need to check connector access and lid clearance with the actual parts.</p>
-        <p><strong>What blocks production.</strong> The fingertip dock needs a spring contact assembly that fits the board. The part we originally listed has the wrong pin layout. Before ordering a pilot batch, we need to qualify a replacement, confirm component availability and test the electronics on the bench.</p>
-        <p>Mass production also depends on how the glove performs over a shift. We need to measure tracking accuracy and comfort on different hands, then test how the cables, finger mechanisms and sleeve hold up to repeated use.</p>
-        <details class="notes">
-          <summary>Mechanical limits and proposed endurance tests</summary>
-          <p>Our first structural calculation applied 40 N of normal force and 15 N of lateral force to an index fingertip carrier. It estimated 18.78 MPa peak stress and 0.34 mm deflection. Dividing the assumed 65 MPa yield strength by that stress gives a static safety factor of 3.46 for this load case. It does not cover fatigue, print variation or the full assembly.</p>
-          <p>We plan to check fingertip drift over 10,000 load cycles, monitor the wrist cable through 1.2 million bends and measure sleeve movement after 60 washes. These are test targets. Actual replacement intervals will depend on the results.</p>
-          <p>For the wear trial, the same operators would repeat identical tasks with both designs. We would compare wrist torque, pressure, temperature, missed contacts and tracking gaps over a shift. That is how we will test whether a lighter mechanism also preserves the quality of the demonstration.</p>
-        </details>
+        <p class="scope">Each column shows US dollars per pair at the indicated batch size. Longer bars indicate higher costs in the 100-pair batch. The figures include an allowance for the fingertip docks and exclude labour, tooling and development.</p>
+        <h2 id="next">Building in batches</h2>
+        <p>For 100 pairs, a manufacturer could make 800 identical finger circuits and 200 thumb circuits. Two designs cover all 1,000 digits, so the same assembly fixtures and electrical checks can be reused across the batch.</p>
+        <p><strong>We estimate $920 per finished pair.</strong> That includes $781.92 in parts and $138.08 for assembly, inspection and rework. The original design was estimated at $3,315 per pair before phones. The projected saving is 72%.</p>
+        <p class="scope">This is a prototype cost estimate. Production depends on qualifying the fingertip connector and confirming assembly time, reliability and cost in a pilot batch.</p>
+        <h2 id="library">3D design library</h2>
+        <p>Select a model to rotate it, zoom in or switch views.</p>
+        <figure id="viewer-3d">
+          <div class="sim-box">
+            <div class="library-views">
+              <div class="sim-presets" role="group" aria-label="3D model selector">
+                <button type="button" class="sim-btn active" id="v3d-mode-ergo-human" data-model="ergo_human" aria-pressed="true">
+                  <img width="440" height="300" alt="" src="data:image/webp;base64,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">
+                  <span>Stereo glove</span>
+                </button>
+                <button type="button" class="sim-btn" id="v3d-mode-ergo-fid" data-model="ergo_fid" aria-pressed="false">
+                  <img width="440" height="300" alt="" src="data:image/webp;base64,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">
+                  <span>External tracking</span>
+                </button>
+                <button type="button" class="sim-btn" id="v3d-mode-ergo-iphone" data-model="ergo_iphone" aria-pressed="false">
+                  <img width="440" height="300" alt="" src="data:image/webp;base64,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">
+                  <span>Lower phone</span>
+                </button>
+                <button type="button" class="sim-btn" id="v3d-mode-asis-human" data-model="asis_human" aria-pressed="false">
+                  <img width="440" height="300" alt="" src="data:image/webp;base64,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">
+                  <span>Upright phone</span>
+                </button>
+                <button type="button" class="sim-btn" id="v3d-mode-hand" data-model="hand" aria-pressed="false">
+                  <img width="440" height="300" alt="" src="data:image/webp;base64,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">
+                  <span>Glove and cuff</span>
+                </button>
+                <button type="button" class="sim-btn" id="v3d-mode-finger" data-model="finger" aria-pressed="false">
+                  <img width="440" height="300" alt="" src="data:image/webp;base64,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">
+                  <span>Finger linkage</span>
+                </button>
+              </div>
+            </div>
+            <div class="board-switch">
+              <button type="button" class="sim-btn" id="electronics" aria-pressed="false" aria-controls="cad-viewer-3d">Show electronics</button>
+              <span>Boards, flex circuits, cameras and fingertip sensors</span>
+            </div>
+            <model-viewer
+              id="cad-viewer-3d"
+              class="cad-3d"
+              src="assets/gear-dexumi/ergo-human-phone-cam-3d.glb"
+              poster="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png"
+              alt="Stereo wearable with a dorsal bar and forearm cuff"
+              orientation="0deg -90deg 0deg"
+              scale="0.001 0.001 0.001"
+              camera-controls
+              interaction-prompt="none"
+              touch-action="pan-y"
+              shadow-intensity="1.0"
+              shadow-softness="0.75"
+              exposure="0.64"
+              environment-image="neutral"
+              camera-orbit="36deg 64deg 108%"
+              min-camera-orbit="auto 8deg 35%"
+              max-camera-orbit="auto 175deg 220%">
+            </model-viewer>
+            <div class="viewer3d-bar">
+              <div class="sim-toggles" style="margin-top:0">
+                <button type="button" class="sim-btn" data-orbit="36deg 64deg 108%">Isometric</button>
+                <button type="button" class="sim-btn" data-orbit="0deg 8deg 116%">Dorsal Top</button>
+                <button type="button" class="sim-btn" data-orbit="0deg 90deg 110%">Side</button>
+                <button type="button" class="sim-btn" data-orbit="0deg 170deg 112%">Palm</button>
+                <button type="button" class="sim-btn" id="v3d-reset">Reset</button>
+                <button type="button" class="sim-btn" id="v3d-rotate">Auto-rotate</button>
+              </div>
+              <span class="viewer3d-hint">Drag to orbit &middot; Scroll / pinch to zoom</span>
+            </div>
+          </div>
+          <figcaption id="v3d-caption" class="fig-split">
+            <strong>Stereo</strong><br>Two cameras sit across the back of the hand. The cuff carries part of the electronics.
+          </figcaption>
+        </figure>
         <section class="file-request" aria-labelledby="request-title">
           <h3 id="request-title" style="scroll-margin-top:2rem">Request the full design package</h3>
-          <p>I can share the full prototype package or individual files for your design review.</p>
-          <ul class="plain">
-            <li><strong>Mechanical design.</strong> CAD models and drawings for the finger linkages, fingertip pods and forearm cuff.</li>
-            <li><strong>PCB design.</strong> Schematics and layouts for the finger and thumb flex circuits, hand hub, stereo camera board and forearm controller.</li>
-            <li><strong>Manufacturing.</strong> Parts lists, fabrication files and assembly notes, including items still awaiting qualification.</li>
-            <li><strong>Firmware and software.</strong> Sensor acquisition, data logging, wrist tracking and calibration tools.</li>
-          </ul>
-          <p>Email me at <a href="mailto:minh.vn@vinuni.edu.vn?subject=GEAR%20DexUMI%20design%20files">minh.vn@vinuni.edu.vn</a> and let me know which files would help your project.</p>
+          <p>For the complete CAD library, PCB schematics and layouts, parts lists, fabrication drawings, firmware or software, contact me at <a href="mailto:minh.vn@vinuni.edu.vn?subject=GEAR%20DexUMI%20design%20files">minh.vn@vinuni.edu.vn</a>. You can request the full package or just the parts relevant to your project.</p>
         </section>
       </div>
       <aside class="article-end">
@@ -1080,7 +1168,7 @@
             src: 'assets/gear-dexumi/ergo-human-iphone-arkit-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 108%',
-            caption: '<strong>Lower phone</strong><br>The proposed mount brings the phone closer to the wrist. Clearance in extension still needs testing.'
+            caption: '<strong>Lower phone</strong><br>The proposed mount brings the phone closer to the wrist. In the model, clearance falls to 15 mm at 60&deg; of wrist extension.'
           },
           asis_human: {
             src: 'assets/gear-dexumi/asis-human-phone-cam-3d.glb',
@@ -1114,20 +1202,77 @@
           mv.cameraOrbit = orbit;
           if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
         }
-        function selectModel(key) {
-          if (!models[key]) return;
-          activeModel = key;
-          mv.setAttribute('poster', models[key].poster);
-          mv.setAttribute('src', models[key].src);
-          setView(models[key].orbit);
-          if (cap) cap.innerHTML = models[key].caption;
-          mv.alt = cap.innerText;
-          modeBtns.forEach(function(btn) {
-            btn.classList.toggle('active', btn.getAttribute('data-model') === key);
+        var electronics = document.getElementById('electronics');
+        var showingBoards = false;
+        var originalMaterials = new WeakMap();
+        var highlights = {
+          mat_pcb_green: [0.025, 0.62, 0.24, 1],
+          mat_flex_amber: [1, 0.36, 0.02, 1],
+          mat_cmos_lens: [0.04, 0.36, 1, 1],
+          mat_silicone_dome: [0.91, 0.065, 0.13, 1]
+        };
+        function electronicsOrbit() {
+          return mv.clientWidth > 550 ? '18deg 32deg 76%' : '18deg 32deg 102%';
+        }
+        function updateLayers() {
+          if (!mv.loaded || !mv.model || activeModel !== 'hand') return;
+          mv.model.materials.forEach(function(material) {
+            var pbr = material.pbrMetallicRoughness;
+            if (!originalMaterials.has(material)) {
+              originalMaterials.set(material, {
+                color: Array.from(pbr.baseColorFactor), mode: material.getAlphaMode()
+              });
+            }
+            var saved = originalMaterials.get(material);
+            var color = saved.color.slice();
+            if (showingBoards) {
+              if (highlights[material.name]) color = highlights[material.name];
+              else if (!['mat_gold_pad', 'mat_ic_black'].includes(material.name)) color[3] = 0.055;
+            }
+            material.setAlphaMode(showingBoards && color[3] < 1 ? 'BLEND' : saved.mode);
+            pbr.setBaseColorFactor(color);
           });
         }
+        mv.addEventListener('load', updateLayers);
+        function selectModel(key, layers) {
+          if (!models[key]) return;
+          showingBoards = key === 'hand' && layers === true;
+          if (activeModel === 'hand' && key !== 'hand') updateLayers();
+          activeModel = key;
+          electronics.setAttribute('aria-pressed', String(showingBoards));
+          electronics.classList.toggle('active', showingBoards);
+          electronics.textContent = showingBoards ? 'Show complete glove' : 'Show electronics';
+          mv.setAttribute('poster', models[key].poster);
+          mv.setAttribute('src', models[key].src);
+          setView(showingBoards ? electronicsOrbit() : models[key].orbit);
+          updateLayers();
+          cap.innerHTML = showingBoards
+            ? '<strong>Electronics overview</strong><br>The green boards sit on the back of the hand and inside the cuff. Orange marks the flexible circuits, red the fingertip pads and blue the camera lenses. This simplified view omits individual components and wiring details.'
+            : models[key].caption;
+          mv.alt = cap.innerText;
+          modeBtns.forEach(function(btn) {
+            var selected = btn.dataset.model === key;
+            btn.classList.toggle('active', selected);
+            btn.setAttribute('aria-pressed', String(selected));
+          });
+        }
+        function showLayers(on) {
+          selectModel('hand', on);
+          electronics.scrollIntoView({block:'start'});
+        }
+        electronics.addEventListener('click', function() { showLayers(!showingBoards); });
+        document.getElementById('show-electronics').addEventListener('click', function(e) {
+          e.preventDefault();
+          showLayers(true);
+          electronics.focus({preventScroll:true});
+        });
         modeBtns.forEach(function(btn) {
-          btn.addEventListener('click', function() { selectModel(btn.getAttribute('data-model')); });
+          btn.addEventListener('click', function() {
+            selectModel(btn.dataset.model);
+            if (mv.getBoundingClientRect().bottom > window.innerHeight) {
+              mv.scrollIntoView({block:'center'});
+            }
+          });
         });
         document.querySelectorAll('#viewer-3d .sim-btn[data-orbit]').forEach(function(btn) {
           btn.addEventListener('click', function() {
@@ -1135,7 +1280,7 @@
           });
         });
         bReset.addEventListener('click', function() {
-          setView(models[activeModel].orbit);
+          setView(showingBoards ? electronicsOrbit() : models[activeModel].orbit);
         });
         bRotate.addEventListener('click', function() {
           var on = !mv.hasAttribute('auto-rotate');
