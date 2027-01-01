@@ -28,7 +28,22 @@ a:hover {border:none; text-decoration:underline; text-underline-offset:3px}
 #intro-image img {height:auto}
 h1 {color:var(--text); line-height:1.2; letter-spacing:-.045em; font-weight:580}
 #intro-text p {margin-top:.75em}
-#intro nav {display:flex; flex-wrap:wrap; gap:.3em 1.35em; margin-top:1em; font-size:.94em; font-weight:500}
+#intro h1 {display:flex; align-items:center; gap:.29em}
+#intro h1 svg {flex:none}
+#intro-text .role {margin-top:.25em; font-weight:500; color:var(--text)}
+.role span {color:var(--muted); font-weight:400}
+.role span::before {content:"·"; margin:0 .45em 0 .2em}
+#intro nav, #intro .profiles, #intro .email {display:flex; align-items:center}
+#intro nav {flex-wrap:wrap; gap:.4em 1.15em; margin-top:1em; font-size:.94em; font-weight:500}
+#intro .email {gap:.5em; color:var(--text)}
+#intro .email svg {color:var(--accent)}
+#intro .profiles {gap:1.15em; flex-wrap:wrap}
+@media(min-width:900px){
+  #intro .profiles {border-left:1px solid var(--border); padding-left:1.15em}
+}
+@media(max-width:899px){
+  #intro nav {flex-direction:column; align-items:flex-start}
+}
 #news, #research {margin-top:1.9em}
 #news h2, #research h2 {font-weight:550; letter-spacing:-.03em; margin-bottom:.4em; line-height:1.4}
 .news-list {max-height:none; overflow:visible; font-size:.91em; padding:.35em 1.05em .7em}
@@ -53,6 +68,23 @@ summary:hover {color:var(--accent)}
 .previews a {font-size:.875em; line-height:1.35}
 .previews img {display:block; width:100%; border-radius:6px; margin-bottom:.5em}
 #highlights h3 {margin-top:1.25em; color:var(--text)}
+.timeline {
+  display:grid;
+  grid-template-columns:8em minmax(0,1fr);
+  gap:1em 1.25em;
+  margin:.75em 0;
+  font-size:.94rem;
+}
+.timeline dt {color:var(--muted); font-variant-numeric:tabular-nums}
+.timeline b {color:var(--text); font-weight:550}
+.timeline p {margin-top:.25em; color:var(--text-secondary)}
+.timeline.compact {row-gap:.5em}
+.earlier summary {color:var(--accent)}
+@media(max-width:600px){
+  .timeline,.timeline.compact {grid-template-columns:1fr; gap:.1em}
+  .timeline dt {font-size:.88em}
+  .timeline dd {margin-bottom:.8em}
+}
 .publication {display:flow-root; padding-bottom:.9em; border-bottom:1px solid var(--border)}
 .thumbnail video {height:auto; aspect-ratio:16/9}
 .award {color:var(--accent)}
