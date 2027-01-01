@@ -1,3 +1,4 @@
+@import url("fonts/inter.css");
 /* CSS Reset: http://meyerweb.com/eric/tools/css/reset */
 
 html, body, div, span, applet, object, iframe,
@@ -70,7 +71,7 @@ table {
 /**************************************************/
 
 #body{
-  font-family: 'Asap', roboto, sans-serif;
+  font-family: Inter, Arial, sans-serif;
   font-size: 1em;
   line-height: 1.5em;
   color: var(--text);

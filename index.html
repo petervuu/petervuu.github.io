@@ -1,240 +1,93 @@
-<!DOCTYPE HTML>
-<html>
-  <head>
-    <!--
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-STGLQW4BJX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-STGLQW4BJX');
-    </script>
-    -->
-    <!-- Title -->
-    <title>Minh Nhat Vu - Vinrobotics</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=1000">
-
-    <!-- Isotope JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
-    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
-
-    <!-- Set theme before first paint to avoid a flash of the wrong theme -->
-    <script>
-      (function() {
-        var theme = localStorage.getItem('theme');
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
-
-    <!-- Custom Style -->
-    <link rel="stylesheet" href="style.css?v=6">
-
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-    </style>
-
-
-  </head>
-
-  <body id="body">
-
-    <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"></button>
-
-    <div id="main">
-      <div id="intro">
-      <div id="intro-text">
-        <h1>Minh Nhat Vu</h1>
-        <p>
-          I am a Founding Member &amp and a Chief of Robotics at <a href="https://vinrobotics.net/">VinRobotics</a>. 
-          In the same time, i am also a Visiting Assistant Professor at <a href="https://vinuni.edu.vn/people/vu-nhat-minh/">VinUniversity</a> (CAIR - Center for AI Research), and a Scientist at <a href="https://www.acin.tuwien.ac.at/">TU Wien (ACIN)</a>. 
-          Additionally, I am an Associate Editor (AE) for IEEE Robotics and Automation Letters (RAL). 
-          My work spans real-time optimal control (MPC / trajectory optimization / motion planning) and robot learning (VLA/VLM for manipulation, grasping, and navigation), with an emphasis on deployable systems.
-          I focus on end-to-end integration, most recently improving humanoid locomotion through a fast closed-chain kinematics solver, low-latency middleware, <a href="https://youtube.com/shorts/82eFgU01TPo">real-time EtherCAT control</a>, <a href="https://youtu.be/P83DYbrymvw">reinforcment learning for humanoid & manipulation </a>, and <a href="https://youtu.be/tDQf4erVvgc"> real-world industrial deployments</a>.     
-          <br>
-          <br>
-          <a href="https://scholar.google.com/citations?user=qyExc4QAAAAJ&hl=en">Google Scholar</a>&nbsp;&nbsp;&nbsp;&nbsp;
-          <a href="https://github.com/peterminh227">GitHub</a>&nbsp;&nbsp;&nbsp;&nbsp;
-          <a href="https://www.linkedin.com/in/minhnhatvu227/">LinkedIn</a>
-          <br><br>
-
-          minh.vn (at) vinuni.edu.vn &nbsp;&nbsp;|&nbsp;&nbsp; vu (at) acin.tuwien.ac.at |&nbsp;&nbsp; v.cso (at) vinrobotics.net
-        </p>
-      </div>
-        <div id="intro-image">
-          <img src="images/profile.jpg">
-        </div>
-      </div>
-
-      <!-- Research interests -->
-      <div id="research">
-        <h2>What I'm working on</h2>
-        <p class="research-intro">
-          I am learning to build robots end-to-end: from the motors, EtherCAT buses, and real-time controllers all the way up to the learning systems (RL, imitation, and VLA models) that decide what to do next. Working side by side with my colleagues at VinRobotics, we try to turn research ideas into machines that do genuinely useful work in the real world, while still pushing the underlying science forward. These days I'm especially excited about three directions:
-        </p>
-        <div class="research-item">
-          <b>Humanoid loco-manipulation.</b> Whole-body skills that use the entire humanoid body to get real work done: walking while carrying heavy loads, staying balanced under contact, and coordinating legs and arms for dynamic, expressive motion.
-          <span class="research-links">Demos: <a href="posts/pin-jig-pick.html">battery-cell jig handling</a> &bull; <a href="https://www.youtube.com/watch?v=EcPqs3bjHk8">heavy-payload support</a> &bull; <a href="https://www.youtube.com/watch?v=tDQf4erVvgc">autonomous carrying</a> &bull; <a href="https://www.youtube.com/watch?v=3dy0be6IH_g">human-style walking</a> &bull; <a href="https://youtu.be/nvsBm2jL1pE">RoboDance</a></span>
-        </div>
-        <div class="research-item">
-          <b>Robots that learn from experience and reason over long tasks.</b> Teaching robots directly from human demonstration and video, and giving them the memory to plan, track their own progress, and recover gracefully when something goes wrong across long, multi-step jobs.
-          <span class="research-links">Demos: <a href="https://youtu.be/UXypGXDvnO8">learning to dance from video</a> &bull; <a href="https://language-driven-closed-loop-grasping.github.io/">language-driven grasping</a> &bull; <a href="https://youtu.be/sFvN7QVq3gE">bin-picking &amp; kitting</a> &bull; <a href="https://youtu.be/P83DYbrymvw">RL for manipulation</a></span>
-        </div>
-        <div class="research-item">
-          <b>Dexterity and safe, dependable operation around people.</b> Capable hands and controllers that are precise enough for industrial tasks yet safe and reliable when working right next to humans in messy, unstructured environments.
-          <span class="research-links">Demos: <a href="https://youtube.com/shorts/J79amdVeWOo">5F-D 12-DoF hand</a> &bull; <a href="https://youtube.com/shorts/82eFgU01TPo">real-time EtherCAT control</a> &bull; <a href="https://youtu.be/tDQf4erVvgc">industrial deployment</a></span>
-        </div>
-        <p class="research-collab">
-          If any of this resonates, whether you're a student, a researcher, or an industry partner, I'd love to hear from you. I'm always open to collaborate, so please <a href="mailto:minh.vn@vinuni.edu.vn">reach out</a>.
-        </p>
-      </div>
-
-      <!-- News -->
-      <div id="news">
-        <div class="news-col">
-          <h2>News</h2>
-          <div class="news-list">
-            <div class="news-item"><span class="news-date">Dec 2026</span><span class="news-text"><a href="posts/gear-dexumi-redesign.html">Ergonomics in Robotics Data-Collection Tools</a>: five biomechanics methods and interactive 3D wearable CAD applied to GEAR DexUMI across Optimal phone-free 42 mm Stereo-VIO (218&ndash;253 g distal), Optional zero-camera fiducial tracking (210&ndash;245 g), and With-Phone iPhone ARKit (<code>Record3D</code>), cutting wrist inertia by up to 78% and unit cost by 72%.</span></div>
-            <div class="news-item"><span class="news-date">Nov 2026</span><span class="news-text">Autonomous <a href="https://youtu.be/LUkIpisAO1s">battery-cell jig handling</a> with VR_H5: bimanual loco-manipulation beyond grasping. <a href="posts/pin-jig-pick.html">Read the tutorial note</a>.</span></div>
-            <div class="news-item"><span class="news-date">Sep 2026</span><span class="news-text">Our robot VR_H5 <a href="https://youtu.be/q8ZpGUJDxwU"> can naturally walk up and down the stair cases while carrying 10 kg sand bag </a> </span></div>
-            <div class="news-item"><span class="news-date">Aug 2026</span><span class="news-text">Our robot VR_H5 <a href="https://youtu.be/gQdBwO57Z8U"> has been upgraded the walking skill </a> </span></div>
-            <div class="news-item"><span class="news-date">Jul 2026</span><span class="news-text">Our in-house <a href="https://youtube.com/shorts/J79amdVeWOo">5F-D dexterous hand (12 DoF)</a> demoed for industrial use cases.</span></div>
-            <div class="news-item"><span class="news-date">Jul 2026</span><span class="news-text">Our robot learns to <a href="https://youtu.be/UXypGXDvnO8">dance directly from video</a>.</span></div>
-            <div class="news-item"><span class="news-date">Jun 2026</span><span class="news-text">VinRobotics humanoids <a href="https://www.youtube.com/watch?v=EcPqs3bjHk8">support workers with heavy payloads (10&ndash;15&nbsp;kg)</a>.</span></div>
-            <div class="news-item"><span class="news-date">May 2026</span><span class="news-text"><a href="https://youtu.be/nvsBm2jL1pE">RoboDance</a>: expressive whole-body motion.</span></div>
-            <div class="news-item"><span class="news-date">Mar 2026</span><span class="news-text">Built from motors: <a href="https://www.youtube.com/watch?v=3dy0be6IH_g">learning human-style walking</a>. Read more: <a href="https://vinrobotics.net/blog/humanoid-heartbeat">Heartbeat</a> &bull; <a href="https://vinrobotics.net/blog/a-new-milestone-in-proud-times">Milestone</a> &bull; <a href="https://vinrobotics.net/blog/vin-robotics-humanoid-platform-global-debut">Global debut</a>.</span></div>
-            <div class="news-item"><span class="news-date">Feb 2026</span><span class="news-text">Automotive-factory use case: <a href="https://www.youtube.com/watch?v=tDQf4erVvgc">carrying heavy loads while walking autonomously</a>.</span></div>
-            <div class="news-item"><span class="news-date">Dec 2025</span><span class="news-text">Autonomous <a href="https://youtu.be/sFvN7QVq3gE">bin-picking &amp; kitting</a> use case.</span></div>
-          </div>
-        </div>
-        <div class="news-col">
-          <h2>Academic</h2>
-          <div class="news-list">
-            <div class="news-item"><span class="news-date">Oct 2026</span><span class="news-text">&#11088; Papers are accepted at <i>IEEE RAL 2026</i> and <i>IEEE Humanoid 2026 (38% acceptance rate). Congrats to all authors. </i>.</span></div>
-            <div class="news-item"><span class="news-date">Aug 2026</span><span class="news-text">&#11088; Serving as <b>Associate Editor </b> for <i>IEEE RA-L</i> and <i>IEEE ICRA 2027</i>.</span></div>
-            <div class="news-item"><span class="news-date">Aug 2026</span><span class="news-text">&#11088; Papers are accepted at <i>TMLR</i>, <i>CoRL 2026</i>, and <i>Journal of Intelligent & Robotic Systems</i>. Congrats to all colleagues and co-authors.</i>.</span></div>
-            <div class="news-item"><span class="news-date">Aug 2026</span><span class="news-text">&#11088; <a href="https://arxiv.org/abs/2512.00022">XFlowMP</a> received the <b>Best Paper Award</b> in <i> IEEE CASE 2026</i>.</span></div>
-            <div class="news-item"><span class="news-date">Jun 2026</span><span class="news-text">&#11088; Serving as <b>Area Chair</b> for <i>CoRL 2026</i>.</span></div>
-            <div class="news-item"><span class="news-date">Jun 2026</span><span class="news-text">&#11088; Three papers accepted at <i>IEEE CASE 2026</i> and three papers accepted at <i>IEEE IROS 2026. Congrats to all colleagues and co-authors.</i>.</span></div>
-            <div class="news-item"><span class="news-date">May 2026</span><span class="news-text">Attending <i>ICRA 2026</i> with VinRobotics; co-authored <a href="https://arxiv.org/abs/2603.00103">Autonomous Block Assembly for Boom Cranes with Passive Joint Dynamics: Integrated Vision MPC Control</a>.</span></div>
-            <div class="news-item"><span class="news-date">May 2026</span><span class="news-text">Reviewing for <i>NeurIPS</i> and <i>BMVC</i>.</span></div>
-            <div class="news-item"><span class="news-date">Feb 2026</span><span class="news-text">Serving as <b>Associate Editor</b> for <i>IEEE RO-MAN 2026</i>.</span></div>
-            <div class="news-item"><span class="news-date">Jan 2026</span><span class="news-text"><a href="https://arxiv.org/abs/2506.12095">DoublyAware</a> is accepted to <i>IEEE Robotics and Automation Letters (RA-L)</i>.</span></div>
-            <div class="news-item"><span class="news-date">Oct 2025</span><span class="news-text"><a href="https://github.com/mkhangg/flow_mp">FlowMP</a> is presented at <i>IROS 2025</i>.</span></div>
-            <div class="news-item"><span class="news-date">2025</span><span class="news-text"><a href="https://sites.google.com/view/tensor-sampling/">Model Tensor Planning</a> is accepted to <i>TMLR</i>.</span></div>
-            <div class="news-item"><span class="news-date">Oct 2024</span><span class="news-text">&#127942; <a href="https://www.tuwien.at/en/all-news/news/roboter-lernt-waschbeckenputzen">ProSIP</a> won the <b>Best Application Paper Award</b> at <i>IROS 2024</i>.</span></div>
-            <div class="news-item"><span class="news-date">Oct 2023</span><span class="news-text">&#11088; <a href="https://openad2023.github.io/">Open-vocabulary affordance detection</a> was a <b>Best Overall Paper Award finalist</b> at <i>IROS 2023</i>.</span></div>
-            <div class="news-item"><span class="news-date">2023</span><span class="news-text">Completed my Ph.D. at TU Wien, <i>summa cum laude</i>.</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="filters" class="button-group">
-        <button class="button is-checked" data-filter=".highlight">Highlights</button>
-        <button class="button" data-filter=".publication">Publications</button>
-        <button class="button" data-filter=".tnote">Blog</button>
-        <button class="button" data-filter=".talk">Talks</button>
-        <button class="button" data-filter=".misc">Misc</button>
-      </div>
-
-
-      <div class="grid">
-
-        <!-- Preview Videos -->
-        <div class="list-item highlight previews" data-category="highlight">
-
-          <a href="https://youtu.be/56BwvmN5eng"><video class="preview1" playsinline="" muted="" autoplay="" loop=""><source src="images/icra-2026-video-teaser-approved_encoded.mp4" type="video/mp4"></video></a>
-
-          <a href="https://language-driven-closed-loop-grasping.github.io/"><video class="preview2" playsinline="" muted="" autoplay="" loop=""><source src="images/video-closed-loop-grasping.mp4" type="video/mp4"></video></a>
-
-          <a href="https://youtu.be/e1wOCFrdhc8"><video class="preview3" playsinline="" muted="" autoplay="" loop=""><source src="images/demo_1Feb2026_eng.mp4" type="video/mp4"></video></a>
-        </div>
-
-        <!-- Truncated Set of Highlights (Shown by Default) -->
-        <div id="main-highlights">
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date">2025</p>Chief of Robotics, VinRobotics 
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date"></p><b>Awards & Recognition</b>
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date">2024</p>IROS: Best Application Paper Award (Winner)
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date"></p>ICRA: Best Reviewer Award
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date"></p>IEEE Robotics and Automation Letters (RA-L): Best Reviewer Award
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date">2023</p>IROS: Best Overall Paper Award (Finalist)
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date"></p><b>Education</b>
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date">2023</p>Ph.D. in Electrical &amp; Informatics, TU Wien (2018–2023), <i>Summa cum laude</i>
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date">2017</p>M.Sc. in HCI &amp; Robotics, KIST (2015-2017), <i>First class</i>
-          </div>
-
-          <div class="list-item highlight" data-category="highlight">
-            <p class="date">2015</p>B.Sc. in Control &amp; Automation Engineering, HCMUT (2010–2015), <i>Honor Program</i>
-          </div>
-
-        </div>
-        <!-- Blog: one entry per page in posts/. Copy an entry, newest first. -->
-        <div class="list-item tnote" data-category="tnote">
-          <h3><a href="posts/gear-dexumi-redesign.html">Ergonomics in Robotics Data-Collection Tools</a></h3>
-          <p>
-            Five quantitative biomechanics methods and interactive 3D wearable CAD (Optimal phone-free 42 mm Stereo-VIO, Optional zero-camera fiducial tracking, and With-Phone iPhone ARKit) for evaluating eight-hour comfort in wearable robotics tools, applied to NVIDIA GEAR DexUMI.<br>
-            <i>Dec 2026 &middot; Hardware &amp; DFM</i>
-          </p>
-        </div>
-        <div class="list-item tnote" data-category="tnote">
-          <h3><a href="posts/pin-jig-pick.html">How our humanoid picks up and carries a 6&nbsp;kg battery-cell jig without a trained policy</a></h3>
-          <p>
-            A skill graph written by a language model and rehearsed in simulation, with equations, and the 2&nbsp;cm of error that simulation missed.<br>
-            <i>Nov 2026 &middot; Loco-manipulation</i>
-          </p>
-        </div>
-
-        <!-- Publications -->
-        <div class="list-item publication description" data-category="publication">
-          For a more up-to-date list, visit my <a href="https://scholar.google.com/citations?user=qyExc4QAAAAJ&hl=en">Google Scholar</a>
-        </div>
-
-        <div id="main-publications">
-        <!--DOUBLY AWARE-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minh Nhat Vu | Robotics &amp; Physical AI</title>
+  <meta name="description" content="Minh Nhat Vu, robotics researcher and engineer in Vienna. Humanoid locomotion, dexterous manipulation, optimal control and robot learning.">
+  <link rel="canonical" href="https://petervuu.github.io/">
+  <meta property="og:image" content="https://petervuu.github.io/images/minh-nhat-vu.jpg">
+  <link rel="icon" href="mv.svg">
+  <link rel="stylesheet" href="fonts/inter.css">
+  <link rel="stylesheet" href="profile.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#about" aria-label="Minh Nhat Vu"><img src="mv.svg" width="38" height="38" alt=""> Minh Nhat Vu</a>
+  <nav><a href="#work">Work</a><a href="#papers">Research</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+  <button id="theme" aria-label="Toggle light and dark mode">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+  </button>
+</header>
+<main>
+<section id="about">
+  <img class="portrait" src="images/minh-nhat-vu.jpg" width="400" height="400" alt="Minh Nhat Vu">
+  <div>
+    <div class="label">Robotics &amp; Physical AI</div>
+    <h1>Minh Nhat Vu</h1>
+    <p class="lead">I build robots that walk and work with their hands. Our humanoid can <a href="https://youtu.be/q8ZpGUJDxwU">carry 10 kg up and down stairs</a>.</p>
+    <p>At <a href="https://vinrobotics.net/">VinRobotics</a>, I served as Chief of Robotics and led the development of humanoids and dexterous hands, from motor control to industrial deployment. My research combines optimal control and robot learning.</p>
+    <p>I'm an Affiliated Assistant Professor at <a href="https://vinuni.edu.vn/people/vu-nhat-minh/">VinUniversity</a> and an Associate Editor for IEEE Robotics and Automation Letters. I earned my PhD at <a href="https://www.acin.tuwien.ac.at/">TU Wien</a>.</p>
+    <div class="links">
+      <a class="primary" href="mailto:minh.vn@vinuni.edu.vn">Get in touch ↗</a>
+      <a href="https://scholar.google.com/citations?user=qyExc4QAAAAJ&amp;hl=en">Google Scholar ↗</a>
+      <a href="https://www.linkedin.com/in/minhnhatvu227/">LinkedIn ↗</a>
+      <a href="https://github.com/peterminh227">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="projects">
+    <a href="https://youtu.be/56BwvmN5eng">
+      <img src="images/walking.jpg" alt="Humanoid walking in the robotics lab">
+      <small>Humanoid locomotion</small>
+      <h3>Learning to walk ↗</h3>
+      <p>Watch our humanoid practice balance and whole-body movement.</p>
+    </a>
+    <a href="https://language-driven-closed-loop-grasping.github.io/">
+      <img src="images/grasp.jpg" alt="A robot arm and a person at a grasping experiment">
+      <small>Mechatronics 2025</small>
+      <h3>Grasping with language ↗</h3>
+      <p>How a robot uses a command to pick an object and adjust its reach as the scene changes.</p>
+    </a>
+    <a href="https://www.tuwien.at/en/all-news/news/roboter-lernt-waschbeckenputzen">
+      <img src="images/prosip.jpg" alt="A robot arm cleaning a sink">
+      <small>IROS 2024 · Best Application Paper</small>
+      <h3>Teaching a robot to clean ↗</h3>
+      <p>With ProSIP, a robot learns from human demonstrations how to follow the curved edges of a sink.</p>
+    </a>
+  </div>
+</section>
+<section id="writing">
+  <h2>Engineering notes</h2>
+  <a class="note" href="posts/pin-jig-pick.html"><small>Nov 2026</small><h3>How our humanoid carries a 6 kg battery jig without a trained policy</h3>↗</a>
+  <a class="note" href="posts/gear-dexumi-redesign.html"><small>Dec 2026</small><h3>Redesigning GEAR DexUMI to reduce wrist strain</h3>↗</a>
+</section>
+<section id="papers">
+  <h2>Research &amp; experience</h2>
+  <a class="metrics" href="https://scholar.google.com/citations?user=qyExc4QAAAAJ&amp;hl=en">
+    <span><b>1,322</b> Citations</span><span><b>19</b> h-index</span><span><b>34</b> i10-index</span>
+    <span>Google Scholar ↗<br><small>January 2027</small></span>
+  </a>
+  <details><summary>Selected publications</summary>
+    <div class="list-item publication no-thumb"><div><h3><a href="https://arxiv.org/abs/2512.00022">XFlowMP</a></h3><p>IEEE CASE 2026 · Best Paper Award</p></div></div>
+<!--DOUBLY AWARE-->
           <div class="list-item publication" data-category="publication">
-          <a href="https://arxiv.org/pdf/2506.12095" class="thumbnail">
-            <video playsinline="" muted="" autoplay="" loop="" width="180px">
+          <div class="thumbnail">
+            <video poster="images/doublyaware_demo.jpg" playsinline="" muted="" preload="none" controls width="180">
               <source src="images/doublyaware_demo.mp4" type="video/mp4">
             </video>
-          </a>
+          </div>
           <div class="project-description">
             <h3><a href="https://arxiv.org/pdf/2506.12095">DoublyAware: Dual Planning and Policy Awareness for Temporal Difference Learning in Humanoid Locomotion</a></h3>
             <p>
-              Khang Nguyen, An T Le, Jan Peters, Minh Nhat Vu <br>
+              Khang Nguyen, An T Le, Jan Peters, <strong>Minh Nhat Vu</strong> <br>
                 <i>IEEE Robotics and Automation Letters 2026</i><br>
                 <a href="https://arxiv.org/pdf/2506.12095">PDF</a>
             </p>
@@ -246,7 +99,7 @@
             <div class="project-description">
               <h3><a href="https://arxiv.org/abs/2603.00103">Autonomous Block Assembly for Boom Cranes with Passive Joint Dynamics: Integrated Vision MPC Control</a></h3>
               <p>
-                Gerald Ebmer, Minh Nhat Vu, Tobias Glück, Wolfgang Kemmetmüller<br>
+                Gerald Ebmer, <strong>Minh Nhat Vu</strong>, Tobias Glück, Wolfgang Kemmetmüller<br>
                   <i>International Conference on Robotics and Automation (ICRA) 2026</i><br>
                   <a href="https://arxiv.org/abs/2603.00103">PDF</a>
               </p>
@@ -258,7 +111,7 @@
             <div class="project-description">
               <h3><a href="https://arxiv.org/abs/2505.13549">TD-GRPC: Temporal Difference Learning with Group Relative Policy Constraint for Humanoid Locomotion</a></h3>
               <p>
-                Khang Nguyen, Khai Nguyen, An T. Le, Jan Peters, Manfred Huber, Ngo Anh Vien, Minh Nhat Vu<br>
+                Khang Nguyen, Khai Nguyen, An T. Le, Jan Peters, Manfred Huber, Ngo Anh Vien, <strong>Minh Nhat Vu</strong><br>
                   <i>arXiv preprint 2025</i><br>
                   <a href="https://arxiv.org/abs/2505.13549">PDF</a>
               </p>
@@ -267,16 +120,16 @@
 
           <!--LGD-->
           <div class="list-item publication" data-category="publication">
-            <a href="https://language-driven-closed-loop-grasping.github.io/" class="thumbnail">
-              <video playsinline="" muted="" autoplay="" loop="" width="180px">
+            <div class="thumbnail">
+              <video poster="images/video-closed-loop-grasping.jpg" playsinline="" muted="" preload="none" controls width="180">
                 <source src="images/video-closed-loop-grasping.mp4" type="video/mp4">
               </video>
-            </a>
-            
+            </div>
+
             <div class="project-description">
               <h3><a href="https://language-driven-closed-loop-grasping.github.io/">Language-driven closed-loop grasping with model-predictive trajectory optimization</a></h3>
               <p>
-                Huy-Hoang Nguyen, Minh Nhat Vu, Florian Beck, Gerald Ebmer, Anh Nguyen, Wolfgang Kemmetmüller, Andreas Kugi<br>
+                Huy-Hoang Nguyen, <strong>Minh Nhat Vu</strong>, Florian Beck, Gerald Ebmer, Anh Nguyen, Wolfgang Kemmetmüller, Andreas Kugi<br>
                   <i>Mechatronics 2025</i><br>
                   <a href="https://language-driven-closed-loop-grasping.github.io/">Webpage</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
                   <a href="https://www.sciencedirect.com/science/article/pii/S0957415825000443">PDF</a>
@@ -285,51 +138,51 @@
           </div>
           <!--Tensor Model Planning-->
           <div class="list-item publication" data-category="publication">
-            <a href="https://sites.google.com/view/tensor-sampling/" class="thumbnail">
-              <video playsinline="" muted="" autoplay="" loop="" width="180px">
+            <div class="thumbnail">
+              <video poster="images/mtp-gif.jpg" playsinline="" muted="" preload="none" controls width="180">
                 <source src="images/mtp-gif.mp4" type="video/mp4">
               </video>
-            </a>
+            </div>
             <div class="project-description">
               <h3><a href="https://openreview.net/forum?id=fk1ZZdXCE3">Model Tensor Planning</a></h3>
               <p>
-                T Le An, Khai Nguyen, Minh Nhat Vu, João Carvalho, Jan Peters  <br>
+                T Le An, Khai Nguyen, <strong>Minh Nhat Vu</strong>, João Carvalho, Jan Peters  <br>
                   <i>Transactions on Machine Learning Research (TMLR) 2025</i><br>
                   <a href="https://sites.google.com/view/tensor-sampling/">Webpage</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
                   <a href="https://openreview.net/forum?id=fk1ZZdXCE3">PDF</a>
               </p>
             </div>
-          </div> 
+          </div>
 
           <!--Flow MP-->
           <div class="list-item publication" data-category="publication">
-            <a href="https://github.com/mkhangg/flow_mp" class="thumbnail">
-              <video playsinline="" muted="" autoplay="" loop="" width="180px">
+            <div class="thumbnail">
+              <video poster="images/flow-mp.jpg" playsinline="" muted="" preload="none" controls width="180">
                 <source src="images/flow-mp.mp4" type="video/mp4">
               </video>
-            </a>
+            </div>
             <div class="project-description">
               <h3><a href="https://github.com/mkhangg/flow_mp">FlowMP: Learning Motion Fields for Robot Planning with Conditional Flow Matching</a></h3>
               <p>
-                Khang Nguyen, An T. Le, Tien Pham, Manfred Huber, Jan Peters, Minh Nhat Vu<br>
+                Khang Nguyen, An T. Le, Tien Pham, Manfred Huber, Jan Peters, <strong>Minh Nhat Vu</strong><br>
                   <i>International Conference on Intelligent Robots and Systems (IROS) 2025</i><br>
                   <a href="https://github.com/mkhangg/flow_mp">Code</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
                   <a href="https://arxiv.org/abs/2503.06135">PDF</a>
               </p>
             </div>
-          </div> 
+          </div>
 
           <!--Grasp Anything-->
           <div class="list-item publication" data-category="publication">
-            <a href="https://airvlab.github.io/grasp-anything/" class="thumbnail">
-              <video playsinline="" muted="" autoplay="" loop="" width="180px">
+            <div class="thumbnail">
+              <video poster="images/grasp-anything-submission-video-ver_1.0.jpg" playsinline="" muted="" preload="none" controls width="180">
                 <source src="images/grasp-anything-submission-video-ver_1.0.mp4" type="video/mp4">
               </video>
-            </a>
+            </div>
             <div class="project-description">
               <h3><a href="https://airvlab.github.io/grasp-anything/">Grasp-anything: Large-scale grasp dataset from foundation models</a></h3>
               <p>
-                An Dinh Vuong, Minh Nhat Vu, Hieu Le, Baoru Huang, Binh Huynh, Thieu Vo, Andreas Kugi, Anh Nguyen<br>
+                An Dinh Vuong, <strong>Minh Nhat Vu</strong>, Hieu Le, Baoru Huang, Binh Huynh, Thieu Vo, Andreas Kugi, Anh Nguyen<br>
                   <i>International Conference on Robotics and Automation (ICRA) 2024</i><br>
                   <a href="https://airvlab.github.io/grasp-anything/docs/introduction/">Webpage</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
                   <a href="https://arxiv.org/pdf/2309.09818">PDF</a>
@@ -338,15 +191,15 @@
           </div>
           <!--ProSIP-->
           <div class="list-item publication" data-category="publication">
-            <a href="https://www.tuwien.at/en/all-news/news/roboter-lernt-waschbeckenputzen" class="thumbnail">
-              <video playsinline="" muted="" autoplay="" loop="" width="180px">
+            <div class="thumbnail">
+              <video poster="images/241029_ProSIP_General_Public.jpg" playsinline="" muted="" preload="none" controls width="180">
                 <source src="images/241029_ProSIP_General_Public.mp4" type="video/mp4">
               </video>
-            </a>
+            </div>
             <div class="project-description">
               <h3><a href="https://www.tuwien.at/en/all-news/news/roboter-lernt-waschbeckenputzen">ProSIP: Probabilistic Surface Interaction Primitives for Learning of Robotic Cleaning of Edges</a></h3>
               <p>
-                Christoph Unger, Christian Hartl-Nesic, Minh Nhat Vu, Andreas Kugi <br>
+                Christoph Unger, Christian Hartl-Nesic, <strong>Minh Nhat Vu</strong>, Andreas Kugi <br>
                   <i>International Conference on Intelligent Robots and Systems (IROS) 2024</i><br>
                   <span class="award"><i>&#9733; Best Application Paper Award (Winner), IROS &#9733;</i></span><br>
                   <a href="https://ieeexplore.ieee.org/abstract/document/10802255">PDF</a>
@@ -355,16 +208,16 @@
 
           <!-- MPC Traj-->
           <div class="list-item publication" data-category="publication">
-            <a href="https://ieeexplore.ieee.org/abstract/document/10542105" class="thumbnail">
-              <video playsinline="" muted="" autoplay="" loop="" width="180px">
+            <div class="thumbnail">
+              <video poster="images/8a92.jpg" playsinline="" muted="" preload="none" controls width="180">
                 <source src="images/8a92.mp4" type="video/mp4">
               </video>
-            </a>
+            </div>
 
             <div class="project-description">
               <h3><a href="https://ieeexplore.ieee.org/abstract/document/10542105">Model Predictive Trajectory Optimization With Dynamically Changing Waypoints for Serial Manipulators</a></h3>
               <p>
-                Florian Beck, Minh Nhat Vu, Christian Hartl-Nesic, Andreas Kugi<br>
+                Florian Beck, <strong>Minh Nhat Vu</strong>, Christian Hartl-Nesic, Andreas Kugi<br>
                   <i>IEEE Robotics and Automation Letters 2024</i><br>
                   <a href="https://ieeexplore.ieee.org/abstract/document/10542105">PDF</a>
               </p>
@@ -372,15 +225,15 @@
           </div>
           <!-- Open Vocab-->
           <div class="list-item publication" data-category="publication">
-            <a href="https://openad2023.github.io/" class="thumbnail">
-              <video playsinline="" muted="" autoplay="" loop="" width="180px">
+            <div class="thumbnail">
+              <video poster="images/IROS2023-OpenAD-video-submission.jpg" playsinline="" muted="" preload="none" controls width="180">
                 <source src="images/IROS2023-OpenAD-video-submission.mp4" type="video/mp4">
               </video>
-            </a>
+            </div>
             <div class="project-description">
               <h3><a href="https://openad2023.github.io/">Open-vocabulary affordance detection in 3d point clouds</a></h3>
               <p>
-                Toan Nguyen, Minh Nhat Vu, An Vuong, Dzung Nguyen, Thieu Vo, Ngan Le, Anh Nguyen<br>
+                Toan Nguyen, <strong>Minh Nhat Vu</strong>, An Vuong, Dzung Nguyen, Thieu Vo, Ngan Le, Anh Nguyen<br>
                   <i>International Conference on Intelligent Robots and Systems (IROS) 2023</i><br>
                   <span class="award"><i>&#9733; Best Overall Paper Award (Finalist), IROS  &#9733;</i></span><br>
                   <a href="https://openad2023.github.io/">Webpage</a>&nbsp;&nbsp;&bull;&nbsp;&nbsp;
@@ -388,11 +241,15 @@
               </p>
             </div>
           </div>
-          
-
-
-
-        <!-- Talks -->
+  </details>
+  <details><summary>Education &amp; recognition</summary>
+    <p>2026 · Best Paper Award, IEEE CASE for <a href="https://arxiv.org/abs/2512.00022">XFlowMP</a>. Area Chair, CoRL.</p>
+    <p>2024 · Best Application Paper, IROS. Best Reviewer, ICRA and IEEE RA-L.</p>
+    <p>2023 · Best Overall Paper finalist, IROS for <a href="https://openad2023.github.io/">Open-vocabulary affordance detection</a>.</p>
+    <p>2023 · PhD, TU Wien, summa cum laude<br>2017 · Master's in robotics, KIST<br>2015 · BSc in Control and Automation Engineering, HCMUT</p>
+  </details>
+  <details><summary>Talks &amp; professional service</summary>
+    <!-- Talks -->
 
         <div class="list-item talk" data-category="talk">
           <p class="date">2026</p>Speaker, <a href="https://galaxyholdings.co/en/join-the-sovico-group-tech-community-in-exploring-the-next-step-forward-when-ai-and-robotics-no-longer-just-respond-but-begin-to-act/">Sovico Group Tech Community</a>: when AI &amp; robotics no longer just respond, but begin to act
@@ -428,117 +285,68 @@
           <p class="date"></p>Member, IEEE
         </div>
 
+
+  </details>
+  <details><summary>News &amp; demo archive</summary>
+    <p><a href="https://youtu.be/e1wOCFrdhc8">Balance tests</a> · <a href="https://youtube.com/shorts/82eFgU01TPo">EtherCAT control</a> · <a href="https://youtu.be/P83DYbrymvw">Reinforcement learning for manipulation</a></p>
+    <div id="news">
+        <div class="news-col">
+          <h2>News</h2>
+          <div class="news-list">
+            <div class="news-item"><span class="news-date">Dec 2026</span><span class="news-text"><a href="posts/gear-dexumi-redesign.html">Ergonomics in Robotics Data-Collection Tools</a>: five biomechanics methods and interactive 3D wearable CAD applied to GEAR DexUMI across Optimal phone-free 42 mm Stereo-VIO (218&ndash;253 g distal), Optional zero-camera fiducial tracking (210&ndash;245 g), and With-Phone iPhone ARKit (<code>Record3D</code>), cutting wrist inertia by up to 78% and unit cost by 72%.</span></div>
+            <div class="news-item"><span class="news-date">Nov 2026</span><span class="news-text">Autonomous <a href="https://youtu.be/LUkIpisAO1s">battery-cell jig handling</a> with VR_H5: bimanual loco-manipulation beyond grasping. <a href="posts/pin-jig-pick.html">Read the tutorial note</a>.</span></div>
+            <div class="news-item"><span class="news-date">Sep 2026</span><span class="news-text">Our robot VR_H5 <a href="https://youtu.be/q8ZpGUJDxwU">walks up and down stairs carrying a 10 kg sandbag.</a> </span></div>
+            <div class="news-item"><span class="news-date">Aug 2026</span><span class="news-text">Our robot VR_H5 <a href="https://youtu.be/gQdBwO57Z8U">demonstrates its new walking skills.</a> </span></div>
+            <div class="news-item"><span class="news-date">Jul 2026</span><span class="news-text">Our in-house <a href="https://youtube.com/shorts/J79amdVeWOo">5F-D dexterous hand (12 DoF)</a> demoed for industrial use cases.</span></div>
+            <div class="news-item"><span class="news-date">Jul 2026</span><span class="news-text">Our robot learns to <a href="https://youtu.be/UXypGXDvnO8">dance directly from video</a>.</span></div>
+            <div class="news-item"><span class="news-date">Jun 2026</span><span class="news-text">VinRobotics humanoids <a href="https://www.youtube.com/watch?v=EcPqs3bjHk8">support workers with heavy payloads (10&ndash;15&nbsp;kg)</a>.</span></div>
+            <div class="news-item"><span class="news-date">May 2026</span><span class="news-text"><a href="https://youtu.be/nvsBm2jL1pE">RoboDance</a>: expressive whole-body motion.</span></div>
+            <div class="news-item"><span class="news-date">Mar 2026</span><span class="news-text">Built from motors: <a href="https://www.youtube.com/watch?v=3dy0be6IH_g">learning human-style walking</a>. Read more: <a href="https://vinrobotics.net/blog/humanoid-heartbeat">Heartbeat</a> &bull; <a href="https://vinrobotics.net/blog/a-new-milestone-in-proud-times">Milestone</a> &bull; <a href="https://vinrobotics.net/blog/vin-robotics-humanoid-platform-global-debut">Global debut</a>.</span></div>
+            <div class="news-item"><span class="news-date">Feb 2026</span><span class="news-text">Automotive-factory use case: <a href="https://www.youtube.com/watch?v=tDQf4erVvgc">carrying heavy loads while walking autonomously</a>.</span></div>
+            <div class="news-item"><span class="news-date">Dec 2025</span><span class="news-text">Autonomous <a href="https://youtu.be/sFvN7QVq3gE">bin-picking &amp; kitting</a> use case.</span></div>
+          </div>
+        </div>
+        <div class="news-col">
+          <h2>Academic</h2>
+          <div class="news-list">
+            <div class="news-item"><span class="news-date">Oct 2026</span><span class="news-text">Papers are accepted at <i>IEEE RAL 2026</i> and <i>IEEE Humanoids 2026 (38% acceptance rate). </i></span></div>
+            <div class="news-item"><span class="news-date">Aug 2026</span><span class="news-text">Serving as <b>Associate Editor </b> for <i>IEEE RA-L</i> and <i>IEEE ICRA 2027</i>.</span></div>
+            <div class="news-item"><span class="news-date">Aug 2026</span><span class="news-text">Papers are accepted at <i>TMLR</i>, <i>CoRL 2026</i>, and <i>Journal of Intelligent & Robotic Systems</i>..</span></div>
+            <div class="news-item"><span class="news-date">Aug 2026</span><span class="news-text"><a href="https://arxiv.org/abs/2512.00022">XFlowMP</a> received the <b>Best Paper Award</b> in <i> IEEE CASE 2026</i>.</span></div>
+            <div class="news-item"><span class="news-date">Jun 2026</span><span class="news-text">Serving as <b>Area Chair</b> for <i>CoRL 2026</i>.</span></div>
+            <div class="news-item"><span class="news-date">Jun 2026</span><span class="news-text">Three papers accepted at <i>IEEE CASE 2026</i> and three papers accepted at <i>IEEE IROS 2026..</span></div>
+            <div class="news-item"><span class="news-date">May 2026</span><span class="news-text">Attending <i>ICRA 2026</i> with VinRobotics; co-authored <a href="https://arxiv.org/abs/2603.00103">Autonomous Block Assembly for Boom Cranes with Passive Joint Dynamics: Integrated Vision MPC Control</a>.</span></div>
+            <div class="news-item"><span class="news-date">May 2026</span><span class="news-text">Reviewing for <i>NeurIPS</i> and <i>BMVC</i>.</span></div>
+            <div class="news-item"><span class="news-date">Feb 2026</span><span class="news-text">Serving as <b>Associate Editor</b> for <i>IEEE RO-MAN 2026</i>.</span></div>
+            <div class="news-item"><span class="news-date">Jan 2026</span><span class="news-text"><a href="https://arxiv.org/abs/2506.12095">DoublyAware</a> is accepted to <i>IEEE Robotics and Automation Letters (RA-L)</i>.</span></div>
+            <div class="news-item"><span class="news-date">Oct 2025</span><span class="news-text"><a href="https://github.com/mkhangg/flow_mp">FlowMP</a> is presented at <i>IROS 2025</i>.</span></div>
+            <div class="news-item"><span class="news-date">2025</span><span class="news-text"><a href="https://sites.google.com/view/tensor-sampling/">Model Tensor Planning</a> is accepted to <i>TMLR</i>.</span></div>
+            <div class="news-item"><span class="news-date">Oct 2024</span><span class="news-text"><a href="https://www.tuwien.at/en/all-news/news/roboter-lernt-waschbeckenputzen">ProSIP</a> won the <b>Best Application Paper Award</b> at <i>IROS 2024</i>.</span></div>
+            <div class="news-item"><span class="news-date">Oct 2023</span><span class="news-text"><a href="https://openad2023.github.io/">Open-vocabulary affordance detection</a> was a <b>Best Overall Paper Award finalist</b> at <i>IROS 2023</i>.</span></div>
+            <div class="news-item"><span class="news-date">2023</span><span class="news-text">Completed my Ph.D. at TU Wien, <i>summa cum laude</i>.</span></div>
+          </div>
+        </div>
       </div>
-
-      <div id="footer">Website code courtesy of <a href="https://github.com/andyzeng/andyzeng.github.io">Andy Zeng</a>.</div>
-
-
-    </div>
-
-    <script>
-      // Dark/light mode toggle (kept in its own script block so it works
-      // even if the CDN libraries below fail to load).
-      var themeToggle = document.getElementById('theme-toggle');
-
-      function update_theme_icon() {
-        var theme = document.documentElement.getAttribute('data-theme');
-        // Show the icon of the theme you would switch to.
-        themeToggle.innerHTML = (theme === 'dark') ? '&#9728;&#65039;' : '&#127769;';
-      }
-
-      themeToggle.addEventListener('click', function() {
-        var current = document.documentElement.getAttribute('data-theme');
-        var next = (current === 'dark') ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        update_theme_icon();
-      });
-
-      update_theme_icon();
-    </script>
-
-    <script>
-
-      // Isotope grid.
-      var $grid = $('.grid').isotope({
-        itemSelector: '.list-item',
-        layoutMode: 'fitRows',
-        transitionDuration: 0,
-        stagger: 10,
-        initLayout: false,
-        getSortData: {
-          name: '.name',
-          symbol: '.symbol',
-          number: '.number parseInt',
-          category: '[data-category]',
-          weight: function( itemElem ) {
-            var weight = $( itemElem ).find('.weight').text();
-            return parseFloat( weight.replace( /[\(\)]/g, '') );
-          }
-        }
-      });
-
-      // Bind filter button click.
-      $('#filters').on( 'click', 'button', function() {
-        var filterValue = $( this ).attr('data-filter');
-        localStorage.setItem('filterValue', filterValue);
-        $grid.isotope({ filter: filterValue });
-      });
-
-      // Change is-checked class on buttons.
-      $('.button-group').each( function( i, buttonGroup ) {
-        var $buttonGroup = $( buttonGroup );
-        $buttonGroup.on( 'click', 'button', function() {
-          $buttonGroup.find('.is-checked').removeClass('is-checked');
-          $( this ).addClass('is-checked');
-        });
-      });
-
-      function update_isotope() {
-        // Retrieve cached button click.
-        var defaultFilterValue = localStorage.getItem('filterValue');
-        if (defaultFilterValue == null) {  // || defaultFilterValue === ".highlight"
-          defaultFilterValue = ".highlight"
-        }
-        $grid.isotope({ filter: defaultFilterValue });
-        var buttons = document.getElementsByClassName("button");
-        for (var currButton of buttons) {
-          if (currButton.getAttribute('data-filter') == defaultFilterValue) {
-            currButton.classList.add('is-checked');
-          } else {
-            currButton.classList.remove('is-checked');
-          }
-        }
-      }
-
-      function toggle_bio() {
-        var x = document.getElementById("more-bio");
-        if (x.style.display === "none") {
-          x.style.display = "block";
-        } else {
-          x.style.display = "none";
-        }
-      }
-
-      function toggle_publications() {
-        var x = document.getElementById("main-publications");
-        var y = document.getElementById("more-publications");
-        var b = document.getElementById("toggle_publications_button")
-        if (y.style.display === "none") {
-          x.style.display = "none";
-          y.style.display = "block";
-          b.innerHTML = "Show less publications"
-          update_isotope();
-        } else {
-          x.style.display = "block";
-          y.style.display = "none";
-          b.innerHTML = "Show more publications"
-          update_isotope();
-        }
-      }
-
-      update_isotope();
-
-    </script>
-  </body>
+  </details>
+</section>
+<section id="contact">
+  <h2>Get in touch</h2>
+  <p>Interested in collaborating on robot learning, manipulation or control?</p>
+  <a href="mailto:minh.vn@vinuni.edu.vn">minh.vn@vinuni.edu.vn ↗</a>
+</section>
+</main>
+<footer>Minh Nhat Vu · Vienna, Austria <a href="https://github.com/andyzeng/andyzeng.github.io">Original template by Andy Zeng</a></footer>
+<script>
+  document.getElementById('theme').onclick = () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  };
+  document.querySelectorAll('details').forEach(panel => {
+    panel.ontoggle = () => {
+      if (!panel.open) panel.querySelectorAll('video').forEach(video => video.pause());
+    };
+  });
+</script>
+</body>
 </html>
