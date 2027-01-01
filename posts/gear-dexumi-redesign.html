@@ -330,7 +330,10 @@
       .post table caption {padding:0 0 .8rem}
       .post .fig-split {box-sizing:border-box}
       .post .load-demo {border:1px solid var(--border);border-radius:.7rem;padding:1rem;background:var(--surface)}
-      .post .load-demo figcaption {text-align:left;margin:0 0 1rem}
+      .post .load-demo figcaption {text-align:left;margin:1rem 0 0}
+      .post .table-note {margin:.55rem 0 1rem;font-size:.92rem;line-height:1.55;color:var(--text-secondary)}
+      .post .table-note strong,.post figcaption strong,.post .scope strong {color:var(--text)}
+      .post .table-note + .scope {margin-top:-.45rem}
       .load-demo label,.load-demo .reading {display:flex;justify-content:space-between;gap:.5em;flex-wrap:wrap}
       .load-demo input {width:100%;height:44px;margin:0;accent-color:var(--accent)}
       .load-demo output,.reading b,.sim-tel b {font-variant-numeric:tabular-nums}
@@ -356,6 +359,12 @@
       .post .notes {border-block:1px solid var(--border);margin:1.25rem 0}
       .notes > summary {cursor:pointer;color:var(--accent);font-weight:550;padding:.9rem 0;line-height:1.5}
       .notes > p {font-size:.96rem;line-height:1.65}
+      .post .equipment-bom :is(td,th) {text-align:left;vertical-align:top}
+      .post .equipment-bom tr > :first-child {width:27%}
+      .post .equipment-bom tbody td:last-child {color:var(--text-secondary);font-weight:400;background:none}
+      .post .equipment-bom tbody tr:last-child > * {background:var(--surface);color:var(--text)}
+      .post .cost-pair tr > :first-child {width:42%}
+      .post .cost-pair tfoot {font-weight:700;border-top:2px solid var(--border)}
       .bom-sheet tr > :first-child {width:43%}
       .bom-sheet td {white-space:nowrap;vertical-align:middle}
       .bom-sheet tbody td:last-child {position:relative}
@@ -398,7 +407,7 @@
       <div class="post-hero">
         <div class="post-kicker">Design notes &middot; GEAR DexUMI</div>
         <h1>The ergonomics of robot data collection with GEAR DexUMI</h1>
-        <p class="post-lead">A recording glove can change the movement it records. In my model, the GEAR DexUMI glove and phone put as much torque on the wrist as a 350 g screwdriver. That comparison drove the redesign.</p>
+        <p class="post-lead">When I looked at the GEAR DexUMI glove, I wondered how I&rsquo;d hold a screwdriver after a few hours of recording. If I started resting my arm on the bench to support the glove, that habit would end up in the training data too.</p>
         <div class="post-authors">Minh Nhat Vu</div>
         <div class="post-buttons">
         <a href="#ergonomics">Ergonomics</a>
@@ -410,14 +419,14 @@
       </div>
       <div class="post-body">
         <h2 id="hardware">Why ergonomics matters for demonstration data</h2>
-        <p><a href="https://arxiv.org/abs/2505.21864">DexUMI</a> records human demonstrations so robots can learn to manipulate objects. I started with the <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/index.html">NVIDIA GEAR glove</a> and its upright phone mount.</p>
-        <p>From the CAD and parts list, I estimated <strong>825.2 g on each hand</strong>. Even with the phone and its mount removed, the glove and wrist camera account for 562.5 g.</p>
-        <p>An operator who turns hundreds of screws might brace a forearm on the bench, switch grips or pause between turns. A robot learning from those demonstrations could pick up a habit caused by the glove. For any wearable recording tool, preserving the operator&rsquo;s natural grip and range of motion is part of data quality.</p>
-        <h2 id="ergonomics"><span id="wrist-load">Ergonomics comparison for the two gloves</span></h2>
-        <p>A 350 g tool held 160 mm from the wrist adds 0.55 N&middot;m of torque. With the hand level, the original glove and phone add another 0.56 N&middot;m. <strong>The recording equipment roughly doubles the torque at the wrist.</strong></p>
-        <p>We moved the controller to the forearm, replaced the upright phone with a small stereo camera pair and moved rigid links above the fingers.That puts less weight at the wrist and leaves more space between the fingers.</p>
+        <p>The idea behind <a href="https://arxiv.org/abs/2505.21864">DexUMI</a> is to teach a robot by recording how a person handles real objects. That makes the fit of the glove part of the measurement. If the glove forces someone to change their grip, even a perfectly accurate sensor will record the altered movement.</p>
+        <p>I started by adding up the parts in the <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/index.html">NVIDIA GEAR design</a>. With the phone mounted above the wrist, I got <strong>825.2 g on each hand</strong>. Removing the phone and its mount still left 562.5 g of hardware on the hand.</p>
+        <p>To put that weight in perspective, I compared the effort of holding a tool with the extra effort of wearing the equipment that records the task.</p>
+        <h2 id="ergonomics"><span id="wrist-load">Ergonomics comparison with a screwdriver in hand</span></h2>
+        <p>Take a 350 g screwdriver with its centre of mass 160 mm from the wrist. With the hand level, gravity acting on the tool creates 0.55 N&middot;m of torque at the wrist. The original glove and phone add 0.56 N&middot;m. So <strong>recording the task roughly doubles the torque the wrist has to support.</strong></p>
+        <p>The cameras need a clear view of the work, but the controller can sit farther up the arm. We kept two small cameras on the back of the hand and moved the controller into a forearm cuff. The operator still carries the controller, but the wrist no longer has to hold it up.</p>
         <div class="comparison">
-          <table aria-label="Estimated load per hand with a horizontal wrist">
+          <table aria-describedby="table-1" aria-label="Estimated load per hand with a horizontal wrist">
             <thead><tr><th scope="col">Per hand</th><th scope="col">Upright phone</th><th scope="col">Stereo</th></tr></thead>
             <tbody>
               <tr><th scope="row">On the hand</th><td>825.2 g</td><td>218&ndash;253 g</td></tr>
@@ -427,17 +436,18 @@
             </tbody>
           </table>
         </div>
-        <p class="scope">CAD estimates for a level hand. The object weighs 350 g and its centre is 160 mm from the wrist. The ranges cover two material choices.</p>
-        <p><strong>Hand mass falls by 69&ndash;74%.</strong> Including the cuff, the stereo assembly weighs about 323&ndash;358 g per arm. The cameras account for only part of the saving. Even without its phone, the original glove weighs an estimated 562.5 g.</p>
-        <p><strong>Loaded wrist torque falls by 29&ndash;33%.</strong> The object alone adds 0.55 N&middot;m in both cases. As the payload grows, the glove accounts for a smaller share of the effort.</p>
-        <p><strong>Tilt makes the difference clearer.</strong> In our 30&deg; model, the upright phone assembly produces 0.629 N&middot;m before picking anything up. The stereo version produces 0.186&ndash;0.223 N&middot;m. Moving the phone lower helps, but even that design reaches 0.297&ndash;0.334 N&middot;m.</p>
+        <p class="table-note" id="table-1"><strong>Table 1.</strong> With the same 350 g tool held 160 mm from the wrist, the stereo design reduces estimated wrist torque by 29&ndash;33%. The ranges reflect two material choices.</p>
+        <p>With the redesigned mechanism, stereo cameras and separate cuff, <strong>the mass on the hand falls by 69&ndash;74%</strong>. Counting the 104.2 g cuff brings the total to about 323&ndash;358 g per arm.</p>
+        <p>The wrist still supports the full weight of the screwdriver. That explains why the reduction in torque is smaller than the reduction in glove mass.</p>
+        <p>The phone&rsquo;s height also matters. As the hand tilts, a phone mounted high above the wrist can move farther from the vertical line through the joint. At 30&deg; in our model, the upright assembly alone produces 0.629 N&middot;m. Lowering the phone reduces that to 0.297&ndash;0.334 N&middot;m. The stereo design brings it down to 0.186&ndash;0.223 N&middot;m.</p>
         <figure class="load-demo">
-          <figcaption><strong>How the payload changes the comparison</strong><br>Total wrist torque with the hand level. Camera only is the original glove without its phone. Stereo uses the heavier build.</figcaption>
+          <strong>How much torque does the tool add?</strong>
           <label for="payload">Object mass <output id="payload-val">350 g</output></label>
           <input type="range" id="payload" min="0" max="750" step="10" value="350">
           <label for="reach">Horizontal distance <output id="reach-val">160 mm</output></label>
           <input type="range" id="reach" min="40" max="240" step="10" value="160">
           <div id="moments" aria-live="polite"></div>
+          <figcaption><strong>Figure 1.</strong> Moving the tool farther from the wrist raises all three readings by the same amount. The gap between them comes from the glove. &ldquo;Camera only&rdquo; removes the original phone and mount. &ldquo;Stereo&rdquo; uses the heavier build.</figcaption>
         </figure>
         <details class="notes">
           <summary>Load calculations and all five configurations</summary>
@@ -453,8 +463,7 @@
           <p>For the tilted case, we multiplied each component&rsquo;s weight by \(x\cos 30^\circ + |z|\sin 30^\circ\). We counted only forward distances for \(x\) and used the magnitude of height \(z\). This conservative estimate gives no credit for counterweights. We held the object&rsquo;s horizontal distance fixed.</p>
           <p>To compare loads on a common scale, we divided the combined moment by an illustrative 7 N&middot;m. The upright phone at 30&deg; gives (0.629 + 0.549) / 7 = 16.8%. We did not measure an individual&rsquo;s maximum voluntary contraction. <a href="https://www.iso.org/standard/25573.html">ISO 11226</a> covers static postures with minimal external force and does not establish a universal 15% safety threshold for this task.</p>
         <div class="post-scroll">
-          <table>
-            <caption>Per hand. Moments exclude the object. Percentages include the 350 g object at 160 mm.</caption>
+          <table aria-label="Wrist loads for five tracking configurations" aria-describedby="table-2">
             <thead><tr><th>Configuration</th><th>Distal mass</th><th>Level, N&middot;m</th><th>30&deg;, N&middot;m</th><th>Level, % of reference</th><th>30&deg;, % of reference</th></tr></thead>
             <tbody>
               <tr><th>Camera only</th><td>562.5 g</td><td>0.497</td><td>0.452</td><td>14.9%</td><td>14.3%</td></tr>
@@ -465,12 +474,13 @@
             </tbody>
           </table>
         </div>
+        <p class="table-note" id="table-2"><strong>Table 2.</strong> Tilting the wrist increases the load most with the upright phone. The torque columns cover the equipment alone. The percentages include the 350 g tool at 160 mm and use 7 N&middot;m as the reference.</p>
         <p>Ranges span two material choices. All three proposals add a separate 104.2 g cuff. A second comparison sums \(m_i r_i^2\) using each component&rsquo;s full distance from the wrist. This gives 100.1 kg&middot;cm&sup2; for the upright phone, 33&ndash;38 for the lower phone, 22&ndash;26 for stereo and 21&ndash;26 for external tracking. This proxy omits each part&rsquo;s own inertia and does not resolve rotation about a specific axis.</p>
         </details>
         <h2 id="repetition">Repeated turns, grip and pressure</h2>
-        <p>A screwdriver puts the wrist through three different loads. Holding it steady takes torque. Reversing each turn takes extra effort to accelerate the glove. The straps press on the hand throughout the task.</p>
+        <p>Holding a screwdriver level is only part of the job. With each turn, the operator has to start and stop the glove as well as the tool. And even when the hand is resting, the straps still press against the skin.</p>
         <div class="comparison">
-          <table aria-label="Ergonomic estimates for the upright phone and stereo designs">
+          <table aria-describedby="table-3" aria-label="Ergonomic estimates for the upright phone and stereo designs">
             <thead><tr><th scope="col">Model estimate</th><th scope="col">Upright phone</th><th scope="col">Stereo</th></tr></thead>
             <tbody>
               <tr><th scope="row">Wrist torque at 30&deg; (% of reference)</th><td>16.8%</td><td>10.5&ndash;11.0%</td></tr>
@@ -480,10 +490,10 @@
             </tbody>
           </table>
         </div>
-        <p class="scope">The model uses a 350 g object and a reference wrist torque of 7 N&middot;m. The percentages describe mechanical load. They do not predict fatigue or comfortable wearing time.</p>
-        <p><strong>Repeated turns.</strong> Moving mass closer to the wrist reduces its effect on rotation. The estimated inertia falls by 74&ndash;78%. The exact change depends on the axis of rotation.</p>
-        <p><strong>Grip.</strong> In the original CAD, the rigid brackets spread the index and little finger knuckles across 99.3 mm. Moving the links above the fingers lets them follow the 62 mm span of the model hand. This gives the fingers more room to close around a narrow handle.</p>
-        <p><strong>Pressure.</strong> The knit sleeve spreads the load over a wider area. The large drop in estimated mean pressure depends on how much of the sleeve actually touches the skin and how tightly it fits.</p>
+        <p class="table-note" id="table-3"><strong>Table 3.</strong> The model predicts less effort to reverse a turn with the stereo glove because it has lower rotational inertia. The pressure estimate depends on strap tension and fit. These figures cannot predict hours of comfortable wear.</p>
+        <p><strong>Repeated turns.</strong> In our model, doubling a part&rsquo;s distance from the wrist quadruples its contribution to rotational inertia. That helps explain why taking off the upright phone and moving the controller made such a difference. Across the two material choices, estimated inertia fell by 74&ndash;78%.</p>
+        <p><strong>Grip.</strong> A lighter glove can still get in the way if the brackets hold the fingers apart. We moved the rigid links above the fingers so the hand could close around a narrow handle.</p>
+        <p><strong>Pressure.</strong> Tightening a narrow strap concentrates force on a small patch of skin. We chose a wider knit sleeve to spread that force. How much it helps depends on how closely the sleeve fits.</p>
         <details class="notes">
           <summary>How we estimated pressure, heat and repetitive effort</summary>
           <p>We estimated mean pressure as weight plus strap preload divided by contact area. The upright assembly gives (0.8252 &times; 9.81 + 16) / 0.0012 = 20,079 Pa, or about 20.1 kPa. The heavier stereo version gives (0.2533 &times; 9.81 + 5.5) / 0.011 = 726 Pa, or 0.73 kPa.</p>
@@ -493,24 +503,24 @@
         </details>
 
         <h2 id="redesign">How we chose the tracking layout</h2>
-        <p>An operator moving between workbenches can carry the tracking cameras on the glove or rely on cameras installed around the room. The choice affects both wrist load and where the glove works.</p>
+        <p>Removing the phone created another problem. It had been tracking the wrist as it moved through the room. Without it, how would we know where the hand was when the fingers closed around an object?</p>
         <figure>
           <button type="button" class="fig-3d" aria-label="Enlarge Original glove and stereo redesign"><img width="1680" height="740" src="assets/gear-dexumi/fig_3d_side_by_side_iso.png" alt="Original glove and stereo redesign. The upright phone on the left gives way to two small cameras and a forearm cuff on the right."></button>
-          <figcaption class="fig-split"><strong>Original glove and stereo redesign</strong><br>The upright phone on the left gives way to two small cameras and a forearm cuff on the right.</figcaption>
+          <figcaption class="fig-split"><strong>Figure 2. Where the weight goes</strong><br>The upright phone on the left sits high above the wrist. On the right, two cameras stay close to the hand while the forearm supports the controller.</figcaption>
         </figure>
-        <p>The lower phone mount preserves the phone workflow but still puts 423&ndash;458 g on the hand. External tracking is lightest at 210&ndash;245 g, but the room camera can lose sight of the marker when the hands overlap.</p>
-        <p>The phone supplies a wrist pose directly. External tracking depends on a clear view of the marker. With stereo, software reconstructs the wrist path from images and motion readings after the session.</p>
-        <p>We chose stereo because an extra 8 g over the marker design lets both cameras move with the hand.</p>
+        <p>The simplest option was to keep the phone and mount it lower. That preserved the tracking software but left 423&ndash;458 g on the hand. A marker tracked by a room camera brought the weight down to 210&ndash;245 g. The catch was that one hand could hide the marker on the other during a two-handed task.</p>
+        <p>We chose stereo because the cameras travel with the operator from one bench to the next. Carrying the cameras adds about 8 g compared with the marker design and lets the operator move outside the view of a fixed camera.</p>
+        <p>The extra work moves into software. After each recording, we combine the two video streams with motion sensor readings to reconstruct the wrist path.</p>
         <p><a href="#viewer-3d">Compare all six models in 3D</a></p>
         <details class="notes">
           <summary>Phone and marker alternatives in detail</summary>
         <figure>
           <button type="button" class="fig-3d" aria-label="Enlarge Two phone positions"><img width="1680" height="740" src="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png" loading="lazy" alt="Two phone positions. The original tower is on the left. The lower mount on the right brings the phone closer to the wrist but leaves less room above the cuff."></button>
-          <figcaption class="fig-split"><strong>Two phone positions</strong><br>The original tower is on the left. The lower mount on the right brings the phone closer to the wrist but leaves less room above the cuff.</figcaption>
+          <figcaption class="fig-split"><strong>Figure 3. Lowering the phone</strong><br>The lower mount on the right brings the phone closer to the wrist. The trade-off is less clearance above the cuff as the hand bends back.</figcaption>
         </figure>
         <figure>
           <button type="button" class="fig-3d" aria-label="Enlarge Marker and stereo bar"><img width="1680" height="740" src="assets/gear-dexumi/fig_3d_universal_mounts_verification.png" loading="lazy" alt="Marker and stereo bar. The marker on the left needs an external camera. The two lenses on the right face the workspace."></button>
-          <figcaption class="fig-split"><strong>Marker and stereo bar</strong><br>The marker on the left needs an external camera. The two lenses on the right face the workspace.</figcaption>
+          <figcaption class="fig-split"><strong>Figure 4. Two ways to track the wrist</strong><br>A room camera has to see the marker on the left. The stereo cameras on the right travel with the hand, so the operator can move between benches.</figcaption>
         </figure>
         </details>
         <details class="notes">
@@ -521,24 +531,21 @@
           <p>Depth also depends on distance. For a 42 mm optical baseline and a 400 pixel focal length, 56 pixels of disparity imply 300 mm of depth. A one-pixel error changes the estimate by roughly 5.4 mm. Doubling the distance makes that sensitivity about four times worse.</p>
         </details>
         <h2 id="finger">How we narrowed the finger mechanism</h2>
-        <p>In the original CAD, each rigid bracket is 26 mm wide. The distance from the index knuckle to the little-finger knuckle is 99.3 mm. Our model uses a 62.0 mm span. We moved the rigid links above the fingers and used thin bands between them.</p>
-        <p>The tightest pair explains the geometry change. The ring and little finger brackets are 28.2 mm apart centre to centre. Subtracting the 26 mm bracket width leaves just 2.2 mm between them. The 62 mm redesign is one modelled hand size.</p>
+        <p>The ring and little fingers show why we changed the brackets. Their centres are 28.2 mm apart in the original CAD. Since each bracket is 26 mm wide, only 2.2 mm separates them. Bring the fingers any closer and the brackets soon touch.</p>
+        <p>We kept thin bands between the fingers and moved the rigid links above them. That let us fit the mechanism to a model hand with a 62.0 mm span from the index knuckle to the little finger, compared with 99.3 mm in the original CAD.</p>
         <figure>
           <button type="button" class="fig-3d" aria-label="Enlarge A bridge that folds with the finger"><img width="1680" height="760" src="assets/gear-dexumi/fig_3d_finger_closeup.png" loading="lazy" alt="A bridge that folds with the finger. Two links and three pivots span each joint. As the finger bends, the bridge changes its reach while the saddles remain on the finger."></button>
-          <figcaption class="fig-split"><strong>A bridge that folds with the finger</strong><br>Two links and three pivots span each joint. As the finger bends, the bridge changes its reach while the saddles remain on the finger.</figcaption>
+          <figcaption class="fig-split"><strong>Figure 5. How the bridge folds</strong><br>As the knuckle bends, the two links fold toward each other. That lets the distance between the straps change without forcing either strap to slide.</figcaption>
         </figure>
-        <p>The extra pivots also give us a way to check the readings. At 50&deg; of simulated knuckle flexion, a 12&deg; sensor offset produces a 4.13 mm mismatch between the measured and expected bridge lengths. A loose band can cause a similar mismatch, so the warning tells us to inspect the fit and the sensor.</p>
+        <p>Moving a hinge above the knuckle means it travels farther than the joint underneath as the finger bends. A rigid link can then pull on the straps. We used two short links that fold as the finger curls, so the distance between the attachment points can change.</p>
         <details class="notes">
-          <summary>Finger simulation and assumptions</summary>
-          <p>Our nominal design uses 12 mm saddles and two adjacent 0.8 mm bands. In a modelled 2 mm gap that leaves only 0.4 mm for variation. A 2.8 mm tactile pad also puts less material between finger and object than the original 17.5 mm fingertip assembly. Those dimensions describe different parts of the contact stack, so their difference cannot predict grasp reach.</p>
-          <p>A hinge 14 mm above the anatomical axis follows about \(14\pi/2 = 22\) mm of extra arc in a 90&deg; bend. Rigidly fixing both ends can make a strap slide or pull. The folding bridge lets the attachment points move relative to one another.</p>
-          <p>The knuckle, middle and end bridges use link pairs of 17 and 24 mm, 21 and 19 mm, and 24 and 13 mm respectively. The knuckle bridge can span 7 to 41 mm in the planar model. Its flat anchor separation is 22.01 mm, well inside those limits.</p>
-          <p>Joints 1, 2 and 3 run from the knuckle to the fingertip. We modelled the finger with 45, 26 and 20 mm segments. The bridge solver uses <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/">planar inverse kinematics</a>.</p>
-        <p>With flexion positive clockwise, the estimated angle is \(\hat\theta=-(q_1+q_2+q_3)\). The simulator constructs the last angle to close this sum. A zero error checks the algebra. Real sensors also see noise, axis misalignment and saddle rotation.</p>
+          <summary>Why use three hinges to measure one knuckle?</summary>
+          <p>Imagine holding a screwdriver perfectly still while the strap slides a few millimetres. The first hinge can turn even though your knuckle hasn&rsquo;t moved. If we measured that hinge alone, we could mistake a slipping strap for a bending finger.</p>
+          <p>With three hinges, the other two angles change as the first one turns. In the model those changes cancel out, so the estimated bend stays the same.</p>
         <figure>
           <div class="sim-box">
             <div class="sim-head">
-              <b>Finger motion and MCP error</b>
+              <b>How far does the knuckle bend?</b>
               <div class="sim-presets">
                 <button type="button" class="sim-btn" data-preset="0,0,0">Flat</button>
                 <button type="button" class="sim-btn" data-preset="50,50,30">50&deg; check</button>
@@ -562,13 +569,13 @@
                 <input id="sim-dip" type="range" min="0" max="70" step="1" value="26">
               </div>
               <div class="sim-ctrl">
-                <label for="sim-shift">Anchor shift <span class="val" id="sim-shift-v">0.0 mm</span></label>
+                <label for="sim-shift">Strap shift <span class="val" id="sim-shift-v">0.0 mm</span></label>
                 <input id="sim-shift" type="range" min="-3" max="3" step="0.2" value="0">
               </div>
             </div>
             <div class="sim-toggles">
               <button type="button" class="sim-btn" id="sim-naive" aria-pressed="false">Show fixed hinge</button>
-              <button type="button" class="sim-btn fault" id="sim-fault" aria-pressed="false">Inject +12&deg; at elbow</button>
+              <button type="button" class="sim-btn fault" id="sim-fault" aria-pressed="false">Add a 12&deg; sensor error</button>
             </div>
             <div class="sim-telemetry">
               <div class="sim-tel" id="tel-1enc"></div>
@@ -578,25 +585,31 @@
             </div>
           </div>
           <figcaption class="fig-split">
-            <div class="fig-title">Reading the simulator</div>
-            <div class="fig-lines">
-              <div><b>Angle errors</b><span>Compare a single hinge lookup calibrated at zero shift with the three-angle sum. Both use the commanded MCP angle as the reference.</span></div>
-              <div><b>Joint distance</b><span>Smallest distance from a sampled skin point at each joint to a link centreline. Link thickness and soft tissue deformation are omitted.</span></div>
-            </div>
+            <div class="fig-title">Figure 6. What happens when the glove slips?</div>
+            At a 50&deg; bend, shifting the strap changes the first hinge reading while the three angles still give the same bend. Adding a 12&deg; sensor error produces a 4.13 mm mismatch between the expected and calculated distances, triggering the warning.
           </figcaption>
         </figure>
         </details>
+        <details class="notes">
+          <summary>Finger dimensions and the angle calculation</summary>
+          <p>Our nominal design uses 12 mm saddles and two adjacent 0.8 mm bands. In a modelled 2 mm gap that leaves only 0.4 mm for variation. A 2.8 mm tactile pad also puts less material between finger and object than the original 17.5 mm fingertip assembly. Those dimensions describe different parts of the contact stack, so their difference cannot predict grasp reach.</p>
+          <p>A hinge 14 mm above the anatomical axis follows about \(14\pi/2 = 22\) mm of extra arc in a 90&deg; bend. Rigidly fixing both ends can make a strap slide or pull. The folding bridge lets the attachment points move relative to one another.</p>
+          <p>The knuckle, middle and end bridges use link pairs of 17 and 24 mm, 21 and 19 mm, and 24 and 13 mm respectively. The knuckle bridge can span 7 to 41 mm in the planar model. Its flat anchor separation is 22.01 mm, well inside those limits.</p>
+          <p>Joints 1, 2 and 3 run from the knuckle to the fingertip. We modelled the finger with 45, 26 and 20 mm segments. The bridge solver uses <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/">planar inverse kinematics</a>.</p>
+        <p>With flexion positive clockwise, the estimated angle is \(\hat\theta=-(q_1+q_2+q_3)\). The simulator constructs the last angle to close this sum. A zero error checks the algebra. Real sensors also see noise, axis misalignment and saddle rotation.</p>
+          <p>Joint distance measures the shortest gap from a sampled skin point to the centreline of a link. The calculation ignores link thickness and skin deformation.</p>
+        </details>
 
         <h2 id="boards">What moved to the forearm</h2>
-        <p>The original glove connects individual finger sensors to a palm board. We replaced those cable runs with flexible circuits along the fingers. A hub on the back of the hand connects them to the main board in the cuff.</p>
+        <p>Once the controller moved to the cuff, every finger signal had to cross a moving wrist. A separate cable from each sensor would have left a bundle to bend with every turn. Instead, a flexible circuit on each finger carries the signals to a hub on the back of the hand. A single cable connects that hub to the cuff.</p>
         <figure>
           <button type="button" class="fig-3d" aria-label="Enlarge Hand assembly and forearm cuff"><img width="1680" height="760" src="assets/gear-dexumi/fig_3d_complete_assembly_inspection.png" loading="lazy" alt="Hand assembly and forearm cuff. The cable crossing the wrist lets us move the main board off the hand. It also introduces a failure point where the cable bends repeatedly."></button>
-          <figcaption class="fig-split"><strong>Hand assembly and forearm cuff</strong><br>The cable crossing the wrist lets us move the main board off the hand. It also introduces a failure point where the cable bends repeatedly.</figcaption>
+          <figcaption class="fig-split"><strong>Figure 7. The connection across the wrist</strong><br>A single cable carries the finger signals to the cuff. It keeps the controller off the hand, but the cable bends every time the wrist moves.</figcaption>
         </figure>
         <p>The stereo version uses five board designs. Four identical finger circuits, a thumb circuit, the hub, the stereo board and the main board bring the total to eight boards per hand.</p>
         <p><a href="#electronics" id="show-electronics">Explore the glove electronics in 3D</a></p>
-        <p><strong>Why we slowed the scan.</strong> We originally allowed 2 ms to read the whole glove. On the bus carrying the most data, transmitting the readings alone would take at least 5.04 ms. We now read each motion sensor once per scan and target 100 scans per second.</p>
-        <p>That gives us 10 ms per scan. At 400 kHz, the two buses work in parallel and need at least 4.12 ms and 4.66 ms respectively. The slower bus leaves about 5.34 ms for delays, processing and data transfer. That margin is a calculation for a 100 Hz target.</p>
+        <p><strong>Why we slowed the scan.</strong> The first schedule allowed 2 ms to read the whole glove. On the bus carrying the most data, transmitting the readings alone would take at least 5.04 ms. Even if the processor did nothing else, it would miss the deadline.</p>
+        <p>We removed a repeated motion sensor read and set a target of 100 scans per second. That gives each scan 10 ms. At 400 kHz, the two buses take at least 4.12 ms and 4.66 ms. Since they run in parallel, the slower one sets the pace, leaving up to 5.34 ms for processing, delays and data transfer.</p>
         <details class="notes">
           <summary>How we check for missing or stale readings</summary>
           <p>At startup, the firmware checks all 45 encoder positions and reads back the sensor settings. We corrected the magnetic sensing axes, range and averaging, and configured both motion sensors to receive the camera timing pulse.</p>
@@ -604,9 +617,9 @@
           <p>The firmware compiled for the glove processor. In simulated bus tests we disconnected each encoder in turn and injected incorrect settings. The firmware caught those faults.</p>
         </details>
         <h2 id="manufacturing">Machining waste in the original and redesigned gloves</h2>
-        <p>For every 100 cm&sup3; of starting metal, the original design would remove about <strong>89 cm&sup3;</strong>. Our redesign would remove about <strong>45 cm&sup3;</strong>. The biggest change was deciding which parts to machine in the first place.</p>
+        <p>The original palm plate caught my attention because its finished shape fills just 5.6% of the rectangular block around it. Starting with that block means cutting away the other 94.4%. Repeating that process for every pair adds machining time even if the shop recycles the chips.</p>
         <div class="comparison">
-          <table aria-label="Estimated machining volumes from CAD for one left and right glove pair">
+          <table aria-describedby="table-4" aria-label="Estimated machining volumes from CAD for one left and right glove pair">
             <thead><tr><th scope="col">cm&sup3; per pair</th><th scope="col">Original</th><th scope="col">Redesign</th></tr></thead>
             <tbody>
               <tr><th scope="row">Starting metal</th><td>2,021.45</td><td>50.28</td></tr>
@@ -616,40 +629,39 @@
             </tbody>
           </table>
         </div>
-        <p>We moved the curved links and housings to batch printing in reinforced nylon. Only the cuff lid, hand plate and thumb yoke still require precision machining. That cuts the estimated volume of metal removed per pair by <strong>98.7%</strong>.</p>
+        <p class="table-note" id="table-4"><strong>Table 4.</strong> The share of starting metal cut away falls from 89.1% to 44.9%. Because the redesign also starts with much smaller blocks, it removes 98.7% less metal per pair. Volumes are rounded after calculation.</p>
+        <p>We kept precision machining for the cuff lid, hand plate and thumb yoke, where alignment matters. Since the curved links and housings can be printed together in reinforced nylon, each shape no longer needs its own machining setup.</p>
         <p class="scope">These estimates cover custom machined parts only. They exclude waste from printing, purchased hardware and the optional adapter. Actual stock sizes and cutting setups vary, and metal chips can be recycled.</p>
         <details class="notes">
           <summary>How the two designs compare in CAD</summary>
           <p>For each part, we used the smallest rectangular block aligned with its CAD axes and subtracted the volume of the finished solid. We added those differences for both hands and divided by the combined block volume to get the share removed. Figures are rounded after calculation.</p>
           <p>For example, the original palm plate fills just 5.6% of its block. The redesigned hand plate fills 78.6%. The two plates serve different assemblies, so the table compares the full set of machined parts in each design.</p>
         </details>
-        <p><strong>Four examples from the original glove.</strong> Each image shows the finished part. The percentage is the share of its starting block machined away.</p>
         <div class="cad-grid">
           <div class="cad-item">
             <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-03-10r.png" alt="DU-03-10R CAD view" /></div>
-            <div class="cad-meta"><b>DU-03-10R</b> &middot; 4 per pair<br>Solid volume 3,889 mm&sup3;<br><strong>82.8% removed</strong> at 5.80:1</div>
+            <div class="cad-meta"><b>Figure 8a. Fingertip mount</b><br>DU-03-10R &middot; 4 per pair<br>Solid volume 3,889 mm&sup3;<br><strong>82.8% removed</strong> at 5.80:1</div>
           </div>
           <div class="cad-item">
             <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-01-01r.png" alt="DU-01-01R CAD view" /></div>
-            <div class="cad-meta"><b>DU-01-01R</b> &middot; 1 per pair<br>Solid volume 19,431 mm&sup3;<br><strong>94.4% removed</strong> at 17.75:1</div>
+            <div class="cad-meta"><b>Figure 8b. Palm plate</b><br>DU-01-01R &middot; 1 per pair<br>Solid volume 19,431 mm&sup3;<br><strong>94.4% removed</strong> at 17.75:1</div>
           </div>
           <div class="cad-item">
             <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-01-02.png" alt="DU-01-02 CAD view" /></div>
-            <div class="cad-meta"><b>DU-01-02</b> &middot; 2 per pair<br>Solid volume 12,169 mm&sup3;<br><strong>92.3% removed</strong> at 12.98:1</div>
+            <div class="cad-meta"><b>Figure 8c. Palm bracket</b><br>DU-01-02 &middot; 2 per pair<br>Solid volume 12,169 mm&sup3;<br><strong>92.3% removed</strong> at 12.98:1</div>
           </div>
           <div class="cad-item">
             <div class="img-box"><img width="720" height="540" src="assets/gear-dexumi/du-02-05r.png" alt="DU-02-05R CAD view" /></div>
-            <div class="cad-meta"><b>DU-02-05R</b> &middot; 4 per pair<br>Solid volume 2,635 mm&sup3;<br><strong>91.4% removed</strong> at 11.57:1</div>
+            <div class="cad-meta"><b>Figure 8d. Finger clevis</b><br>DU-02-05R &middot; 4 per pair<br>Solid volume 2,635 mm&sup3;<br><strong>91.4% removed</strong> at 11.57:1</div>
           </div>
         </div>
-          <p class="scope">Original hardware imagery and geometry courtesy of NVIDIA GEAR under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We rendered the comparisons from the wearable models. Each view is framed independently.</p>
-        <p><strong>Only three part types require precision machining.</strong> We kept it for the cuff lid, hand plate and thumb yoke, where alignment matters. The curved links and housings can be printed together in batches, so each shape no longer needs its own machining setup.</p>
+          <p class="scope"><strong>Figure 8.</strong> Of these four parts, the palm plate retains the smallest fraction of its starting block. Each ratio compares the volume of the starting block with the finished part. Original hardware imagery and geometry courtesy of NVIDIA GEAR under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We rendered the comparisons from the wearable models. Each view is framed independently.</p>
         <h2 id="assembly">What makes the glove easier to assemble?</h2>
-        <p>The original pair contains 404 pins, washers and screws. Each joint has to move freely after the assembler fits the pins and washers.</p>
-        <p><strong>Fewer cables to route.</strong> Each digit uses one flexible circuit. Across two hands, that replaces 40 separate sensor harnesses with 10 flexible strips. The same strip fits all four fingers on each hand. Only the thumb has a different layout.</p>
-        <p><strong>One part to replace.</strong> On the original glove, the assembler widens the cable opening in each fingertip cap by hand. Our sensor fits into a removable pod. If it wears out, the pod can be changed without taking the finger mechanism apart.</p>
+        <p>The original pair contains 404 pins, washers and screws. Fitting each pivot takes care because a joint that binds can change how the finger moves. Two other jobs stood out because the assembler repeats them on all ten fingers.</p>
+        <p><strong>Routing the cables.</strong> Instead of threading 40 separate sensor harnesses through a pair of gloves, the assembler fits one flexible strip per digit. The four fingers share one strip design, so only the thumb calls for a different part.</p>
+        <p><strong>Fitting the fingertips.</strong> On the original glove, the assembler widens the cable opening in each fingertip cap by hand. We put the sensor in a removable pod so the assembler can fit it as a unit. That also makes repairs simpler because a worn pod can come off without dismantling the finger.</p>
         <div class="comparison">
-          <table aria-label="Assembly work for one pair of gloves">
+          <table aria-describedby="table-5" aria-label="Assembly work for one pair of gloves">
             <thead><tr><th scope="col">Operation</th><th scope="col">Original</th><th scope="col">Redesign</th></tr></thead>
             <tbody>
               <tr><th scope="row">Fit pivots</th><td>150 knurled pins and 14 tapped pins</td><td>90 shafts with bushings and clips</td></tr>
@@ -659,7 +671,7 @@
             </tbody>
           </table>
         </div>
-        <p class="scope">Assembly times are estimates for a batch of 100 pairs.</p>
+        <p class="table-note" id="table-5"><strong>Table 5.</strong> Across a pair of gloves, ten flexible circuits replace 40 separate harnesses. The shorter assembly time is an estimate for a 100-pair batch.</p>
         <details class="notes">
           <summary>Assembly sources and machining tolerances</summary>
           <p>We used NVIDIA&rsquo;s <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/bom.html">parts list and CAD files</a>. Quantities cover both hands. The ratio compares each part&rsquo;s rectangular envelope with its solid volume. Actual machining waste depends on the stock and setup.</p>
@@ -670,17 +682,49 @@
         <div class="hero-media">
           <img width="1200" height="900" src="assets/gear-dexumi/dexumi-assembled.jpg" alt="Assembled NVIDIA GEAR DexUMI right-hand exoskeleton" />
         </div>
-        <figcaption>GEAR DexUMI before the phone mount and external cables. From the <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/hardware.html">NVIDIA GEAR hardware guide</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+        <figcaption class="fig-split"><strong>Figure 9. Original GEAR DexUMI assembly</strong><br>The finger linkages and palm frame are already in place here. The phone mount and external cables add weight to this assembly. From the <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/hardware.html">NVIDIA GEAR hardware guide</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
       </figure>
         </details>
-        <h2 id="bom">What would a pair cost?</h2>
+        <h2 id="bom">How the bill of materials compares with NVIDIA GEAR UMI and DexUMI</h2>
+        <p>What does the robot need to learn from a grasp? If the important detail is how far a gripper opens, a single rotary encoder can measure that motion. If the task involves turning a screwdriver between the fingers, the same opening can correspond to several different grips. That&rsquo;s why the glove records each finger separately.</p>
+        <div class="comparison equipment-bom">
+          <table aria-describedby="table-6" aria-label="Selected recording hardware for two grippers or two gloves">
+            <thead><tr><th scope="col">System</th><th scope="col">Cameras and tracking</th><th scope="col">Motion and touch</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">NVIDIA GEAR UMI</th><td>2 top cameras, 2 trigger cameras and 2 phones</td><td>2 rotary encoder boards</td></tr>
+              <tr><th scope="row">NVIDIA GEAR DexUMI</th><td>2 wrist cameras and 2 phones</td><td>30 encoders, 10 fingertip sensors and 2 palm sensors</td></tr>
+              <tr><th scope="row">Our stereo glove</th><td>4 cameras in 2 stereo pairs, no phones</td><td>90 encoders and 10 fingertip pods</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note" id="table-6"><strong>Table 6.</strong> The gripper measures opening and closing. The gloves record individual finger movements. Our design uses multiple encoders per joint and keeps fingertip sensing, but omits direct palm contact measurements.</p>
+        <p class="scope">NVIDIA lists <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_UMI/bom.html">GEAR UMI parts per gripper</a> and <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/bom.html">GEAR DexUMI parts per pair of gloves</a>. I doubled the gripper quantities and used the phone configuration. UMI also supports a separate tracker in place of each phone.</p>
+        <h3>Where the cost changes</h3>
+        <p>For the cost comparison, I used the two glove designs because they record individual finger movements. NVIDIA publishes part numbers and quantities. The dollar amounts below come from our own cost model for a batch of 100 pairs.</p>
+        <div class="comparison cost-pair">
+          <table aria-describedby="table-7" aria-label="Our estimated US dollar cost per glove pair at 100 pairs, excluding phones">
+            <thead><tr><th scope="col">Per pair</th><th scope="col">GEAR DexUMI</th><th scope="col">Our stereo glove</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mechanical parts and pivots</th><td>$1,215</td><td>$126.80</td></tr>
+              <tr><th scope="row">Touch sensors</th><td>$950</td><td>$150.00</td></tr>
+              <tr><th scope="row">Cameras, encoders and electronics</th><td>$505</td><td>$324.94</td></tr>
+              <tr><th scope="row">Cables, fasteners and other parts</th><td>$135</td><td>$180.18</td></tr>
+              <tr><th scope="row"><strong>Parts total</strong></th><td><strong>$2,805</strong></td><td><strong>$781.92</strong></td></tr>
+              <tr><th scope="row">Labour, testing and losses</th><td>$510</td><td>$138.08</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Finished pair</th><td>$3,315</td><td>$920</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="table-note" id="table-7"><strong>Table 7.</strong> At 100 pairs, the largest projected savings per pair come from mechanical parts ($1,088.20) and touch sensors ($800). The two designs differ in sensor coverage. Both estimates exclude phones.</p>
+        <p class="scope">We grouped the redesign&rsquo;s magnets and shields with the encoders, and its flexible circuits, docks, sleeves and seals with other parts. The $138.08 is the allowance left in the $920 target after parts.</p>
+        <h3>Our stereo glove at two batch sizes</h3>
         <figure>
           <button type="button" class="fig-3d" aria-label="Enlarge Stereo assembly from above"><img width="1680" height="760" src="assets/gear-dexumi/fig_3d_top_side_ergo.png" loading="lazy" alt="Stereo assembly from above. One hand with its stereo cameras and forearm cuff. The parts estimate below covers two hands."></button>
-          <figcaption class="fig-split"><strong>Stereo assembly from above</strong><br>One hand with its stereo cameras and forearm cuff. The parts estimate below covers two hands.</figcaption>
+          <figcaption class="fig-split"><strong>Figure 10. One half of the stereo system</strong><br>This view shows one glove and its forearm cuff. The parts estimate below includes a complete set for each hand.</figcaption>
         </figure>
-        <p>Our bill of materials (BOM) covers a left and right stereo glove. At 100 pairs, the joint encoders and fingertip pods alone cost an estimated $304.80 per pair, or 39% of the parts budget. That makes sensor pricing a bigger cost driver than all the printed and machined parts combined.</p>
+        <p>With less money going into machining, sensors become the two largest items in our bill of materials (BOM). At the prices we assumed for 100 pairs, the joint encoders and fingertip pods come to $304.80 per pair. That&rsquo;s 39% of the parts budget, compared with $80 for all the printed and machined parts combined.</p>
         <div class="comparison bom-sheet">
-          <table aria-label="Estimated parts cost in US dollars per pair by batch size">
+          <table aria-describedby="table-8" aria-label="Estimated parts cost in US dollars per pair by batch size">
             <thead><tr><th scope="col">Parts per pair</th><th scope="col">10 pairs</th><th scope="col">100 pairs</th></tr></thead>
             <tbody>
               <tr><th scope="row">Joint encoders</th><td>$211.50</td><td style="--share:100.0%">$154.80</td></tr>
@@ -695,11 +739,11 @@
             <tfoot><tr><th scope="row">Total</th><td>$1,236.40</td><td>$781.92</td></tr></tfoot>
           </table>
         </div>
-        <p class="scope">Each column shows US dollars per pair at the indicated batch size. Longer bars indicate higher costs in the 100-pair batch. The figures include an allowance for the fingertip docks and exclude labour, tooling and development.</p>
+        <p class="table-note" id="table-8"><strong>Table 8.</strong> The estimated parts bill drops by $454.48 per pair when the batch grows from 10 to 100 pairs. The bars show which parts cost the most at 100 pairs. Prices include a dock allowance and exclude labour, tooling and development.</p>
         <h2 id="next">Building in batches</h2>
-        <p>For 100 pairs, a manufacturer could make 800 identical finger circuits and 200 thumb circuits. Two designs cover all 1,000 digits, so the same assembly fixtures and electrical checks can be reused across the batch.</p>
-        <p><strong>We estimate $920 per finished pair.</strong> That includes $781.92 in parts and $138.08 for assembly, inspection and rework. The original design was estimated at $3,315 per pair before phones. The projected saving is 72%.</p>
-        <p class="scope">This is a prototype cost estimate. Production depends on qualifying the fingertip connector and confirming assembly time, reliability and cost in a pilot batch.</p>
+        <p>A single pair uses eight copies of the same finger circuit and two thumb circuits. For 100 pairs, that becomes 800 identical finger circuits and 200 thumb circuits. Because there are only two layouts, the manufacturer can reuse the same fixtures and electrical checks throughout the batch.</p>
+        <p>At that volume, the estimated cost falls from $3,315 to <strong>$920 per finished pair</strong>, a projected saving of 72% before phones.</p>
+        <p class="scope">The estimate assumes the fingertip connector works reliably and a pair takes 75 minutes to assemble. Both assumptions are unconfirmed, so the final cost depends on the results of a pilot build.</p>
         <h2 id="library">3D design library</h2>
         <p>Select a model to rotate it, zoom in or switch views.</p>
         <figure id="viewer-3d">
@@ -768,7 +812,7 @@
             </div>
           </div>
           <figcaption id="v3d-caption" class="fig-split">
-            <strong>Stereo</strong><br>Two cameras sit across the back of the hand. The cuff carries part of the electronics.
+            <strong>Figure 11. Stereo glove</strong><br>The cameras follow the hand as it turns, while the forearm supports the controller.
           </figcaption>
         </figure>
         <section class="file-request" aria-labelledby="request-title">
@@ -1156,37 +1200,37 @@
             src: 'assets/gear-dexumi/ergo-human-phone-cam-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 108%',
-            caption: '<strong>Stereo</strong><br>Two cameras sit across the back of the hand. The cuff carries part of the electronics.'
+            caption: '<strong>Figure 11. Stereo glove</strong><br>The cameras follow the hand as it turns, while the forearm supports the controller.'
           },
           ergo_fid: {
             src: 'assets/gear-dexumi/ergo-human-fiducial-cap-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_universal_mounts_verification.png',
             orbit: '36deg 64deg 108%',
-            caption: '<strong>External tracking</strong><br>A marker replaces the stereo bar. An external camera must keep the marker in view.'
+            caption: '<strong>Figure 11. External tracking</strong><br>A marker replaces the stereo bar. An external camera must keep the marker in view.'
           },
           ergo_iphone: {
             src: 'assets/gear-dexumi/ergo-human-iphone-arkit-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 108%',
-            caption: '<strong>Lower phone</strong><br>The proposed mount brings the phone closer to the wrist. In the model, clearance falls to 15 mm at 60&deg; of wrist extension.'
+            caption: '<strong>Figure 11. Lower phone</strong><br>The proposed mount brings the phone closer to the wrist. In the model, clearance falls to 15 mm at 60&deg; of wrist extension.'
           },
           asis_human: {
             src: 'assets/gear-dexumi/asis-human-phone-cam-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 112%',
-            caption: '<strong>Upright phone</strong><br>The baseline phone sits high above the green linkage. Its height increases the load when the wrist tilts.'
+            caption: '<strong>Figure 11. Upright phone</strong><br>The baseline phone sits high above the green linkage. Its height increases the load when the wrist tilts.'
           },
           hand: {
             src: 'assets/gear-dexumi/ergo-hand-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_complete_assembly_inspection.png',
             orbit: '38deg 62deg 110%',
-            caption: '<strong>Hardware only</strong><br>The hand is hidden to expose the cuff and dorsal shell. Board shapes are simplified.'
+            caption: '<strong>Figure 11. Hardware only</strong><br>The hand is hidden to expose the cuff and dorsal shell. Board shapes are simplified.'
           },
           finger: {
             src: 'assets/gear-dexumi/ergo-finger-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_finger_closeup.png',
             orbit: '16deg 78deg 114%',
-            caption: '<strong>Finger detail</strong><br>Follow the two links and three hinges across each joint from the knuckle to the tip.'
+            caption: '<strong>Figure 11. Finger detail</strong><br>Follow the two links and three hinges across each joint from the knuckle to the tip.'
           }
         };
         var activeModel = 'ergo_human';
@@ -1247,7 +1291,7 @@
           setView(showingBoards ? electronicsOrbit() : models[key].orbit);
           updateLayers();
           cap.innerHTML = showingBoards
-            ? '<strong>Electronics overview</strong><br>The green boards sit on the back of the hand and inside the cuff. Orange marks the flexible circuits, red the fingertip pads and blue the camera lenses. This simplified view omits individual components and wiring details.'
+            ? '<strong>Figure 11. Electronics overview</strong><br>The green boards sit on the back of the hand and inside the cuff. Orange marks the flexible circuits, red the fingertip pads and blue the camera lenses. This simplified view omits individual components and wiring details.'
             : models[key].caption;
           mv.alt = cap.innerText;
           modeBtns.forEach(function(btn) {
