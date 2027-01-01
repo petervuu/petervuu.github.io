@@ -63,6 +63,19 @@ summary:hover {color:var(--accent)}
 .grid {padding-bottom:2em; color:var(--text-secondary)}
 .grid section {scroll-margin-top:5em}
 .grid section[hidden] {display:none}
+.service {font-size:.94rem}
+.service > div {display:grid; grid-template-columns:10em minmax(0,1fr) 6em; gap:.45em 1em; padding:1.1em 0}
+.service > div + div {border-top:1px solid var(--border)}
+.service dt,.service b {color:var(--text); font-weight:550}
+.service dd {grid-column:2}
+.service .year {grid-column:3; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+  .service > div {grid-template-columns:1fr auto; gap:.4em .8em}
+  .service dt {grid-column:1/-1}
+  .service dd {grid-column:1}
+  .service .year {grid-column:2}
+  .service dd:last-child:not(.year) {grid-column:1/-1}
+}
 .list-item {line-height:1.55}
 .demo-header {display:flex; align-items:baseline; justify-content:space-between; margin-bottom:.7em}
 #motion {font:inherit; font-size:.84em; color:var(--muted); cursor:pointer; padding:.35em 0; border:0; background:none}
