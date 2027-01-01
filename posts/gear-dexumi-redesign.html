@@ -58,7 +58,7 @@
       #body {
         margin: 0;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        font-size: 15.5px;
+        font-size: 1rem;
         line-height: 1.62;
         color: var(--text);
         background-color: var(--bg);
@@ -121,6 +121,7 @@
       .post-stats b { display: block; font-size: 1.55em; line-height: 1.25; font-weight: 600; color: var(--text); margin-bottom: 0.12em; }
 
       .post-body { max-width: 44em; margin: 0 auto; }
+      .post .post-body > :is(p, ol.steps, ul) { font-size: clamp(1rem, 1.8vw, 1.0625rem); }
       .post-body h2 {
         text-align: center; color: var(--text); font-size: 1.42em; font-weight: 600;
         letter-spacing: -0.02em; line-height: 1.3; margin: 2.3em 0 0.6em; padding-top: 1.45em; border-top: 1px solid var(--border);
@@ -245,7 +246,8 @@
       .sim-head b { font-weight: 600; }
       .sim-presets { display: flex; flex-wrap: wrap; gap: 0.35em; }
       .sim-btn {
-        font-family: inherit; font-size: 0.78em; font-weight: 500; padding: 0.25em 0.65em;
+        font-family: inherit; font-size: 0.875rem; line-height: 1.3; font-weight: 500;
+        min-height: 36px; padding: 0.45em 0.8em; text-wrap: balance;
         border: 1px solid var(--border); border-radius: 999px; background-color: var(--bg);
         color: var(--text-secondary); cursor: pointer;
       }
@@ -262,21 +264,34 @@
       }
       .sim-ctrl label { display: flex; justify-content: space-between; margin-bottom: 0.18em; }
       .sim-ctrl label span.val { color: var(--text); font-weight: 600; }
-      .sim-ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+      .sim-ctrl input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
       .sim-toggles { display: flex; flex-wrap: wrap; gap: 0.45em; margin-top: 0.65em; }
       .sim-telemetry {
         display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; margin-top: 0.75em;
       }
       .sim-tel {
         padding: 0.5em 0.55em; border: 1px solid var(--border); border-radius: 0.4em;
-        background-color: var(--bg); text-align: center; font-size: 0.74em; color: var(--muted); line-height: 1.3;
+        background-color: var(--bg); text-align: center; font-size: 0.8125rem; color: var(--muted); line-height: 1.4;
       }
       .sim-tel b { display: block; font-size: 1.24em; font-weight: 600; color: var(--text); margin-bottom: 0.1em; }
       .sim-tel.ok b { color: var(--good); }
       .sim-tel.bad b { color: var(--bad); }
       .sim-tel.warn b { color: var(--gold); }
+      @media (max-width: 680px), (pointer: coarse) {
+        .sim-btn, .sim-ctrl input[type="range"] { min-height: 44px; }
+        #theme-toggle { width: 44px; height: 44px; top: 10px; right: 10px; }
+        .post-buttons a { display: grid; place-items: center; min-height: 44px; }
+      }
       @media (max-width: 680px) {
-        .sim-controls { grid-template-columns: 1fr; }
+        .sim-box { padding: 0.75rem; }
+        .sim-head { font-size: 0.9375rem; }
+        .sim-presets, .viewer3d-bar .sim-toggles {
+          width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem;
+        }
+        .sim-btn { padding: 0.45em 0.5em; border-radius: 0.85rem; }
+        #sim-play { grid-column: 1 / -1; }
+        .sim-toggles .sim-btn { flex: 1 1 100%; }
+        .sim-controls { grid-template-columns: 1fr; font-size: 0.875rem; }
         .sim-telemetry { grid-template-columns: repeat(2, 1fr); }
         #finger-sim-canvas { height: 270px; }
       }
@@ -869,13 +884,14 @@
               poster="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png"
               alt="Interactive 3D CAD of the wearable hand exoskeleton across Optimal Phone-Free Stereo-VIO, Optional Zero-Camera Fiducial Cap, and With-Phone iPhone ARKit configurations"
               camera-controls
+              interaction-prompt="none"
               touch-action="pan-y"
               shadow-intensity="1.0"
               shadow-softness="0.75"
               exposure="0.88"
               environment-image="neutral"
               camera-orbit="36deg 64deg 108%"
-              min-camera-orbit="auto auto 35%"
+              min-camera-orbit="auto 8deg 35%"
               max-camera-orbit="auto auto 220%">
             </model-viewer>
             <div class="viewer3d-bar">
@@ -1563,14 +1579,22 @@
         var bReset = document.getElementById('v3d-reset');
         var bRotate = document.getElementById('v3d-rotate');
 
+        function setView(orbit) {
+          // A rotating turntable would move the model away from the selected view.
+          mv.removeAttribute('auto-rotate');
+          bRotate.classList.remove('active');
+          if (mv.resetTurntableRotation) mv.resetTurntableRotation();
+          mv.cameraTarget = 'auto auto auto';
+          mv.cameraOrbit = orbit;
+          if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
+        }
+
         function selectModel(key) {
           if (!models[key]) return;
           activeModel = key;
           mv.setAttribute('poster', models[key].poster);
           mv.setAttribute('src', models[key].src);
-          mv.cameraTarget = 'auto auto auto';
-          mv.cameraOrbit = models[key].orbit;
-          if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
+          setView(models[key].orbit);
           if (cap) cap.innerHTML = models[key].caption;
           modeBtns.forEach(function(btn) {
             btn.classList.toggle('active', btn.getAttribute('data-model') === key);
@@ -1582,14 +1606,11 @@
 
         document.querySelectorAll('#viewer-3d .sim-btn[data-orbit]').forEach(function(btn) {
           btn.addEventListener('click', function() {
-            mv.cameraTarget = 'auto auto auto';
-            mv.cameraOrbit = btn.getAttribute('data-orbit');
+            setView(btn.getAttribute('data-orbit'));
           });
         });
         bReset.addEventListener('click', function() {
-          mv.cameraTarget = 'auto auto auto';
-          mv.cameraOrbit = models[activeModel].orbit;
-          if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
+          setView(models[activeModel].orbit);
         });
         bRotate.addEventListener('click', function() {
           var on = !mv.hasAttribute('auto-rotate');
