@@ -23,8 +23,8 @@
   font: 16px/1.6 Inter, Arial, sans-serif;
   letter-spacing: -.01em;
 }
-.post {max-width: 56rem; padding: 2rem 1.25rem 4rem; margin: auto}
-.post-back {margin-bottom: 1.6rem; color:var(--muted)}
+.post {box-sizing: border-box; max-width: 56rem; padding: 2rem 1.25rem 4rem; margin: auto}
+.post-back {font-size:.95rem; margin-bottom: 1.6rem; color:var(--muted)}
 .post .post-hero h1 {
   margin: .6rem auto 1rem;
   max-width: 32ch;
@@ -40,14 +40,15 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
+.post .post-kicker {font-weight:600; letter-spacing:.08em}
 .post .post-kicker, .post .post-affil {font-size: .88rem}
 .post .post-authors {font-size: 1rem; font-weight: 550}
-.post .post-buttons a {font-size: .94rem; line-height: 1.55}
+.post .post-buttons a {font-weight:500; font-size: .94rem; line-height: 1.55}
 .post .post-stats div {font-size: .92rem; color: var(--text-secondary)}
-.post .post-stats b {font-size: 1.35rem}
+.post .post-stats b {font-size: 1.35rem; line-height:1.25}
 .post .post-body {max-width: 47rem; margin:auto}
 .post-body > p, .post-body > ol.steps, .post-body > ul {
-  font-size: clamp(1.04rem,1.8vw,1.125rem);
+  font-size: clamp(1rem,1.8vw,1.0625rem);
   line-height: 1.72;
   max-width: 68ch;
   margin: 1em auto;
@@ -67,11 +68,11 @@
   padding-top: 1.35rem;
 }
 .post .post-body h3 {font-size: 1.2rem}
-.post .tag {white-space: normal; font-size: .73rem}
+.post .tag {font-weight:600; white-space: normal; font-size: .73rem}
 [data-theme=light] .tag.hw {color:#805500}
 .post .post-scroll, .post .post-eq {overflow-x:auto; max-width:100%; box-sizing:border-box}
 .post table {font-size:.96rem; line-height:1.55}
-.post th {font-size:.8rem}
+.post th {font-size:.8rem; font-weight:600}
 .post .post-footer, .post figcaption {font-size:.92rem; line-height:1.55}
 .post .post-footer {position:static; overflow-wrap:anywhere}
 .post [id] {scroll-margin-top: 1.5rem}
@@ -114,6 +115,44 @@
   margin-bottom:.45rem;
 }
 .post-scroll[data-wide]:has(table)::before {content:"Scroll sideways to see the full table →"}
+/* Pin Jig Pick diagrams, charts and display equations. */
+#body.jig {font-variant-numeric:tabular-nums}
+.jig .post-eq {
+  margin:.95em 0; padding:.75em 1.15em;
+  border:1px solid var(--border); border-radius:.45em; background:var(--surface);
+}
+.jig .post-eq[data-wide]::before {
+  content:"Scroll sideways to see the full equation \2192";
+  padding-inline:.5rem;
+}
+.jig .post-eq mjx-container {margin:.15em 0 !important}
+.jig .post-card svg {display:block}
+.jig .post-bars, .jig .post-bars-labels {gap:.5rem; grid-auto-columns:minmax(0,1fr)}
+.jig .post-bars-labels {line-height:1.35}
+/* Signed-offset exercise in the battery jig tutorial. */
+.seat-lab {max-width:34rem; margin:1.5rem auto; font-size:1rem}
+.seat-lab label {display:flex; justify-content:space-between; gap:.5rem; font-weight:500}
+.seat-lab output {color:var(--accent); white-space:nowrap}
+.seat-lab input {display:block; width:100%; height:44px; margin:0 0 .5rem; accent-color:var(--accent)}
+.seat-pair {display:grid; grid-template-columns:1fr 1fr; gap:.6rem; text-align:center}
+.seat-pair div {background:var(--bg); border:1px solid var(--border); border-radius:.5rem; padding:.6rem; color:var(--muted)}
+.seat-pair strong {display:block; color:var(--text); font-size:1.25rem; font-weight:600}
+.seat-lab button {
+  min-height:44px; padding:.4rem 1rem; border:1px solid var(--border); border-radius:2rem;
+  color:var(--text); background:var(--bg); font:500 .875rem Inter,Arial,sans-serif; cursor:pointer;
+}
+.seat-lab button:hover {border-color:var(--accent)}
+@media (max-width:680px), (pointer:coarse) {
+  #theme-toggle {width:44px; height:44px}
+  .post .post-buttons a {
+    display:grid; place-items:center; box-sizing:border-box; min-height:44px;
+  }
+  .jig :is(.reading-nav a,.post-back,.coffee summary,.support-actions a,.support-actions button) {
+    display:inline-flex; align-items:center; box-sizing:border-box; min-height:44px;
+  }
+  .jig .reading-nav {row-gap:0; align-items:center}
+  .jig .post-back {margin-bottom:1rem}
+}
 @media(max-width:600px){
   .post {padding:1.6rem 1rem 3rem}
   .post .post-stats {grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem}
@@ -121,6 +160,13 @@
   .post .post-stats b {font-size:1.05rem}
   .post .post-buttons a {padding:.45em .7em; font-size:.875rem}
   .post table {min-width:32rem}
+  .compact-table table {min-width:0}
+  .compact-table :is(th,td) {padding:.6em .4em}
+  .compact-table tbody th {white-space:nowrap}
+  .jig .post-buttons {display:grid; grid-template-columns: .85fr 1.15fr; gap:.5rem}
+  .jig .post-buttons a {padding-inline:.4em}
+  .jig .post-authors {text-wrap:balance}
+  .jig .post ol.steps li {padding-left:2.1em}
   .post .post-scroll svg {min-width:34rem}
   .post .post-hero .post-lead {text-align:left}
   .post .post-card {padding:.7em}
