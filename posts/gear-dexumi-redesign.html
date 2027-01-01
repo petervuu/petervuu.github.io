@@ -1,11 +1,10 @@
 <!DOCTYPE HTML>
 <html lang="en">
   <head>
-    <title>Redesigning GEAR DexUMI to reduce wrist strain | Minh Nhat Vu</title>
+    <title>Redesigning GEAR DexUMI to reduce wrist load | Minh Nhat Vu</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A CAD study of hand weight, wrist load and manufacturing cost for NVIDIA GEAR DexUMI, with three tracking options in an interactive 3D model.">
-
     <script>
       (function() {
         var params = new URLSearchParams(window.location.search);
@@ -17,15 +16,12 @@
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
-
     <link rel="icon" href="../favicon.svg">
     <link rel="stylesheet" href="../style.css?v=7">
-
     <!-- Math: write \( ... \) inline and \[ ... \] for display equations -->
     <script>window.MathJax = { tex: { tags: 'all' } };</script>
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-
     <style>
       *, *::before, *::after { box-sizing: border-box; }
       :root {
@@ -54,7 +50,6 @@
         --surface: #f6f7f9;
         --cad-bg: #f3f4f6;
       }
-
       html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
       #body {
         margin: 0;
@@ -81,7 +76,6 @@
         border: 1px solid var(--border);
         color: var(--text);
       }
-
       #theme-toggle {
         position: fixed; top: 1.25em; right: 1.25em; z-index: 100;
         width: 2.5em; height: 2.5em; border-radius: 50%;
@@ -90,11 +84,9 @@
         display: flex; align-items: center; justify-content: center;
       }
       #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-
       .post { max-width: 52em; margin: 0 auto; padding: 3.2em 1.25em 5em; }
       .post-back { display: inline-block; margin-bottom: 1.8em; color: var(--muted); font-size: 0.95em; }
       .post-back:hover { color: var(--accent); border-bottom-color: transparent; }
-
       .post-hero { text-align: center; margin-bottom: 1.8em; }
       .post-kicker { color: var(--accent); font-size: 0.78em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
       .post-hero h1 {
@@ -110,17 +102,14 @@
         border: 1px solid var(--border); border-radius: 2em; background-color: var(--surface); color: var(--text);
       }
       .post-buttons a:hover { border-color: var(--accent); color: var(--accent); }
-
       .hero-media { border: 1px solid var(--border); border-radius: 0.55em; overflow: hidden; background-color: #ffffff; padding: 0.4em; }
       .hero-media img { width: 100%; max-height: 450px; object-fit: contain; margin: 0 auto; }
-
       .post-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7em; margin: 1.4em 0 0.8em; }
       .post-stats div {
         padding: 0.85em 0.7em; border: 1px solid var(--border); border-radius: 0.5em;
         background-color: var(--surface); text-align: center; color: var(--muted); font-size: 0.84em; line-height: 1.35;
       }
       .post-stats b { display: block; font-size: 1.55em; line-height: 1.25; font-weight: 600; color: var(--text); margin-bottom: 0.12em; }
-
       .post-body { max-width: 44em; margin: 0 auto; }
       .post .post-body > :is(p, ol.steps, ul) { font-size: clamp(1rem, 1.8vw, 1.0625rem); }
       .post-body h2 {
@@ -129,7 +118,6 @@
       }
       .post-body h3 { font-size: 1.05em; font-weight: 600; color: var(--text); margin: 1.65em 0 0.35em; line-height: 1.35; }
       .post-body p { margin: 0.75em 0; color: var(--text-secondary); }
-
       figure { margin: 1.4em 0; }
       figcaption { margin-top: 0.55em; font-size: 0.86em; line-height: 1.48; color: var(--muted); text-align: center; }
       figcaption.fig-split {
@@ -185,7 +173,6 @@
       .post-scroll { overflow-x: auto; }
       .post-card svg { width: 100%; min-width: 0; height: auto; display: block; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
       .post-card svg text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: var(--muted); font-size: 11px; paint-order: stroke fill; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
-
       .post-eq {
         margin: 0.95em 0; padding: 0.75em 1.15em; border: 1px solid var(--border); border-radius: 0.45em;
         background-color: var(--surface); text-align: center; color: var(--text); font-size: 1em; overflow-x: auto;
@@ -196,7 +183,6 @@
       sup { top: -0.42em; }
       sub { bottom: -0.22em; }
       .post-eq .eq-note { color: var(--muted); font-size: 0.9em; margin-left: 0.6em; }
-
       .cad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75em; margin: 1.3em 0; }
       .fig-3d { margin: 1.35em 0; border: 1px solid var(--border); border-radius: 0.5em; overflow: hidden; background-color: #ffffff; cursor: zoom-in; padding: 0.35em; }
       .fig-3d img { width: 100%; border-radius: 0.25em; }
@@ -204,23 +190,19 @@
       .cad-item .img-box { background-color: var(--cad-bg); padding: 0.45em; border-bottom: 1px solid var(--border); }
       .cad-item img { border-radius: 0.25em; width: 100%; }
       .cad-item .cad-meta { padding: 0.6em 0.75em; font-size: 0.82em; line-height: 1.4; color: var(--text-secondary); }
-
       table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.9em; }
       th, td { text-align: left; vertical-align: top; padding: 0.5em 0.6em; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
       th { color: var(--muted); font-size: 0.76em; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
       td.num, th.num { text-align: right; white-space: nowrap; }
-
       ol.steps { counter-reset: step; list-style: none; margin: 1em 0; padding: 0; }
       ol.steps li {
         counter-increment: step; position: relative; padding: 0.55em 0 0.55em 2.5em;
         border-bottom: 1px solid var(--border); color: var(--text-secondary);
       }
       ol.steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; color: var(--accent); font-weight: 600; }
-
       ul.plain { list-style: none; margin: 0.6em 0 1em; padding: 0; }
       ul.plain li { position: relative; padding: 0.25em 0 0.25em 1.15em; color: var(--text-secondary); }
       ul.plain li::before { content: "•"; position: absolute; left: 0.1em; color: var(--muted); }
-
       .tag {
         display: inline-block; font-size: 0.68em; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
         line-height: 1.5; padding: 0 0.5em; border: 1px solid currentColor; border-radius: 3px;
@@ -229,13 +211,11 @@
       .tag.hw { color: var(--gold); }
       .tag.sim { color: var(--accent); }
       .tag.open { color: var(--muted); }
-
       .post-note {
         margin: 1.25em 0; padding: 0.75em 1em; border-left: 2px solid var(--accent);
         background-color: var(--surface); border-radius: 0 0.45em 0.45em 0; color: var(--text-secondary); font-size: 0.94em;
       }
       .post-footer { margin-top: 2.8em; padding-top: 1.1em; border-top: 1px solid var(--border); font-size: 0.88em; color: var(--muted); text-align: center; }
-
       .sim-box {
         margin: 1.35em 0; padding: 1em 1.05em 1.05em; border: 1px solid var(--border);
         border-radius: 0.55em; background-color: var(--surface);
@@ -296,7 +276,6 @@
         .sim-telemetry { grid-template-columns: repeat(2, 1fr); }
         #finger-sim-canvas { height: 270px; }
       }
-
       model-viewer.cad-3d {
         width: 100%; height: 420px; display: block; border-radius: 0.4em;
         border: 1px solid var(--border);
@@ -311,14 +290,19 @@
       @media (max-width: 680px) {
         model-viewer.cad-3d { height: 300px; }
       }
-
       #lightbox {
         display: none; position: fixed; inset: 0; z-index: 300;
         background: rgba(0, 0, 0, 0.9); align-items: center; justify-content: center; padding: 1.5em; cursor: zoom-out;
       }
-      #lightbox.open { display: flex; }
-      #lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 0.5em; background: #fff; }
-
+      #lightbox.open {
+        display:flex; flex-direction:column; gap:1rem; border:0; margin:0;
+        width:100%; height:100%; max-width:none; max-height:none; box-sizing:border-box;
+        padding:1rem; color:#fff; font:inherit;
+      }
+      #lb-caption {width:min(100%,46rem);line-height:1.55;max-height:28dvh;overflow:auto}
+      #lightbox button {min-height:44px;min-width:6rem;flex:none}
+      body:has(#lightbox[open]) {overflow:hidden}
+      #lightbox img { max-width: 94vw; max-height: 65dvh; object-fit:contain; min-height:0; border-radius: 0.5em; background: #fff; }
       @media (max-width: 680px) {
         .post { padding: 2.4em 1em 4em; }
         .post-hero h1 { font-size: 1.65em; }
@@ -336,19 +320,41 @@
       }
     </style>
     <link rel="stylesheet" href="../article.css">
+    <style>
+      .post .fig-3d {display:block;width:100%;padding:0;margin:0;line-height:0}
+      .post .fig-3d img {display:block;height:auto}
+      .post .fig-split, .post .fig-lines, .post .cad-meta, .post .sim-tel,
+      .post .sim-head, .post .load-demo, .post table caption {
+        font:inherit;font-size:.95rem;line-height:1.55;text-align:left;letter-spacing:normal
+      }
+      .post table caption {padding:0 0 .8rem}
+      .post .fig-split {box-sizing:border-box}
+      .post .load-demo {border:1px solid var(--border);border-radius:.7rem;padding:1rem;background:var(--surface)}
+      .post .load-demo figcaption {text-align:left;margin:0 0 1rem}
+      .load-demo label,.load-demo .reading {display:flex;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+      .load-demo input {width:100%;height:44px;margin:0;accent-color:var(--accent)}
+      .load-demo output,.reading b,.sim-tel b {font-variant-numeric:tabular-nums}
+      .load-demo .reading {margin-top:.7rem}
+      .load-demo .meter {height:.5rem;border-radius:.2rem;background:var(--border);margin-top:.25em}
+      .meter div {background:var(--accent);height:100%;border-radius:inherit}
+      .post .sim-tel {text-align:center;overflow-wrap:anywhere;font-size:.875rem}
+      .post .sim-tel b {font-family:inherit;font-size:1rem}
+      .post .sim-ctrl label {font-size:.875rem}
+      .post .cad-item:focus-visible {outline:2px solid var(--accent)}
+      .post .sim-box .sim-btn {font-family:inherit}
+      @media(max-width:540px){.post .sim-telemetry {grid-template-columns:repeat(2,minmax(0,1fr))}}
+    </style>
+
     <script defer src="../article.js"></script>
   </head>
-
   <body id="body">
     <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode"></button>
-
     <div class="post">
       <a class="post-back" href="../index.html#blog">← Minh Nhat Vu · Blog</a>
-
       <div class="post-hero">
-        <div class="post-kicker">Hardware teardown &middot; GEAR DexUMI case study</div>
-        <h1>Redesigning GEAR DexUMI to reduce wrist strain</h1>
-        <p class="post-lead">Adding a phone to the GEAR DexUMI glove brings the weight on each hand to about 825&nbsp;g. Could we keep the tracking data and move most of that weight off the wrist? I compared three designs using NVIDIA’s published hardware files.</p>
+        <div class="post-kicker">Engineering tutorial &middot; GEAR DexUMI</div>
+        <h1>Redesigning GEAR DexUMI to reduce wrist load</h1>
+        <p class="post-lead">What changes when the camera moves closer to the wrist? Start with the published glove, estimate its load, then use a finger simulator and six CAD views to test a lighter design.</p>
         <div class="post-authors">Minh Nhat Vu</div>
         <div class="post-affil">December 2026</div>
         <div class="post-buttons">
@@ -359,468 +365,127 @@
           <a href="#next">What comes next</a>
         </div>
       </div>
-
       <figure>
         <div class="hero-media">
           <img src="assets/gear-dexumi/dexumi-assembled.jpg" alt="Assembled NVIDIA GEAR DexUMI right-hand exoskeleton" />
         </div>
-        <figcaption>The published GEAR DexUMI exoskeleton viewed from above, before adding the operator strap, dorsal iPhone tower, and external USB-C cables. <span class="tag hw">reference</span></figcaption>
+        <figcaption>GEAR DexUMI before the phone mount and external cables. Source: <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/hardware.html">NVIDIA GEAR hardware guide</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
       </figure>
-
       <div class="post-stats">
-        <div><b>563 / 825 g</b>per hand with camera alone or with camera and phone</div>
-        <div><b>9.2 : 1</b>ratio of raw stock to finished metal by weight</div>
-        <div><b>11 h</b>estimated assembly time per pair</div>
-        <div><b>218&ndash;253 g</b>estimated weight per hand with stereo tracking</div>
+        <div><b>825.2 g</b>estimated hand load with the upright phone</div>
+        <div><b>218&ndash;253 g</b>estimated hand load with stereo tracking</div>
+        <div><b>104.2 g</b>separate forearm cuff in the redesign</div>
+        <div><b>3</b>tracking options to compare</div>
       </div>
-
       <nav class="reading-nav" aria-label="In this article">
         <a href="#hardware">Parts</a>
         <a href="#manufacturing">Manufacturing</a>
         <a href="#wrist-load">Ergonomics</a>
         <a href="#finger">Finger simulator</a>
         <a href="#viewer-3d">3D model</a>
-        <a href="#next">Test plan</a>
+        <a href="#boards">PCB fit</a><a href="#next">Test plan</a>
       </nav>
       <div class="post-body">
-        <h2 id="hardware">What goes into a pair of gloves</h2>
-        <p>I started with the wearable exoskeleton and its <code>OAK-1-W</code> wrist camera. I used the parts list and assembly guide to identify what the operator wears and the CAD models to estimate where the weight sits.</p>
-        <p>The review covers 45 STEP files, 45 CNC drawings, 13 STL meshes, 13 GLB assemblies and the manufacturing files for the four-layer palm circuit board.</p>
-        <p>Each glove tracks 15 finger joints and senses contact at five fingertips. The small parts add up quickly, especially the linkage pins, shims and cables.</p>
 
-        <div class="post-scroll">
-          <table>
-            <thead>
-              <tr><th>Subsystem</th><th class="num">SKUs</th><th class="num">Qty / pair</th><th>Notes from BOM &amp; drawings</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Custom CNC links &amp; plates</td><td class="num">40</td><td class="num">130</td><td>Al 6061-T6 green anodized, SS 304 hub, HPb59-1 brass bushing</td></tr>
-              <tr><td>Custom Swiss-turned pins</td><td class="num">2</td><td class="num">164</td><td>150 knurled <code>DU-02-07</code>, 14 tapped <code>DU-02-08</code> (SS 304)</td></tr>
-              <tr><td>3D-printed parts (PLA)</td><td class="num">6</td><td class="num">8</td><td>Thumb tops, palm sensor blanks, PCB cover, cable clips</td></tr>
-              <tr><td>Electronics &amp; sensors</td><td class="num">6</td><td class="num">44</td><td>2 RP2350A boards, 30 encoders, 12 Tashan tactile sensors, 2 OAK-1-W</td></tr>
-              <tr><td>Harnesses &amp; USB-C cables</td><td class="num">5</td><td class="num">44</td><td>30 six-pin <code>06XSR</code>, 10 four-pin <code>04XSR/04SUR</code>, 4 USB-C</td></tr>
-              <tr><td>Fasteners, washers, straps</td><td class="num">23</td><td class="num">334</td><td>172 washers (0.1 mm thick), 68 M1.2 slotted screws, 4 standoffs (37 mm)</td></tr>
-              <tr><td>Lubricants &amp; adhesives</td><td class="num">8</td><td class="num">set</td><td>Loctite 609, 243, 271, super glue, grease, acetone, Scotch-Brite, 3M tape</td></tr>
-              <tr><td><b>Total worn items</b></td><td class="num"><b>82</b></td><td class="num"><b>724</b></td><td>Plus optional <code>OIM-03</code> camera mount for X Hand rigs</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h2 id="hardware">Start with the measurement task</h2>
+        <p>In their <a href="https://arxiv.org/abs/2505.21864">2025 paper</a>, Xu and colleagues describe how the <a href="https://github.com/real-stanford/DexUMI">DexUMI project</a> uses human demonstrations to teach robots manipulation. In <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/index.html">NVIDIA&rsquo;s GEAR version</a>, each hand carries 15 magnetic encoders, normal and shear sensing at five fingertips and a wrist camera. A phone can provide a separate estimate of wrist position and orientation.</p>
+        <p>Imagine inserting a plug. A camera may lose sight of the fingertips just as they contact the socket. To compare gloves, keep the same plug and socket and ask whether you can recover the wrist path, finger motion and first contact on a common clock.</p>
+        <p><strong>Evidence used here.</strong> The parts and assembly steps come from NVIDIA. I estimated masses and moments from geometry and component allowances. The lighter glove is a design study. Its figures show CAD geometry, and its performance still needs measurement.</p>
 
-        <p>The custom four-layer palm board (<code>DexUMI-P</code>) is the cleanest part of the build. It combines a Raspberry Pi <code>RP2350A</code>, a <code>TPS54302</code> buck regulator, <code>W25Q80DVUX</code> flash, and seven <code>USBLC6-2P6</code> ESD arrays, putting assembled board cost around $12 to $18 at 100 to 500 units. Its main durability limit is the six 0.6 mm pitch <code>X0600WRS-06</code> headers, which are typically rated for 20 to 30 mating cycles.</p>
-
-        <h2 id="manufacturing">What changes when you build 50 to 500 pairs?</h2>
-        <p>For a lab prototype, a technician can fit each bracket and adjust each sensor by hand. At 100 to 1,000 individual gloves, that work becomes expensive. The main costs come from wasted metal, tight tolerances after anodizing, custom pins, sensor rework and assembly time.</p>
-
-        <h3>1. Billet waste across 40 CNC SKUs <span class="tag hw">CAD</span></h3>
-        <p>Comparing every STEP solid against its raw rectangular stock bounding box shows <b>5.55 kg</b> of raw metal bought to produce <b>0.63 kg</b> of worn hardware per pair (<b>9.18 : 1</b> average, with 89.1% removed as chips). Counting the optional <code>OIM-03</code> X Hand adapters brings that to 6.51 kg bought and 0.73 kg kept (9.21 : 1). At 100 to 500 pairs, spindle time roughing away empty billet volume drives machining cost.</p>
-
-        <figure>
-          <div class="post-scroll post-card">
-            <svg viewBox="0 0 680 280" role="img" aria-label="Top worn CNC parts by billet waste ratio and raw stock bought versus finished mass">
-              <text x="8" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Top worn CNC parts by billet waste (ratio)</text>
-              <line x1="136.6" y1="30" x2="136.6" y2="232" stroke="var(--good)" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <line x1="195.6" y1="30" x2="195.6" y2="232" stroke="var(--gold)" stroke-width="1.5"/>
-              <text x="136.6" y="246" text-anchor="middle" style="fill:var(--good);font-size:9.5px">3:1 target</text>
-              <text x="195.6" y="246" text-anchor="middle" style="fill:var(--gold);font-size:9.5px">9.2:1 avg</text>
-
-              <text x="102" y="47" text-anchor="end" style="font-size:10.2px;fill:var(--text-secondary)">DU-04-02 L/R (&times;2)</text>
-              <rect x="108" y="36" width="188.1" height="15" rx="2" fill="var(--accent)"/>
-              <text x="301" y="47" style="fill:var(--text);font-size:9.8px;font-weight:600">19.7:1 (95%)</text>
-
-              <text x="102" y="71" text-anchor="end" style="font-size:10.2px;fill:var(--text-secondary)">DU-01-01 L/R (&times;2)</text>
-              <rect x="108" y="60" width="169.4" height="15" rx="2" fill="var(--accent)"/>
-              <text x="282" y="71" style="fill:var(--text);font-size:9.8px;font-weight:600">17.8:1 (94%)</text>
-
-              <text x="102" y="95" text-anchor="end" style="font-size:10.2px;fill:var(--text-secondary)">DU-01-02 (&times;2)</text>
-              <rect x="108" y="84" width="123.9" height="15" rx="2" fill="var(--accent)"/>
-              <text x="237" y="95" style="fill:var(--text);font-size:9.8px;font-weight:600">13.0:1 (92%)</text>
-
-              <text x="102" y="119" text-anchor="end" style="font-size:10.2px;fill:var(--text-secondary)">DU-04-03 L/R (&times;2)</text>
-              <rect x="108" y="108" width="116.1" height="15" rx="2" fill="var(--accent)"/>
-              <text x="229" y="119" style="fill:var(--text);font-size:9.8px;font-weight:600">12.2:1 (92%)</text>
-
-              <text x="102" y="143" text-anchor="end" style="font-size:10.2px;fill:var(--text-secondary)">DU-02-01 L/R (&times;8)</text>
-              <rect x="108" y="132" width="111.6" height="15" rx="2" fill="var(--gold)"/>
-              <text x="224" y="143" style="fill:var(--text);font-size:9.8px;font-weight:600">11.7:1 (91%)</text>
-
-              <text x="102" y="167" text-anchor="end" style="font-size:10.2px;fill:var(--text-secondary)">DU-02-05 L/R (&times;8)</text>
-              <rect x="108" y="156" width="110.4" height="15" rx="2" fill="var(--gold)"/>
-              <text x="223" y="167" style="fill:var(--text);font-size:9.8px;font-weight:600">11.6:1 (91%)</text>
-
-              <text x="102" y="191" text-anchor="end" style="font-size:10.2px;fill:var(--text-secondary)">DU-01-03 L/R (&times;2)</text>
-              <rect x="108" y="180" width="90.1" height="15" rx="2" fill="var(--gold)"/>
-              <text x="203" y="191" style="fill:var(--text);font-size:9.8px;font-weight:600">9.4:1 (89%)</text>
-
-              <text x="102" y="215" text-anchor="end" style="font-size:10.2px;fill:var(--text-secondary)">DU-03-10 L/R (&times;8)</text>
-              <rect x="108" y="204" width="55.4" height="15" rx="2" fill="var(--muted)"/>
-              <text x="168" y="215" style="fill:var(--text);font-size:9.8px;font-weight:600">5.8:1 (83%)</text>
-
-              <line x1="382" y1="14" x2="382" y2="262" stroke="var(--border)" stroke-width="1"/>
-
-              <text x="402" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Mass per pair: bought vs worn (kg)</text>
-              <line x1="408" y1="224" x2="668" y2="224" stroke="var(--muted)" stroke-width="1"/>
-              <line x1="408" y1="167.3" x2="668" y2="167.3" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="408" y1="110.6" x2="668" y2="110.6" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="408" y1="54" x2="668" y2="54" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="402" y="227" text-anchor="end" style="font-size:9.5px">0</text>
-              <text x="402" y="170" text-anchor="end" style="font-size:9.5px">2</text>
-              <text x="402" y="113" text-anchor="end" style="font-size:9.5px">4</text>
-              <text x="402" y="57" text-anchor="end" style="font-size:9.5px">6</text>
-
-              <rect x="422" y="140.1" width="18" height="83.9" rx="2" fill="var(--text-secondary)"/>
-              <rect x="442" y="218.3" width="18" height="5.7" rx="1" fill="var(--good)"/>
-              <text x="431" y="135" text-anchor="middle" style="fill:var(--text);font-size:9px;font-weight:600">2.96</text>
-              <text x="451" y="213" text-anchor="middle" style="fill:var(--good);font-size:8.5px">0.20</text>
-              <text x="441" y="241" text-anchor="middle" style="font-size:9.5px">Palm</text>
-
-              <rect x="478" y="179.8" width="18" height="44.2" rx="2" fill="var(--text-secondary)"/>
-              <rect x="498" y="215.8" width="18" height="8.2" rx="1" fill="var(--good)"/>
-              <text x="487" y="175" text-anchor="middle" style="fill:var(--text);font-size:9px;font-weight:600">1.56</text>
-              <text x="507" y="211" text-anchor="middle" style="fill:var(--good);font-size:8.5px">0.29</text>
-              <text x="497" y="241" text-anchor="middle" style="font-size:9.5px">Fingers</text>
-
-              <rect x="534" y="198.2" width="18" height="25.8" rx="2" fill="var(--text-secondary)"/>
-              <rect x="554" y="221.4" width="18" height="2.6" rx="1" fill="var(--good)"/>
-              <text x="543" y="193" text-anchor="middle" style="fill:var(--text);font-size:9px;font-weight:600">0.91</text>
-              <text x="563" y="217" text-anchor="middle" style="fill:var(--good);font-size:8.5px">0.09</text>
-              <text x="553" y="241" text-anchor="middle" style="font-size:9.5px">Thumb</text>
-
-              <rect x="590" y="220.3" width="18" height="3.7" rx="1" fill="var(--text-secondary)"/>
-              <rect x="610" y="222.8" width="18" height="1.2" rx="1" fill="var(--good)"/>
-              <text x="598" y="215" text-anchor="middle" style="fill:var(--text);font-size:8.5px;font-weight:600">0.13</text>
-              <text x="622" y="215" text-anchor="middle" style="fill:var(--good);font-size:8.4px">0.04</text>
-              <text x="609" y="241" text-anchor="middle" style="font-size:9.5px">Pins</text>
-
-              <rect x="404" y="256" width="10" height="8" rx="1" fill="var(--text-secondary)"/>
-              <text x="418" y="264" style="font-size:9.3px">Billet bought (5.55 kg total)</text>
-              <rect x="564" y="256" width="10" height="8" rx="1" fill="var(--good)"/>
-              <text x="578" y="264" style="font-size:9.3px">Worn (0.63 kg)</text>
-            </svg>
-          </div>
-          <figcaption class="fig-split">
-            <div class="fig-title"><span>Raw stock bought versus worn metal per pair (excl. optional <code>OIM-03</code>)</span></div>
-            <div class="fig-lines">
-              <div><b>Left (Billet ratio)</b><span>Top worn CNC parts ranked by billet-to-part volume ratio (9.2 : 1 average).</span></div>
-              <div><b>Right (Mass per pair)</b><span>5.55 kg raw billet bought vs. 0.63 kg finished metal worn across two hands.</span></div>
-            </div>
-          </figcaption>
-        </figure>
-
+        <h2 id="manufacturing">Read a drawing alongside the parts list</h2>
+        <p>Open the <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/bom.html">GEAR bill of materials</a>. Quantities cover two hands. For example, four right clevises and four left clevises make eight per pair. Counting eight of each would double both their cost and their mass.</p>
+        <h3>Worked example 1. Estimate machining waste</h3>
+        <p>Open the right palm plate, DU-01-01R, in a solid modeller. Set units to millimetres, measure an axis-aligned bounding box, then read the solid volume from mass properties. Keep the same orientation when comparing parts.</p>
+        <div class="post-eq">\[ \begin{aligned}
+        V_{\rm box} &amp;= 23.06 \times 116.16 \times 128.77 \\
+                    &amp;\approx 344{,}930\ \mathrm{mm^3}\\
+        R &amp;= 344{,}930 / 19{,}431 \approx 17.75
+        \end{aligned} \]</div>
+        <p>About 5.6% of that box remains in the part. Across the machined set excluding the optional X Hand adapter, dividing total box volume by total part volume gives about 9.18 to 1. This is a geometric estimate. Actual stock depends on orientation, saw allowance and fixturing.</p>
         <div class="cad-grid">
           <div class="cad-item">
-            <div class="img-box"><img src="assets/gear-dexumi/du-03-10r.png" alt="DU-03-10R SolidWorks render" /></div>
-            <div class="cad-meta"><b>DU-03-10R</b> (&times;8/pair, 5-axis, 5.8:1).<br>&Oslash;6 H7 and &Oslash;8 H7 bores plus M1.2&times;0.25 blind thread under green anodize.</div>
+            <div class="img-box"><img src="assets/gear-dexumi/du-03-10r.png" alt="DU-03-10R CAD view" /></div>
+            <div class="cad-meta"><b>DU-03-10R</b> &middot; 4 per pair<br>Solid volume 3,889 mm&sup3;<br>Box to solid ratio 5.80 to 1</div>
           </div>
           <div class="cad-item">
-            <div class="img-box"><img src="assets/gear-dexumi/du-01-01r.png" alt="DU-01-01R SolidWorks render" /></div>
-            <div class="cad-meta"><b>DU-01-01R</b> (&times;2/pair, 17.8:1).<br>23 mm billet slab milled for one thin 90&deg; flange with 0.02&ndash;0.05 mm slots.</div>
+            <div class="img-box"><img src="assets/gear-dexumi/du-01-01r.png" alt="DU-01-01R CAD view" /></div>
+            <div class="cad-meta"><b>DU-01-01R</b> &middot; 1 per pair<br>Solid volume 19,431 mm&sup3;<br>Box to solid ratio 17.75 to 1</div>
           </div>
           <div class="cad-item">
-            <div class="img-box"><img src="assets/gear-dexumi/du-01-02.png" alt="DU-01-02 SolidWorks render" /></div>
-            <div class="cad-meta"><b>DU-01-02</b> (&times;2/pair, 13.0:1).<br>Hollow C-frame from 79&times;83&times;24 mm billet with &Oslash;3 &minus;0.013/&minus;0.025 dowel fits.</div>
+            <div class="img-box"><img src="assets/gear-dexumi/du-01-02.png" alt="DU-01-02 CAD view" /></div>
+            <div class="cad-meta"><b>DU-01-02</b> &middot; 2 per pair<br>Solid volume 12,169 mm&sup3;<br>Box to solid ratio 12.98 to 1</div>
           </div>
           <div class="cad-item">
-            <div class="img-box"><img src="assets/gear-dexumi/du-02-05r.png" alt="DU-02-05R SolidWorks render" /></div>
-            <div class="cad-meta"><b>DU-02-05R</b> (&times;8/pair, 11.6:1).<br>26 mm wide U-clevis with 2 mm legs, six &Oslash;2.06 bores, and &Oslash;2.5 H7 bore.</div>
+            <div class="img-box"><img src="assets/gear-dexumi/du-02-05r.png" alt="DU-02-05R CAD view" /></div>
+            <div class="cad-meta"><b>DU-02-05R</b> &middot; 4 per pair<br>Solid volume 2,635 mm&sup3;<br>Box to solid ratio 11.57 to 1</div>
           </div>
         </div>
+        <p>These four part views follow the NVIDIA BOM. For a fit check, pick one bore and its pin. Suppose a finished bore should be 6.000 to 6.012 mm. If the measured inward growth is 4 &micro;m per wall, a 6.006 mm bore becomes 5.998 mm. It misses the lower limit by 2 &micro;m. Specify when the bore is inspected and measure a coated sample before committing to a batch.</p>
+        <p>Also time the work described in the <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/hardware.html">sensor assembly instructions</a>. Widening a cable slot takes little time once. At ten fingertip sensors per pair, even one extra minute each adds 16.7 hours to a run of 100 pairs.</p>
 
-        <h3>2. Tolerances that collide with anodizing and Swiss turning</h3>
-        <p>Type II sulfuric anodize grows an oxide layer of thickness \( t_{\mathrm{ox}} \approx 5\text{–}15\ \mu\mathrm{m} \) per surface, shrinking every internal bore and closing thread pitch diameters by</p>
-        <div class="post-eq">\[ \Delta d = 2\, t_{\mathrm{ox}} \approx 10\text{–}30\ \mu\mathrm{m} \qquad (\text{larger than an H7 band at } 6\text{–}8\ \mathrm{mm}) \label{eq:anodize} \]</div>
-        <p>Across the drawings, 33 of 42 worn CNC SKUs include cylindrical features at or below 2.1 mm, and critical fits such as <code>&Oslash;6 H7 (+12 &mu;m)</code>, <code>&Oslash;8 H7 (+15 &mu;m)</code>, <code>&Oslash;2.5 H7 (+10 &mu;m)</code>, <code>&Oslash;4 +0/&minus;0.010</code>, and <code>&Oslash;1.5 +0/&minus;0.005</code> (<code>DU-04-01R</code>) sit on green-anodized parts. A vendor must plug hundreds of micro-holes before the bath or re-ream afterward, adding a second setup and exposing raw aluminum to sweat.</p>
-        <p>Three more drawing details hurt batch yield:</p>
-        <ul class="plain">
-          <li><b><code>DU-02-07</code> (150/pair, 75,000 pins at 500 pairs):</b> specifies a 6 &mu;m <code>&Oslash;2.5 g6</code> shaft with 0.03 mm concentricity and straight knurling.</li>
-          <li><b><code>DU-02-08</code> (14/pair):</b> taps a blind <code>M1.2&times;0.25</code> thread inside a &Oslash;2.5 mm SS 304 shaft.</li>
-          <li><b><code>DU-01-05</code> (8/pair):</b> calls out <code>HPb59-1</code> leaded brass (0.8&ndash;1.9% lead), raising RoHS and skin-contact flags.</li>
-        </ul>
 
-        <h3>3. Sensor rework, hand assembly, and unit cost <span class="tag sim">estimate</span></h3>
-        <p>The published hardware guide instructs builders to open every purchased Tashan fingertip and thumb sensor, remove its factory cable, and widen the cap&rsquo;s wire slot by hand with a Phillips screwdriver. At 100 to 500 pairs (1,000 to 5,000 sensors), that voids warranty coverage and drives ESD and cracking scrap unless a factory-terminated flex option is sourced directly.</p>
-        <p>Bench assembly is equally slow: greasing 172 shims (0.1 mm thick), arbor-pressing 164 pins with Loctite 609, cleaning eight knuckle faces with acetone and Scotch-Brite before super-gluing thrust washers around a gauge pin, driving 68 slotted M1.2 screws, weaving 40 micro-harnesses around 37 mm standoffs, and hand-cutting 3M TB641 grip tape. Estimated touch labor lands near <b>11 hours per pair</b> at 100 pairs (<b>4,750 hours</b> for 500 pairs), with 65&ndash;75% first-pass yield.</p>
+        <h2 id="wrist-load">Calculate the moment about the wrist</h2>
+        <p>Support the empty glove on a fixture. Mark the wrist axis, weigh the assembly and find its balance point. For a horizontal hand, the gravitational moment is mass times gravitational acceleration times the horizontal distance to the centre of mass.</p>
+        <h3>Worked example 2. Add a payload</h3>
+        <p>My camera-only estimate is 562.5 g with a 90.0 mm arm. Convert both to SI units. Then add a 350 g object whose centre stays 160 mm horizontally from the wrist.</p>
+        <div class="post-eq">\[ \begin{aligned}
+        M_g &amp;= 0.5625(9.81)(0.0900)\\
+            &amp;\approx 0.497\ \mathrm{N\,m}\\
+        M_o &amp;= 0.350(9.81)(0.160)\\
+            &amp;\approx 0.549\ \mathrm{N\,m}
+        \end{aligned} \]</div>
+        <p>Adding the object gives about 1.05 N&middot;m. Moving that same object 40 mm closer saves 0.137 N&middot;m. That change alone exceeds the 0.063 N&middot;m difference between the two horizontal baseline configurations.</p>
 
-        <figure>
-          <div class="post-scroll post-card">
-            <svg viewBox="0 0 680 250" role="img" aria-label="Unit COGS scaling and touch labor hours per pair from 10 to 500 pairs">
-              <text x="8" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Unit COGS per pair (USD, excl. NRE)</text>
-              <line x1="50" y1="198" x2="328" y2="198" stroke="var(--muted)" stroke-width="1"/>
-              <line x1="50" y1="141.7" x2="328" y2="141.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="50" y1="85.4" x2="328" y2="85.4" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="44" y="201" text-anchor="end" style="font-size:9.5px">$0</text>
-              <text x="44" y="144.7" text-anchor="end" style="font-size:9.5px">$2k</text>
-              <text x="44" y="88.4" text-anchor="end" style="font-size:9.5px">$4k</text>
-              <polygon points="66,56.1 126,88.8 186,104.7 246,119.6 306,129.6 306,180.8 246,178.0 186,173.1 126,165.7 66,147.5" fill="var(--good)" opacity="0.12"/>
-              <polyline fill="none" stroke="var(--gold)" stroke-width="2.2" points="66,56.1 126,88.8 186,104.7 246,119.6 306,129.6"/>
-              <polyline fill="none" stroke="var(--good)" stroke-width="2.2" points="66,147.5 126,165.7 186,173.1 246,178.0 306,180.8"/>
-              <g fill="var(--gold)"><circle cx="66" cy="56.1" r="3.5"/><circle cx="126" cy="88.8" r="3.5"/><circle cx="186" cy="104.7" r="3.5"/><circle cx="246" cy="119.6" r="3.5"/><circle cx="306" cy="129.6" r="3.5"/></g>
-              <g fill="var(--good)"><circle cx="66" cy="147.5" r="3.5"/><circle cx="126" cy="165.7" r="3.5"/><circle cx="186" cy="173.1" r="3.5"/><circle cx="246" cy="178.0" r="3.5"/><circle cx="306" cy="180.8" r="3.5"/></g>
-              <g text-anchor="middle" style="font-size:8.8px;font-weight:600;fill:var(--gold)"><text x="66" y="48.1">$5,040</text><text x="126" y="80.8">$3,880</text><text x="186" y="96.7">$3,315</text><text x="246" y="111.6">$2,785</text><text x="306" y="121.6">$2,430</text></g>
-              <g text-anchor="middle" style="font-size:8.8px;font-weight:600;fill:var(--good)"><text x="66" y="161.5">$1,850</text><text x="126" y="179.7">$1,185</text><text x="186" y="187.1">$920</text><text x="246" y="192.0">$738</text><text x="306" y="194.8">$638</text></g>
-              <g text-anchor="middle" style="font-size:9.5px"><text x="66" y="213">10 pr</text><text x="126" y="213">50 pr</text><text x="186" y="213">100 pr</text><text x="246" y="213">250 pr</text><text x="306" y="213">500 pr</text></g>
-              <line x1="50" y1="234" x2="66" y2="234" stroke="var(--gold)" stroke-width="2.2"/>
-              <text x="71" y="237" style="font-size:9.1px">As-is (no phones)</text>
-              <line x1="176" y1="234" x2="192" y2="234" stroke="var(--good)" stroke-width="2.2"/>
-              <text x="197" y="237" style="font-size:9.1px">Phone-free (&minus;72%)</text>
-              <line x1="364" y1="14" x2="364" y2="240" stroke="var(--border)" stroke-width="1"/>
-              <text x="386" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Touch labor (hours per pair)</text>
-              <line x1="406" y1="198" x2="668" y2="198" stroke="var(--muted)" stroke-width="1"/>
-              <line x1="406" y1="119" x2="668" y2="119" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="406" y1="40" x2="668" y2="40" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="400" y="201" text-anchor="end" style="font-size:9.5px">0</text>
-              <text x="400" y="122" text-anchor="end" style="font-size:9.5px">8h</text>
-              <text x="400" y="43" text-anchor="end" style="font-size:9.5px">16h</text>
-              <rect x="417" y="59.8" width="16" height="138.2" rx="2" fill="var(--gold)"/><rect x="435" y="172.3" width="16" height="25.7" rx="2" fill="var(--accent)"/><text x="425" y="54.8" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">14.0</text><text x="443" y="167.3" text-anchor="middle" style="fill:var(--accent);font-size:8.2px;font-weight:600">2.6</text><text x="434" y="213" text-anchor="middle" style="font-size:9.5px">10 pr</text><rect x="469" y="79.5" width="16" height="118.5" rx="2" fill="var(--gold)"/><rect x="487" y="181.2" width="16" height="16.8" rx="2" fill="var(--accent)"/><text x="477" y="74.5" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">12.0</text><text x="495" y="176.2" text-anchor="middle" style="fill:var(--accent);font-size:8.2px;font-weight:600">1.7</text><text x="486" y="213" text-anchor="middle" style="font-size:9.5px">50 pr</text><rect x="521" y="89.4" width="16" height="108.6" rx="2" fill="var(--gold)"/><rect x="539" y="185.7" width="16" height="12.3" rx="2" fill="var(--accent)"/><text x="529" y="84.4" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">11.0</text><text x="547" y="180.7" text-anchor="middle" style="fill:var(--accent);font-size:8.2px;font-weight:600">1.25</text><text x="538" y="213" text-anchor="middle" style="font-size:9.5px">100 pr</text><rect x="573" y="99.2" width="16" height="98.8" rx="2" fill="var(--gold)"/><rect x="591" y="188.1" width="16" height="9.9" rx="2" fill="var(--accent)"/><text x="581" y="94.2" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">10.0</text><text x="599" y="183.1" text-anchor="middle" style="fill:var(--accent);font-size:8.2px;font-weight:600">1.0</text><text x="590" y="213" text-anchor="middle" style="font-size:9.5px">250 pr</text><rect x="625" y="104.2" width="16" height="93.8" rx="2" fill="var(--gold)"/><rect x="643" y="189.1" width="16" height="8.9" rx="2" fill="var(--accent)"/><text x="633" y="99.2" text-anchor="middle" style="fill:var(--gold);font-size:8.6px;font-weight:600">9.5</text><text x="651" y="184.1" text-anchor="middle" style="fill:var(--accent);font-size:8.2px;font-weight:600">0.9</text><text x="642" y="213" text-anchor="middle" style="font-size:9.5px">500 pr</text>
-              <rect x="394" y="229" width="10" height="8" rx="1" fill="var(--gold)"/>
-              <text x="408" y="237" style="font-size:9.3px">As-is (4,750 h @ 500 pr)</text>
-              <rect x="536" y="229" width="10" height="8" rx="1" fill="var(--accent)"/>
-              <text x="550" y="237" style="font-size:9.3px">Redesign (450 h)</text>
-            </svg>
-          </div>
-          <figcaption>Estimated unit cost (Vietnam/China CNC and PCBA pricing, excluding upfront NRE) and technician touch hours per pair. Moving to multi-source non-magnetic tactile pods cuts sensor cost to roughly $198 per pair at 100 pairs.</figcaption>
+        <figure class="load-demo">
+          <figcaption><strong>Try a different payload</strong><br>Horizontal wrist moment in N&middot;m, including the object. The stereo example uses the heavier build.</figcaption>
+          <label for="payload">Object mass <output id="payload-val">350 g</output></label>
+          <input type="range" id="payload" min="0" max="750" step="10" value="350">
+          <label for="reach">Horizontal distance <output id="reach-val">160 mm</output></label>
+          <input type="range" id="reach" min="40" max="240" step="10" value="160">
+          <div id="moments" aria-live="polite"></div>
         </figure>
-
-        <h2 id="wrist-load">How much load reaches the wrist?</h2>
-        <p>Using CAD volumes and published component weights, I estimate that each glove weighs <b>562.5&nbsp;g</b> before adding the phone. That’s about 4.5 times the weight of a 126&nbsp;g Meta Quest Touch Plus controller.</p>
-        <p>Where the weight sits matters. The four fingers and their pins account for 167.4&nbsp;g, well away from the wrist. The longer the lever arm, the more torque the wrist must resist.</p>
-        <p>In the assembled CAD model, the center of mass sits 90.2&nbsp;mm from the wrist. With the hand horizontal, the glove alone creates about 0.50&nbsp;N·m of torque.</p>
-        <div class="post-eq">\[ \begin{aligned} \tau_x &amp;= m\, g\, r_x \\ &amp;= (0.5625)(9.81)(0.0902) \\ &amp;= 0.497\ \mathrm{N{\cdot}m} \\ \tau_{y,\mathrm{cam}} &amp;= 0.035\ \mathrm{N{\cdot}m} \end{aligned} \label{eq:torque} \]</div>
-        <p>The camera also pulls the hand sideways. The 53&nbsp;g <code>OAK-1-W</code> sits 74.3&nbsp;mm off center, adding a roll torque of 0.035&nbsp;N·m before the operator picks anything up.</p>
-
-        <figure>
-          <div class="post-scroll post-card">
-            <svg viewBox="0 0 680 176" role="img" aria-label="Side view of wrist torque lever arm and single-hand mass comparison">
-              <text x="8" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Side view: distal wrist lever arm</text>
-              <rect x="20" y="84" width="66" height="26" rx="12" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
-              <text x="53" y="128" text-anchor="middle" style="font-size:9.5px">forearm</text>
-              <circle cx="88" cy="97" r="5" fill="var(--text)"/>
-              <text x="88" y="76" text-anchor="middle" style="fill:var(--text);font-size:9.5px;font-weight:600">wrist</text>
-              <rect x="94" y="86" width="118" height="22" rx="9" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
-              <circle cx="178" cy="97" r="6.5" fill="var(--gold)"/>
-              <line x1="88" y1="97" x2="171" y2="97" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="4 2"/>
-              <text x="133" y="84" text-anchor="middle" style="fill:var(--gold);font-size:9.5px;font-weight:600">r = 90.2 mm</text>
-              <line x1="178" y1="104" x2="178" y2="144" stroke="var(--bad)" stroke-width="1.8"/>
-              <polygon points="174,140 182,140 178,150" fill="var(--bad)"/>
-              <text x="188" y="132" style="fill:var(--bad);font-size:9.5px;font-weight:600">5.5 N (563 g)</text>
-              <text x="188" y="145" style="fill:var(--text-secondary);font-size:9px">0.497 N&middot;m static</text>
-              <circle cx="171" cy="97" r="4.5" fill="var(--good)"/>
-              <text x="148" y="166" text-anchor="middle" style="fill:var(--good);font-size:9px">Redesign: 218&ndash;253 g, 0.195&ndash;0.234 N&middot;m</text>
-
-              <line x1="302" y1="14" x2="302" y2="162" stroke="var(--border)" stroke-width="1"/>
-
-              <text x="324" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Distal hand-worn mass (grams)</text>
-              <line x1="414" y1="38" x2="414" y2="140" stroke="var(--border)" stroke-width="1"/>
-              <line x1="497" y1="38" x2="497" y2="140" stroke="var(--good)" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <text x="497" y="156" text-anchor="middle" style="fill:var(--good);font-size:9.2px">250 g shift ceiling</text>
-
-              <text x="406" y="56" text-anchor="end" style="font-size:9.5px;fill:var(--text-secondary)">As-is + iPhone</text>
-              <rect x="414" y="44" width="231.0" height="15" rx="2" fill="var(--bad)"/>
-              <text x="649" y="56" style="fill:var(--text);font-size:9.2px;font-weight:600">825 g</text>
-
-              <text x="406" y="83" text-anchor="end" style="font-size:9.5px;fill:var(--text-secondary)">As-is (no SLAM)</text>
-              <rect x="414" y="71" width="157.5" height="15" rx="2" fill="var(--gold)"/>
-              <text x="576" y="83" style="fill:var(--text);font-size:9.2px;font-weight:600">563 g</text>
-
-              <text x="406" y="110" text-anchor="end" style="font-size:9.5px;fill:var(--text-secondary)">Stereo-VIO</text>
-              <rect x="414" y="98" width="71.0" height="15" rx="2" fill="var(--good)"/>
-              <text x="491" y="110" style="fill:var(--text);font-size:9.2px;font-weight:600">218&ndash;253 g</text>
-
-              <text x="406" y="135" text-anchor="end" style="font-size:9.5px;fill:var(--text-secondary)">Quest Touch+</text>
-              <rect x="414" y="123" width="35.3" height="15" rx="2" fill="var(--accent)"/>
-              <text x="455" y="135" style="fill:var(--text);font-size:9.2px;font-weight:600">126 g</text>
-            </svg>
-          </div>
-          <figcaption class="fig-split">
-            <div class="fig-title"><span>Wrist cantilever load and single-hand distal mass</span></div>
-            <div class="fig-lines">
-              <div><b>Left (Wrist lever)</b><span>Static flexion torque from the radiocarpal wrist datum (\( x = -17.3\ \mathrm{mm} \)).</span></div>
-              <div><b>Right (Distal mass)</b><span>825 g w/ iPhone &middot; 563 g camera-only &middot; 218&ndash;253 g phone-free Stereo-VIO.</span></div>
-            </div>
-          </figcaption>
-        </figure>
-
-        <p>Width hurts as much as weight. Each <code>DU-02-05</code> U-clevis spans <b>26.0 mm</b>, pushing adjacent fingers wider apart than a relaxed human hand while still leaving very little room to close them together.</p>
-
+        <p>At 30&deg; I use a conservative component estimate. For each mass, multiply its weight by \(x\cos 30^\circ + |z|\sin 30^\circ\), where \(x\) is forward distance clamped at zero and \(z\) is height relative to the wrist. This gives no credit for counterweights. Keep the object&rsquo;s horizontal arm fixed for this comparison.</p>
+        <p>For a scale reference, divide the combined moment by an illustrative 7 N&middot;m. The upright phone at 30&deg; gives (0.629 + 0.549) / 7 = 16.8%. An individual&rsquo;s maximum voluntary contraction would require measurement. <a href="https://www.iso.org/standard/25573.html">ISO 11226</a> addresses static postures with minimal external force. It does not establish a universal 15% safety threshold for this task.</p>
         <div class="post-scroll">
           <table>
-            <thead>
-              <tr><th>Adjacent pair</th><th class="num">CAD pitch (Y)</th><th class="num">Clevis width</th><th class="num">Net gap</th><th>Human knuckle pitch</th></tr>
-            </thead>
+            <caption>Per hand. Moments exclude the object. Percentages include the 350 g object at 160 mm.</caption>
+            <thead><tr><th>Configuration</th><th>Distal mass</th><th>Level, N&middot;m</th><th>30&deg;, N&middot;m</th><th>Level, % of reference</th><th>30&deg;, % of reference</th></tr></thead>
             <tbody>
-              <tr><td>Index &ndash; Middle</td><td class="num">35.7 mm</td><td class="num">26.0 mm</td><td class="num">9.7 mm</td><td>20&ndash;22 mm (splayed ~14 mm)</td></tr>
-              <tr><td>Middle &ndash; Ring</td><td class="num">35.4 mm</td><td class="num">26.0 mm</td><td class="num">9.4 mm</td><td>19&ndash;21 mm (splayed ~14 mm)</td></tr>
-              <tr><td><b>Ring &ndash; Pinky</b></td><td class="num"><b>28.2 mm</b></td><td class="num">26.0 mm</td><td class="num"><b>2.2 mm</b></td><td>17&ndash;19 mm (near collision)</td></tr>
+              <tr><th>Camera only</th><td>562.5 g</td><td>0.497</td><td>0.452</td><td>14.9%</td><td>14.3%</td></tr>
+              <tr><th>Upright phone</th><td>825.2 g</td><td>0.560</td><td>0.629 N&middot;m</td><td>15.8%</td><td>16.8%</td></tr>
+              <tr><th>Lower phone</th><td>423&ndash;458 g</td><td>0.240&ndash;0.280</td><td>0.30&ndash;0.33</td><td>11.3&ndash;11.8%</td><td>12.1&ndash;12.6%</td></tr>
+              <tr><th>Stereo</th><td>218&ndash;253 g</td><td>0.195&ndash;0.234</td><td>0.19&ndash;0.22</td><td>10.6&ndash;11.2%</td><td>10.5&ndash;11.0%</td></tr>
+              <tr><th>External tracking</th><td>210&ndash;245 g</td><td>0.186&ndash;0.226</td><td>0.18&ndash;0.21</td><td>10.5&ndash;11.1%</td><td>10.4&ndash;10.9%</td></tr>
             </tbody>
           </table>
         </div>
+        <p>Ranges span two material choices. All three proposals add a separate 104.2 g cuff. A second comparison sums \(m_i r_i^2\) using each component&rsquo;s full distance from the wrist. This gives 100.1 kg&middot;cm&sup2; for the upright phone, 33&ndash;38 for the lower phone, 22&ndash;26 for stereo and 21&ndash;26 for external tracking. For rotation about a particular axis, use the perpendicular distance and include each part&rsquo;s own inertia.</p>
 
-        <p>Paired with a single rigid palm width (116.2 mm), three fixed finger lengths (24, 27, 30 mm), bare anodized aluminum and PLA next to sweaty skin, and a non-washable 400 mm strap, multi-shift rotation quickly becomes uncomfortable.</p>
+        <h2 id="redesign">Design around the finger</h2>
+        <p>Measure from the index knuckle centre to the little-finger knuckle centre. In the baseline CAD, the adjacent pitches add to 35.7 + 35.4 + 28.2 = 99.3 mm. The proposed hand model uses 62.0 mm. Compare that span with your own tracing before choosing a size. Neither number defines a population percentile.</p>
+        <p>A hinge above the skin follows a longer path than the joint beneath it. For a circular bend with a 14 mm offset, a 90&deg; turn adds roughly \(14\pi/2 = 22\) mm of arc length. A pair of short links with three rotary hinges (3R) can change its reach as the finger bends.</p>
 
-        
-        <h3>Quantifying comfort: five ergonomic methods <span class="tag sim">biomechanics</span></h3>
-        <p>I used five ergonomic checks to compare the original glove with the proposed design. The calculations use estimated masses and lever arms. They help identify what to test, but only a wear trial can show how the glove feels over eight hours.</p>
-
-        <div class="post-eq">\[ I_{\mathrm{wrist}} = \sum_{i} m_i\, r_i^2, \qquad \%\mathrm{MVC} = \frac{\tau}{\tau_{\mathrm{MVC}}} \times 100\%, \qquad p = \frac{F}{A} \label{eq:ergo} \]</div>
-        <div class="post-eq">\[ \mathrm{SI} = \mathrm{IE} \times \mathrm{DE} \times \mathrm{EM} \times \mathrm{HWP} \times \mathrm{SW} \times \mathrm{DD} \label{eq:si} \]</div>
-
-        <figure>
-          <div class="post-scroll post-card">
-            <svg viewBox="0 0 680 264" role="img" aria-label="Normalized ergonomic load versus physiological safety ceiling for As-is DexUMI and redesigned architecture">
-              <text x="12" y="18" style="fill:var(--text);font-size:12px;font-weight:600">Load as % of physiological / safety limit (lower is better)</text>
-              <!-- Grid & 100% safety line: plot x=204..612, 100% at x=340 -> scale 1.36 px per 1% (0..300% = 408 px) -->
-              <!-- Wait: As-Is contact pressure is 14.6 / 4.3 = 340%! Use 0..360% -> scale 1.02 px per 1%, x=204..572 -->
-              <line x1="204" y1="34" x2="204" y2="210" stroke="var(--muted)" stroke-width="1"/>
-              <line x1="306" y1="34" x2="306" y2="210" stroke="var(--bad)" stroke-width="1.4" stroke-dasharray="4 3"/>
-              <line x1="408" y1="34" x2="408" y2="210" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="510" y1="34" x2="510" y2="210" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="204" y="225" text-anchor="middle" style="font-size:9px">0%</text>
-              <text x="306" y="225" text-anchor="middle" style="fill:var(--bad);font-size:9px;font-weight:600">100% limit</text>
-              <text x="408" y="225" text-anchor="middle" style="font-size:9px">200%</text>
-              <text x="510" y="225" text-anchor="middle" style="font-size:9px">300%</text>
-
-              <!-- Row 1: 3D Wrist Inertia (As-Is + Phone = 100.1 kg*cm^2, As-Is cam = 74.0, Stereo-VIO Redesign = 21.6..26.4) -->
-              <text x="196" y="51" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">3D wrist inertia</text>
-              <rect x="204" y="39" width="102.0" height="10" rx="2" fill="var(--gold)"/>
-              <rect x="204" y="51" width="36.9" height="10" rx="2" fill="var(--good)"/>
-              <text x="311" y="48" style="fill:var(--gold);font-size:8.6px;font-weight:600">74.0 kg&middot;cm&sup2; (100.1 w/ iPhone)</text>
-              <text x="246" y="60" style="fill:var(--good);font-size:8.6px;font-weight:600">21.6&ndash;26.4 (&minus;64% to &minus;78%)</text>
-
-              <!-- Row 2: Rohmert %MVC w/ 350g object (limit = 15% MVC -> As-Is 14.9% cam / 16.8% w/ iPhone; Redesign 10.6-11.2%) -->
-              <text x="196" y="86" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">%MVC w/ 350 g load</text>
-              <rect x="204" y="74" width="114.2" height="10" rx="2" fill="var(--bad)"/>
-              <rect x="204" y="86" width="76.2" height="10" rx="2" fill="var(--good)"/>
-              <text x="323" y="83" style="fill:var(--bad);font-size:8.6px;font-weight:600">14.9% cam &middot; 16.8% w/ iPhone</text>
-              <text x="286" y="95" style="fill:var(--good);font-size:8.6px;font-weight:600">10.6&ndash;11.2% (below 15%)</text>
-
-              <!-- Row 3: Moore-Garg Strain Index (Safe limit = 3.0 -> As-Is 6.75..13.5, Redesign 1.5 = 50%) -->
-              <text x="196" y="121" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Moore&ndash;Garg Strain Index</text>
-              <rect x="204" y="109" width="229.5" height="10" rx="2" fill="var(--bad)"/>
-              <rect x="204" y="121" width="51.0" height="10" rx="2" fill="var(--good)"/>
-              <text x="439" y="118" style="fill:var(--bad);font-size:8.6px;font-weight:600">6.75&ndash;9.0 (13.5 w/ iPhone)</text>
-              <text x="260" y="130" style="fill:var(--good);font-size:8.6px;font-weight:600">1.5 (safe &le;3.0)</text>
-
-              <!-- Row 4: Contact Pressure vs 4.3 kPa capillary occlusion (As-Is 14.6-20.1 kPa, Redesign 0.70-0.73 kPa) -->
-              <text x="196" y="156" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Skin contact pressure</text>
-              <rect x="204" y="144" width="346.3" height="10" rx="2" fill="var(--bad)"/>
-              <rect x="204" y="156" width="17.3" height="10" rx="2" fill="var(--good)"/>
-              <text x="556" y="153" style="fill:var(--bad);font-size:8.6px;font-weight:600">14.6&ndash;20.1 kPa (3.4&ndash;4.7&times;)</text>
-              <text x="227" y="165" style="fill:var(--good);font-size:8.6px;font-weight:600">0.70&ndash;0.73 kPa (0.17&times;)</text>
-
-              <!-- Row 5: Dorsal Thermal vs ISO 13732-1 41 C (plot excess above 25 C: limit=16 C; integrated ISP 43.5=18.5->115.6%; split 32.5=7.5->46.9%) -->
-              <text x="196" y="191" text-anchor="end" style="font-size:10px;fill:var(--text-secondary)">Dorsal temp (vs 41 &deg;C)</text>
-              <rect x="204" y="179" width="117.9" height="10" rx="2" fill="var(--bad)"/>
-              <rect x="204" y="191" width="47.8" height="10" rx="2" fill="var(--good)"/>
-              <text x="327" y="188" style="fill:var(--bad);font-size:8.6px;font-weight:600">43.5 &deg;C (integrated ISP)</text>
-              <text x="257" y="200" style="fill:var(--good);font-size:8.6px;font-weight:600">32.5 &deg;C (split CMOS)</text>
-
-              <!-- Legend -->
-              <rect x="204" y="242" width="10" height="8" rx="1" fill="var(--bad)"/>
-              <text x="219" y="250" style="font-size:9px">As-is / dorsal-ISP baseline (exceeds limit)</text>
-              <rect x="424" y="242" width="10" height="8" rx="1" fill="var(--good)"/>
-              <text x="439" y="250" style="font-size:9px">Redesign (within all shift limits)</text>
-            </svg>
-          </div>
-          <figcaption>Five quantitative human-factors checks comparing the published hardware (and a typical integrated dorsal camera ISP) against the redesigned architecture. Thermal bar plots temperature rise above 25 &deg;C relative to the 41 &deg;C ISO 13732-1 comfort limit.</figcaption>
-        </figure>
-
-        <div class="post-scroll">
-          <table>
-            <thead>
-              <tr><th>Method / standard</th><th>Safety limit</th><th class="num">As-is (cam / +iPhone)</th><th class="num">Stereo-VIO redesign</th><th>Why it feels comfortable</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><b>3D wrist rotational inertia</b></td><td>Lower = faster turns</td><td class="num">74.0 / 100.1 kg&middot;cm&sup2;</td><td class="num"><b>21.6&ndash;26.4 kg&middot;cm&sup2;</b></td><td>64&ndash;78% less wrist flick inertia during rapid pick-and-place</td></tr>
-              <tr><td><b>Rohmert %MVC</b> (5th-pct female, 7 N&middot;m)</td><td>&le;15% static (ISO 11226)</td><td class="num">14.9% / <b>16.8%</b></td><td class="num"><b>10.6&ndash;11.2%</b></td><td>Eliminating the 263 g dorsal iPhone tower keeps load below 15%</td></tr>
-              <tr><td><b>Moore&ndash;Garg Strain Index</b></td><td>&le;3.0 safe (&ge;7.0 haz.)</td><td class="num">6.75&ndash;9.0 / 13.5</td><td class="num"><b>1.5</b></td><td>Lighter effort (IE 3&rarr;1) and natural 62 mm finger posture (HWP 1.5&rarr;1)</td></tr>
-              <tr><td><b>Capillary contact pressure</b></td><td>&le;4.3 kPa (32 mmHg)</td><td class="num">14.6 / 20.1 kPa</td><td class="num"><b>0.70&ndash;0.73 kPa</b></td><td>110 cm&sup2; knit sleeve prevents numbness and strap edge marks</td></tr>
-              <tr><td><b>ISO 13732-1 thermal contact</b></td><td>&le;41 &deg;C continuous</td><td class="num">43.5 &deg;C (ISP)</td><td class="num"><b>32.5 &deg;C</b></td><td>Moving dual stereo UVC ISPs off hand keeps skin cool all shift</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p>Two assumptions make these bounds transparent. Moore&ndash;Garg inputs reflect an eight-hour collection shift (\( \mathrm{DD} = 1.0 \)), ~5 grasp cycles/min (\( \mathrm{EM} = 1.0 \)), fair speed (\( \mathrm{SW} = 1.0 \)), and 30&ndash;50% duty cycle (\( \mathrm{DE} = 1.5\text{–}2.0 \)). Contact pressure sums gravity plus strap preload across 12 cm&sup2; of rigid strap edges versus a 110 cm&sup2; breathable sleeve. In pilot testing, every one of these predictions can be measured directly with surface EMG, a thin pressure mat, and a thermocouple on the dorsal hand.</p>
-
-        <h2>Which parts are likely to wear out first?</h2>
-        <p>Under daily floor use (8 hours/day, roughly 1,500 to 3,000 grasps per hand), consumables and discrete wiring need bench service long before the aluminum links wear out. Most machined parts will survive two to five years, while the parts that flex, stick, or carry small threads fail within weeks.</p>
-
-        <figure>
-          <div class="post-scroll post-card">
-            <svg viewBox="0 0 640 212" role="img" aria-label="Estimated weeks between service interventions for as-is DexUMI versus redesigned architecture">
-              <line x1="158" y1="22" x2="158" y2="164" stroke="var(--border)" stroke-width="1"/>
-              <line x1="362.3" y1="22" x2="362.3" y2="164" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <text x="362.3" y="180" text-anchor="middle" style="fill:var(--accent);font-size:9.5px">1 year (52 wks)</text>
-
-              <text x="150" y="42" text-anchor="end" style="font-size:10.5px;fill:var(--text-secondary)">Fingertip wear / grip</text>
-              <rect x="158" y="29" width="7.9" height="9" rx="1.5" fill="var(--bad)"/>
-              <rect x="158" y="40" width="62.9" height="9" rx="1.5" fill="var(--good)"/>
-              <text x="171" y="37" style="fill:var(--bad);font-size:8.8px">2 wks</text>
-              <text x="226" y="48" style="fill:var(--good);font-size:8.8px">16 wks (snap-in pod)</text>
-
-              <text x="150" y="70" text-anchor="end" style="font-size:10.5px;fill:var(--text-secondary)">Inter-joint wiring</text>
-              <rect x="158" y="57" width="15.7" height="9" rx="1.5" fill="var(--bad)"/>
-              <rect x="158" y="68" width="255.3" height="9" rx="1.5" fill="var(--good)"/>
-              <text x="179" y="65" style="fill:var(--bad);font-size:8.8px">4 wks</text>
-              <text x="419" y="76" style="fill:var(--good);font-size:8.8px">65 wks (1D rigid-flex)</text>
-
-              <text x="150" y="98" text-anchor="end" style="font-size:10.5px;fill:var(--text-secondary)">Knuckle pivot joints</text>
-              <rect x="158" y="85" width="23.6" height="9" rx="1.5" fill="var(--bad)"/>
-              <rect x="158" y="96" width="204.3" height="9" rx="1.5" fill="var(--good)"/>
-              <text x="187" y="93" style="fill:var(--bad);font-size:8.8px">6 wks</text>
-              <text x="368" y="104" style="fill:var(--good);font-size:8.8px">52 wks (dry POM)</text>
-
-              <text x="150" y="126" text-anchor="end" style="font-size:10.5px;fill:var(--text-secondary)">Fastener retention</text>
-              <rect x="158" y="113" width="11.8" height="9" rx="1.5" fill="var(--bad)"/>
-              <rect x="158" y="124" width="408.5" height="9" rx="1.5" fill="var(--good)"/>
-              <text x="175" y="121" style="fill:var(--bad);font-size:8.8px">3 wks</text>
-              <text x="572" y="132" style="fill:var(--good);font-size:8.8px">104 wks</text>
-
-              <text x="150" y="154" text-anchor="end" style="font-size:10.5px;fill:var(--text-secondary)">Structural links</text>
-              <rect x="158" y="141" width="31.4" height="9" rx="1.5" fill="var(--bad)"/>
-              <rect x="158" y="152" width="408.5" height="9" rx="1.5" fill="var(--good)"/>
-              <text x="195" y="149" style="fill:var(--bad);font-size:8.8px">8 wks</text>
-              <text x="572" y="160" style="fill:var(--good);font-size:8.8px">104 wks</text>
-
-              <rect x="158" y="195" width="10" height="7" rx="1" fill="var(--bad)"/>
-              <text x="172" y="202" style="font-size:9px">As-is DexUMI (est.)</text>
-              <rect x="275" y="195" width="10" height="7" rx="1" fill="var(--good)"/>
-              <text x="289" y="202" style="font-size:9px">Redesign target</text>
-            </svg>
-          </div>
-          <figcaption>Estimated maintenance intervals under 40 h/week data collection. <span class="tag sim">estimate</span></figcaption>
-        </figure>
-
-        <p>Looking three to five years out, <b>pure pose capture is commoditizing fast</b>. Markerless multi-camera vision and stretch-fabric gloves will push kinematic-only data collection well below $200 per pair and 80 g per hand. What cameras still cannot measure reliably is <b>occluded normal and shear fingertip force</b> during blind contact tasks (cables, connectors, cloth, tight insertions). Hardware worth building at scale through 2031 treats tactile force sensing as the core product and keeps finger bridges cheap and swappable across robot hands.</p>
-
-        <h2 id="redesign">A lighter glove with replaceable parts</h2>
-        <p>I propose moving power and processing to the forearm to reduce weight and heat on the hand. Soft knit loops hold each finger segment in place. A self-aligning linkage with three rotary joints follows each knuckle as it bends.</p>
-        <p>The fingertip sensors would plug into separate mounts, so a worn sensor could be replaced without rebuilding the glove.</p>
-
-        <h3 id="finger">How it holds the finger without locking the joints <span class="tag hw">kinematics</span></h3>
-        <p>The anatomical joint axes of a human finger sit roughly 8.5 mm below the dorsal skin. Any rigid hinge placed directly on the back of the finger sits about \( h \approx 14\ \mathrm{mm} \) above the bone center, so curling into a fist (85&deg; MCP, 100&deg; PIP, 65&deg; DIP) stretches the dorsal path by</p>
-        <div class="post-eq">\[ \Delta L = h\,(\theta_{\mathrm{MCP}} + \theta_{\mathrm{PIP}} + \theta_{\mathrm{DIP}}) = 20.8 + 24.4 + 15.9 = 61.1\ \mathrm{mm} \label{eq:arc} \]</div>
-        <p>Strapping a fixed-length dorsal hinge straight onto the phalanges locks the finger solid (over-constrained, \( M = 0 \)), while leaving the middle phalanges unstrapped misses the fingertip by 22.9 mm. At the same time, bare human finger gaps at rest are only <b>3.0 mm</b> (Index&ndash;Middle), <b>2.5 mm</b> (Middle&ndash;Ring), and <b>2.0 mm</b> (Ring&ndash;Pinky), so any rigid wall or magnetic encoder placed between fingers forces uncomfortable splay.</p>
-        <p>The solution uses <b>each human phalanx bone as the fourth link</b> of a closed 4-bar loop: slim 12 mm dorsal saddles sit on each phalanx, retained underneath by <b>0.8 mm breathable knit loops</b> (1.6 mm total between adjacent fingers, fitting inside the 2.0 mm bare gap with zero metal or chafing). Across each joint, a compact <b>2-link, 3-hinge (3R) dorsal mini-bridge</b> keeps peak height below 20.5 mm above the skin and satisfies Gr&uuml;bler&rsquo;s mobility equation with zero sliders:</p>
-        <div class="post-eq">\[ M = 3(n - 1) - 2j = 3(4 - 1) - 2(4) = 1, \qquad \theta_{\mathrm{joint}} = -(q_1 + q_2 + q_3) \label{eq:bridge} \]</div>
-        <p>Putting a tiny differential magnetic sensor on all three hinges of each mini-bridge measures the exact anatomical joint angle \( \theta_{\mathrm{joint}} \) regardless of finger thickness or soft-tissue shift. Link dimensions verified across 100% of human range of motion are <b>17 / 24 mm</b> (MCP), <b>21 / 19 mm</b> (PIP), and <b>24 / 13 mm</b> (DIP), maintaining at least 2.5 mm knuckle clearance and zero straight-line singularity.</p>
-
-        <h3>How angles are measured and verified <span class="tag sim">sensing</span></h3>
-        <p><b>Original sensors.</b> Each hand has 15 magnetic encoder boards, three per finger including the thumb. Six-pin cables connect them to the palm board. Each magnet sits on a custom pin, and a 3D-printed jig sets the zero position.</p>
-        <p>With a single reading per joint, the system has no independent way to detect a slipped magnet. Stray magnetic fields near motors or steel tools can also distort the recorded motion.</p>
-        <p><b>Proposed sensors.</b> Each bridge would use three differential magnetic sensors with 0.15&nbsp;mm shielding caps. The target is to limit interference to about ±0.3°. Sampling at 100 to 500&nbsp;Hz would allow two checks.</p>
-        <ul class="plain">
-          <li><b>Joint angle.</b> In the ideal linkage model, the three hinge angles give \( \theta_{\mathrm{joint}} = -(q_1 + q_2 + q_3) \). The simulator lets you test how that estimate changes with up to 3&nbsp;mm of skin movement.</li>
-          <li><b>Fault detection.</b> The linkage has one degree of freedom but three angle readings. The forearm controller can check whether those readings describe a physically possible position. A mismatch could flag a loose magnet or a detached loop before the sample enters the dataset.</li>
-        </ul>
-        <div class="post-eq">\[ r_{\mathrm{loop}}(t) = \Bigl\lvert\, \bigl\lVert c_1 e^{i q_1} + c_2 e^{i(q_1 + q_2)} \bigr\rVert - d_{\mathrm{model}}\!\left(\theta_{\mathrm{joint}}\right) \Bigr\rvert \label{eq:loop} \]</div>
-        <p>A two-second shift-start touch-to-zero (flat table plus one thumb-to-index precision pinch) locks fingertip FK closure below 0.8 mm while cross-checking that the non-magnetic piezo/capacitive tactile dome registers contact right as predicted separation hits zero.</p>
+        <h3 id="finger">Worked example 3. Check the bridge geometry</h3>
+        <p>The simulator uses a 45, 26 and 20 mm finger. From the palm to the tip, MCP, PIP and DIP denote the knuckle, middle joint and end joint. Select <strong>Flat</strong>. At the MCP the anchors are at (&minus;10, 12) and (12, 11.5) mm. Their distance is 22.01 mm, inside the 7 to 41 mm reach of the 17 and 24 mm links.</p>
+        <p>Use the cosine rule to solve for the elbow angle. I select the negative branch to put the elbow above the finger. See Lynch and Park&rsquo;s <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/">planar inverse kinematics example</a> for the two possible solutions.</p>
+        <div class="post-eq">\[ \begin{aligned}
+        \cos q_2 &amp;= \frac{d^2-17^2-24^2}{2(17)(24)}\\
+        q_2 &amp;\approx -117.8^\circ
+        \end{aligned} \]</div>
+        <p>With flexion positive clockwise, the estimated angle is \(\hat\theta=-(q_1+q_2+q_3)\). The simulator constructs the last angle to close this sum. A zero error checks the algebra. Real sensors also see noise, axis misalignment and saddle rotation.</p>
+        <ol class="steps">
+          <li>Select <strong>50&deg; check</strong> with zero shift. The loop residual compares the distance implied by the measured links with the nominal anchor distance at the estimated angle.</li>
+          <li>Inject +12&deg; at the elbow. The estimate falls from 50&deg; to 38&deg;. The residual rises from zero to about 4.13 mm, above the example threshold of 1.5 mm.</li>
+          <li>Turn the fault off and move the shift slider. This changes both anchor heights. A residual can also indicate poor fit. Errors that cancel in the angle sum and preserve the chord can escape detection.</li>
+        </ol>
 
         <figure>
           <div class="sim-box">
             <div class="sim-head">
-              <b>Live 3R Finger Kinematics &amp; Sensor Check</b>
+              <b>Finger motion and MCP error</b>
               <div class="sim-presets">
                 <button type="button" class="sim-btn" data-preset="0,0,0">Flat</button>
-                <button type="button" class="sim-btn" data-preset="45,50,30">Pinch</button>
+                <button type="button" class="sim-btn" data-preset="50,50,30">50&deg; check</button>
                 <button type="button" class="sim-btn" data-preset="68,82,52">Power Grasp</button>
                 <button type="button" class="sim-btn" data-preset="85,100,65">Full Fist</button>
                 <button type="button" class="sim-btn" id="sim-play">Play</button>
@@ -829,53 +494,55 @@
             <canvas id="finger-sim-canvas" aria-label="Interactive kinematics simulator showing human finger phalanges, soft knit loops, 3R dorsal mini-bridges, and sensor fault detection"></canvas>
             <div class="sim-controls">
               <div class="sim-ctrl">
-                <label for="sim-mcp">MCP flexion <span class="val" id="sim-mcp-v">24&deg;</span></label>
+                <label for="sim-mcp">1. MCP flexion <span class="val" id="sim-mcp-v">24&deg;</span></label>
                 <input id="sim-mcp" type="range" min="-15" max="85" step="1" value="24">
               </div>
               <div class="sim-ctrl">
-                <label for="sim-pip">PIP flexion <span class="val" id="sim-pip-v">38&deg;</span></label>
+                <label for="sim-pip">2. PIP flexion <span class="val" id="sim-pip-v">38&deg;</span></label>
                 <input id="sim-pip" type="range" min="0" max="100" step="1" value="38">
               </div>
               <div class="sim-ctrl">
-                <label for="sim-dip">DIP flexion <span class="val" id="sim-dip-v">26&deg;</span></label>
+                <label for="sim-dip">3. DIP flexion <span class="val" id="sim-dip-v">26&deg;</span></label>
                 <input id="sim-dip" type="range" min="0" max="70" step="1" value="26">
               </div>
               <div class="sim-ctrl">
-                <label for="sim-shift">Skin shift / finger size <span class="val" id="sim-shift-v">0.0 mm</span></label>
+                <label for="sim-shift">Anchor shift <span class="val" id="sim-shift-v">0.0 mm</span></label>
                 <input id="sim-shift" type="range" min="-3" max="3" step="0.2" value="0">
               </div>
             </div>
             <div class="sim-toggles">
-              <button type="button" class="sim-btn" id="sim-naive">Overlay naive fixed hinge (breaks)</button>
-              <button type="button" class="sim-btn fault" id="sim-fault">Inject +12&deg; loose-magnet fault</button>
+              <button type="button" class="sim-btn" id="sim-naive" aria-pressed="false">Show fixed hinge</button>
+              <button type="button" class="sim-btn fault" id="sim-fault" aria-pressed="false">Inject +12&deg; at elbow</button>
             </div>
             <div class="sim-telemetry">
-              <div class="sim-tel" id="tel-1enc"><b>0.0&deg;</b>1-encoder (q1) error</div>
-              <div class="sim-tel ok" id="tel-3enc"><b>0.00&deg;</b>3-encoder sum error</div>
-              <div class="sim-tel ok" id="tel-loop"><b>0.0 mm</b>loop check r<sub>loop</sub></div>
-              <div class="sim-tel" id="tel-geom"><b>17.4 mm</b>peak height / clr</div>
+              <div class="sim-tel" id="tel-1enc"></div>
+              <div class="sim-tel" id="tel-3enc"></div>
+              <div class="sim-tel" id="tel-loop"></div>
+              <div class="sim-tel" id="tel-geom"></div>
             </div>
           </div>
           <figcaption class="fig-split">
-            <div class="fig-title"><span>Interactive planar simulation of the 50th-percentile index finger (\( L = 45/26/20\ \mathrm{mm} \))</span></div>
+            <div class="fig-title">Reading the simulator</div>
             <div class="fig-lines">
-              <div><b>Skin shift slider</b><span>1-encoder lookup drifts while \( -(q_1+q_2+q_3) \) stays locked at 0.00&deg;.</span></div>
-              <div><b>Fault toggle</b><span>Injects a +12&deg; magnet slip and trips the real-time loop check \( r_{\mathrm{loop}} \).</span></div>
+              <div><b>Angle errors</b><span>Compare a single hinge lookup calibrated at zero shift with the three-angle sum. Both use the commanded MCP angle as the reference.</span></div>
+              <div><b>Joint distance</b><span>Smallest distance from a sampled skin point at each joint to a link centreline. Link thickness and soft tissue deformation are omitted.</span></div>
             </div>
           </figcaption>
         </figure>
+        <h2>Inspect the design in 3D</h2>
+        <p>Switch between the upright and lower phone in Side view. Then choose Dorsal Top to inspect the stereo bar and cuff. Each view is framed independently. Use the mass table for quantitative comparisons.</p>
 
         <figure id="viewer-3d">
           <div class="sim-box">
             <div class="sim-head">
-              <b>Interactive 3D Wearable Assemblies</b>
+              <b>Wearable CAD views</b>
               <div class="sim-presets" role="group" aria-label="3D model selector">
-                <button type="button" class="sim-btn active" id="v3d-mode-ergo-human" data-model="ergo_human">Optimal (Phone-Free Stereo-VIO)</button>
-                <button type="button" class="sim-btn" id="v3d-mode-ergo-fid" data-model="ergo_fid">Optional (Zero-Cam Fiducial)</button>
-                <button type="button" class="sim-btn" id="v3d-mode-ergo-iphone" data-model="ergo_iphone">With-Phone (DexUMI ARKit)</button>
-                <button type="button" class="sim-btn" id="v3d-mode-asis-human" data-model="asis_human">As-Is + iPhone</button>
-                <button type="button" class="sim-btn" id="v3d-mode-hand" data-model="hand">Hardware + 4 PCBs</button>
-                <button type="button" class="sim-btn" id="v3d-mode-finger" data-model="finger">3R Finger Close-Up</button>
+                <button type="button" class="sim-btn active" id="v3d-mode-ergo-human" data-model="ergo_human">Stereo</button>
+                <button type="button" class="sim-btn" id="v3d-mode-ergo-fid" data-model="ergo_fid">External tracking</button>
+                <button type="button" class="sim-btn" id="v3d-mode-ergo-iphone" data-model="ergo_iphone">Lower phone</button>
+                <button type="button" class="sim-btn" id="v3d-mode-asis-human" data-model="asis_human">Upright phone</button>
+                <button type="button" class="sim-btn" id="v3d-mode-hand" data-model="hand">Hardware only</button>
+                <button type="button" class="sim-btn" id="v3d-mode-finger" data-model="finger">Finger detail</button>
               </div>
             </div>
             <model-viewer
@@ -883,24 +550,26 @@
               class="cad-3d"
               src="assets/gear-dexumi/ergo-human-phone-cam-3d.glb"
               poster="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png"
-              alt="Interactive 3D CAD of the wearable hand exoskeleton across Optimal Phone-Free Stereo-VIO, Optional Zero-Camera Fiducial Cap, and With-Phone iPhone ARKit configurations"
+              alt="Stereo wearable with a dorsal bar and forearm cuff"
+              orientation="0deg -90deg 0deg"
+              scale="0.001 0.001 0.001"
               camera-controls
               interaction-prompt="none"
               touch-action="pan-y"
               shadow-intensity="1.0"
               shadow-softness="0.75"
-              exposure="0.88"
+              exposure="0.64"
               environment-image="neutral"
               camera-orbit="36deg 64deg 108%"
               min-camera-orbit="auto 8deg 35%"
-              max-camera-orbit="auto auto 220%">
+              max-camera-orbit="auto 175deg 220%">
             </model-viewer>
             <div class="viewer3d-bar">
               <div class="sim-toggles" style="margin-top:0">
                 <button type="button" class="sim-btn" data-orbit="36deg 64deg 108%">Isometric</button>
                 <button type="button" class="sim-btn" data-orbit="0deg 8deg 116%">Dorsal Top</button>
-                <button type="button" class="sim-btn" data-orbit="90deg 84deg 110%">Radial Side</button>
-                <button type="button" class="sim-btn" data-orbit="180deg 155deg 112%">Palmar Grasp</button>
+                <button type="button" class="sim-btn" data-orbit="0deg 90deg 110%">Side</button>
+                <button type="button" class="sim-btn" data-orbit="0deg 170deg 112%">Palm</button>
                 <button type="button" class="sim-btn" id="v3d-reset">Reset</button>
                 <button type="button" class="sim-btn" id="v3d-rotate">Auto-rotate</button>
               </div>
@@ -908,260 +577,62 @@
             </div>
           </div>
           <figcaption id="v3d-caption" class="fig-split">
-            <div class="fig-title"><span>Optimal Phone-Free Stereo-VIO on a 50th-percentile right hand</span><span class="tag hw">optimal 3D</span></div>
-            <div class="fig-lines">
-              <div><b>Hardware</b><span>Contoured dorsal shells, 45 coaxial <code>igus</code>/SS304 pivots, forearm + dorsal PCBs, 1D flex.</span></div>
-              <div><b>Tracking</b><span>42.0 mm front-brow global-shutter Stereo-VIO + dual 1 kHz IMUs (100% clear FOV, 0 phones).</span></div>
-              <div><b>Wrist load</b><span>218&ndash;253 g distal &middot; 10.6&ndash;11.2% MVC &middot; switch tabs above to compare modes.</span></div>
-            </div>
+            <strong>Stereo</strong><br>Two cameras sit across the back of the hand. The cuff carries part of the electronics.
           </figcaption>
         </figure>
-
-        <h3>One dorsal datum: Optimal Stereo-VIO, Optional Zero-Camera, and With-Phone ARKit <span class="tag hw">modular SLAM</span></h3>
-        <p>In the published GEAR DexUMI stack, the upright dorsal iPhone 15 Pro (187 g phone plus 75.7 g printed holder, fasteners, and second USB-C cable) is not an operator screen. Its only job is running Apple ARKit 6-DoF visual-inertial SLAM (<code>Record3D</code> over USB), while a separate 53 g ulnar <code>OAK-1-W</code> records wrist policy video.</p>
-        <p>Standing up to \( Z = +158.9\ \mathrm{mm} \), those 315.7 g of cameras and phones push distal hand mass to <b>825.2 g per hand</b> and add $2,350 per pair. Pitching or rolling the wrist by \( \alpha = 30^\circ \) during tabletop manipulation adds an inverted-pendulum overturning moment:</p>
-        <div class="post-eq">\[ \begin{gathered} \tau_{\mathrm{tilt}}(\alpha) = \sum_{i \in \mathrm{distal}} m_i\, g \bigl( r_{x,i}\cos\alpha + \lvert h_{z,i}\rvert\sin\alpha \bigr), \\ \tau_{\mathrm{tilt}}(30^\circ) = 0.629\ \mathrm{N{\cdot}m}\ \text{(as-is)} \quad \text{vs.} \quad 0.297\text{–}0.334\ \mathrm{N{\cdot}m}\ \text{(with-phone)}, \\ 0.186\text{–}0.223\ \mathrm{N{\cdot}m}\ \text{(optimal phone-free Stereo-VIO)} \end{gathered} \label{eq:tilt} \]</div>
-        <p>With a 350 g object in hand (\( 0.549\ \mathrm{N{\cdot}m} \)), the baseline rig hits <b>16.8% MVC</b> for a 5th-percentile female wrist (\( 7.0\ \mathrm{N{\cdot}m} \)), breaching the 15% ISO 11226 continuous endurance ceiling and raising wrist inertia to <b>100.1 kg&middot;cm&sup2;</b> (Strain Index <b>13.5</b>).</p>
-        <p>Why not lay the iPhone flat or strap it to the forearm? Apple ARKit locks its rear camera to the phone&rsquo;s internal IMU inside closed iOS firmware:</p>
-        <ul class="plain">
-          <li><b>Lying flat on the hand:</b> points the camera into the knuckles (0% scene) or ceiling, while a 45&deg; mirror flips optical flow against the IMU axes.</li>
-          <li><b>Standing on the forearm:</b> misses wrist rotation and puts the flexing dorsal hand inside <b>25.4%</b> of the SLAM field of view.</li>
-        </ul>
-        <p>Instead, one 1.6 mm CNC Al 6061-T6 dorsal datum plate provides front-brow M2 optical bores (\( X = -74.5\ \mathrm{mm},\, Y = \pm 21.0\ \mathrm{mm} \)) and rear over-wrist M2 bores (\( X = -42.0\ \mathrm{mm},\, Y = \pm 24.0\ \mathrm{mm} \)). That single plate supports three tracking modes with <b>zero PCB changes</b>:</p>
-        <ul class="mode-list">
-          <li>
-            <div class="mode-head">Optimal: Phone-Free 42.0 mm Global-Shutter Stereo-VIO</div>
-            <div class="mode-meta">218&ndash;253 g distal &middot; 10.6&ndash;11.2% MVC &middot; $90/pair vision BOM &middot; 0 phones</div>
-            <div class="mode-lines">
-              <div>&bull; Two bare global-shutter CMOS sensors bolt onto the front brow (23 mm tall) with &lt;10 &mu;s hardware <code>FSYNC</code> to dual 1 kHz IMUs.</div>
-              <div>&bull; Both UVC bridges sit under the forearm heatsink over a single USB-C cable, keeping dorsal skin below 33 &deg;C.</div>
-              <div>&bull; Ray-casting confirms 100.0% clear SLAM sightlines (475/475 rays) plus 0.25 mm pinch depth at 137 mm range.</div>
-            </div>
-          </li>
-          <li>
-            <div class="mode-head">Optional: Zero-Camera Fiducial &amp; MoCap Cap</div>
-            <div class="mode-meta">210&ndash;245 g distal &middot; 10.5&ndash;11.1% MVC &middot; $12/pair cap &middot; 0 wrist cameras</div>
-            <div class="mode-lines">
-              <div>&bull; Built for humanoid-head or fixed-booth cells that already view the workspace from external cameras.</div>
-              <div>&bull; A 12.3 g passive AprilTag and 4-ball IR cap bolts over the dorsal vent and fuses external 6-DoF pose with the 1 kHz dual IMUs.</div>
-              <div>&bull; Five non-magnetic fingertip pods capture occluded contact forces (also accepts a 1/4&Prime;-20 Vive Tracker shoe).</div>
-            </div>
-          </li>
-          <li>
-            <div class="mode-head">With-Phone: Drop-In NVIDIA <code>DexUMI</code> / <code>Record3D</code> iPhone ARKit</div>
-            <div class="mode-meta">423&ndash;458 g distal &middot; 12.1&ndash;12.6% MVC &middot; 1:1 <code>Record3D</code> compatible</div>
-            <div class="mode-lines">
-              <div>&bull; Low-CG landscape phone clamp sits over the wrist at \( Z_{\mathrm{top}} = 120.1\ \mathrm{mm} \) (39 mm lower than the stock tower).</div>
-              <div>&bull; Shifted +12.0 mm ulnar for +16.4 mm bimanual thumb clearance and 14.9 mm clearance at +60&deg; wrist extension.</div>
-              <div>&bull; Pairs 100.0% clear ARKit/LiDAR rays with a &lt;6 g front-brow UVC wrist camera (<code>/dev/video0</code>).</div>
-            </div>
-          </li>
-        </ul>
+        <h3>Compare the tracking options</h3>
+        <p>The reference images and part geometry come from NVIDIA GEAR under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The following views are new projections of the interactive models. The redesigned mounts and hand shapes are illustrative.</p>
 
         <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png" alt="1:1 three-column 3D wearability and ray-cast SLAM sightline comparison across As-Is GEAR DexUMI with iPhone tower, With-Phone Low-CG iPhone ARKit mode, and Optimal Phone-Free 42 mm Stereo-VIO mode" /></div>
-          <figcaption class="fig-split">
-            <div class="fig-title"><span>1:1 wearability and SLAM sightline check on a 50th-percentile hand</span><span class="tag hw">3D SLAM fit</span></div>
-            <div class="fig-lines">
-              <div><b>Left (As-is + iPhone)</b><span>825 g distal &middot; 16.8% MVC (&gt;15% limit) &middot; 99.3 mm finger splay</span></div>
-              <div><b>Center (With-Phone)</b><span>423&ndash;458 g distal &middot; 12.1&ndash;12.6% MVC &middot; 100% ARKit &middot; 14.9 mm @ +60&deg;</span></div>
-              <div><b>Right (Stereo-VIO)</b><span>218&ndash;253 g distal &middot; 10.6&ndash;11.2% MVC &middot; 42 mm global-shutter &middot; 0 phones</span></div>
-            </div>
-          </figcaption>
+          <button type="button" class="fig-3d" aria-label="Enlarge Upright phone and lower phone"><img src="assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png" loading="lazy" alt="Upright phone and lower phone. Left, the baseline tower. Right, the proposed mount shifts the phone toward the cuff. Check whether the phone touches the cuff as the wrist bends back."></button>
+          <figcaption class="fig-split"><strong>Upright phone and lower phone</strong><br>Left, the baseline tower. Right, the proposed mount shifts the phone toward the cuff. Check whether the phone touches the cuff as the wrist bends back.</figcaption>
         </figure>
 
         <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_universal_mounts_verification.png" alt="Optional Zero-Camera AprilTag and 4-ball IR MoCap fiducial cap mode alongside front-workspace optical, ToF LiDAR, ulnar USB-C, and +16.4 mm bimanual thumb clearance verification of the With-Phone ARKit mode" /></div>
-          <figcaption class="fig-split">
-            <div class="fig-title"><span>Modular dorsal options sharing the same CNC datum plate</span><span class="tag hw">modular options</span></div>
-            <div class="fig-lines">
-              <div><b>Left (Zero-Camera)</b><span>12.3 g AprilTag + 4-ball IR cap over 22&times;30 mm vent (210&ndash;245 g distal, $12/pair)</span></div>
-              <div><b>Right (With-Phone)</b><span>100% clear triple-cam + LiDAR view &middot; ulnar USB-C &middot; +16.4 mm bimanual thumb gap</span></div>
-            </div>
-          </figcaption>
+          <button type="button" class="fig-3d" aria-label="Enlarge External tracking and stereo"><img src="assets/gear-dexumi/fig_3d_universal_mounts_verification.png" loading="lazy" alt="External tracking and stereo. Left, a marker faces an external camera. Right, two blue lenses face the workspace. Test both while one hand passes over the other."></button>
+          <figcaption class="fig-split"><strong>External tracking and stereo</strong><br>Left, a marker faces an external camera. Right, two blue lenses face the workspace. Test both while one hand passes over the other.</figcaption>
         </figure>
 
-        <div class="post-scroll">
-          <table>
-            <thead>
-              <tr><th>Configuration</th><th class="num">Distal mass</th><th class="num">30&deg; torque / inertia</th><th class="num">%MVC</th><th>Vision &amp; host interface</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><b>As-is + iPhone</b></td><td class="num">825 g</td><td class="num">0.63 N&middot;m / 100 kg&middot;cm&sup2;</td><td class="num"><b>16.8%</b></td><td><code>Record3D</code> + 53 g ulnar <code>OAK-1-W</code></td></tr>
-              <tr><td><b>With-Phone (ARKit)</b></td><td class="num"><b>423&ndash;458 g</b></td><td class="num"><b>0.30&ndash;0.33 / 33&ndash;38</b></td><td class="num"><b>12.1&ndash;12.6%</b></td><td>100% ARKit/LiDAR, +60&deg; ext, 1:1 <code>DexUMI</code></td></tr>
-              <tr><td><b>Optimal (Stereo-VIO)</b></td><td class="num"><b>218&ndash;253 g</b></td><td class="num"><b>0.19&ndash;0.22 / 22&ndash;26</b></td><td class="num"><b>10.6&ndash;11.2%</b></td><td>100% SLAM, &lt;10 &mu;s FSYNC, 0 phones ($90/pr)</td></tr>
-              <tr><td><b>Optional (Zero-Cam)</b></td><td class="num"><b>210&ndash;245 g</b></td><td class="num"><b>0.18&ndash;0.21 / 21&ndash;26</b></td><td class="num"><b>10.5&ndash;11.1%</b></td><td>Head/booth cam + AprilTag/IR + 1 kHz IMU ($12/pr)</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h3 id="boards">Check PCB fit before ordering parts</h3>
+        <p>The baseline palm board is listed as DexUMI-P in the GEAR BOM. The proposed stereo configuration uses five board designs. Four copies of the finger flex plus a thumb flex, dorsal hub, forearm board and stereo board make eight physical boards per hand.</p>
 
-        <h3>How Stereo-VIO data collection runs in the field <span class="tag sim">workflow</span></h3>
-        <p>The glove boards run zero SLAM compute on the hand. They only lock hardware shutter timing and stream raw packets over one USB-C cable, separating lightweight shift capture from heavy trajectory solving:</p>
+        <figure>
+          <button type="button" class="fig-3d" aria-label="Enlarge Hardware only"><img src="assets/gear-dexumi/fig_3d_complete_assembly_inspection.png" loading="lazy" alt="Hardware only. The cable between the hand and cuff needs slack for wrist motion. Check its path with the lids closed and both plugs installed."></button>
+          <figcaption class="fig-split"><strong>Hardware only</strong><br>The cable between the hand and cuff needs slack for wrist motion. Check its path with the lids closed and both plugs installed.</figcaption>
+        </figure>
+        <p><strong>Worked example 4. Check a centred board.</strong> For an illustrative 50 by 30 mm outline in a 54 by 34 mm tray, each side has (54 &minus; 50) / 2 = 2 mm nominal clearance. With a 0.4 mm placement offset and 0.3 mm inward wall error, one side has 1.3 mm left. These last two values are example tolerances. Repeat the check in height with the tallest component, solder, standoffs and lid.</p>
+        <p>In KiCad, inspect the board outline and connector orientation, then run electrical rules on the schematic and design rules on the refilled layout with schematic parity enabled. The five proposed designs passed these checks locally. The footprints lack attached 3D component models, so the bare outline cannot establish plug access or lid clearance.</p>
+
+        <figure>
+          <button type="button" class="fig-3d" aria-label="Enlarge Upright phone and stereo"><img src="assets/gear-dexumi/fig_3d_side_by_side_iso.png" loading="lazy" alt="Upright phone and stereo. Left, the green reference linkage and upright phone. Right, the stereo bar and cuff. Compare where the mass sits relative to the wrist."></button>
+          <figcaption class="fig-split"><strong>Upright phone and stereo</strong><br>Left, the green reference linkage and upright phone. Right, the stereo bar and cuff. Compare where the mass sits relative to the wrist.</figcaption>
+        </figure>
+        <h3>Check what the cameras can measure</h3>
+        <p>Connector spacing alone cannot give you the distance between optical centres. Measure the actual baseline after assembly. For rectified cameras, depth is \(Z=fB/d\). With a hypothetical focal length of 400 pixels, a 42 mm baseline and 56 pixels of disparity, depth is 300 mm. A one-pixel error changes the result by about 5.4 mm. Doubling the distance roughly quadruples this sensitivity.</p>
+        <p>Follow the <a href="https://docs.openvins.com/gs-calibration.html">OpenVINS calibration guide</a> to estimate camera intrinsics, relative poses and timing. Record a flashing target with both cameras, compare exposure times and check drift through a full recording. A shared trigger alone cannot establish synchronisation accuracy.</p>
+
+        <figure>
+          <button type="button" class="fig-3d" aria-label="Enlarge Stereo from above"><img src="assets/gear-dexumi/fig_3d_top_side_ergo.png" loading="lazy" alt="Stereo from above. The dorsal opening is between the fingers and the cuff. Check where the strap and cable cross the wrist before adding the cover."></button>
+          <figcaption class="fig-split"><strong>Stereo from above</strong><br>The dorsal opening is between the fingers and the cuff. Check where the strap and cable cross the wrist before adding the cover.</figcaption>
+        </figure>
+
+        <figure>
+          <button type="button" class="fig-3d" aria-label="Enlarge Finger detail"><img src="assets/gear-dexumi/fig_3d_finger_closeup.png" loading="lazy" alt="Finger detail. The saddles sit above the finger. The bands wrap underneath. Flex the joint slowly and look for pinch points at each band edge."></button>
+          <figcaption class="fig-split"><strong>Finger detail</strong><br>The saddles sit above the finger. The bands wrap underneath. Flex the joint slowly and look for pinch points at each band edge.</figcaption>
+        </figure>
+        <h3>Separate parts cost from assembly cost</h3>
+        <p>At a hypothetical run of 100 pairs, summing quantity times unit price gives $781.92 in parts per pair. My $920 assembled estimate leaves $138.08 for labour, inspection, rework and other costs. At an illustrative $40 per hour, two hours of labour would leave $58.08 for everything else. Replace these assumptions with quotes and timed pilot builds.</p>
+
+        <h2 id="next">Test the redesign on a repeatable task</h2>
+        <p>I checked the recording and reconstruction pipeline with synthetic observations and known initial motion. For a hardware test, record an independent reference trajectory and report root mean square position error separately for real-time estimates and offline refinement. Keep calibration trials out of the evaluation set.</p>
         <ol class="steps">
-          <li><b>Stream raw to a pocket logger during the shift.</b> The forearm MCU triggers both global-shutter cameras (60 Hz) in lockstep with the dual 1 kHz IMUs and 500 Hz joint and tactile data, writing raw episodes (~18.5 MB/s) to a pocket Jetson or mini-logger in low-power storage mode (&lt;5 W, zero GPU heat, all-day battery).</li>
-          <li><b>Process Stereo-VIO offline in batch.</b> Between shifts, the docked pocket Jetson or a training server runs non-causal stereo visual-inertial bundle adjustment and forward-kinematics hand-to-robot inpainting to produce drift-free 6-DoF trajectories and robot-ready training episodes.</li>
-          <li><b>Run live 60 Hz SLAM only when teleoperating.</b> Plugged into a robot cell workstation, the same USB-C stream runs live GPU <code>cuVSLAM</code> (&lt;12 ms latency) for real-time teleoperation and human-in-the-loop corrections.</li>
+          <li><b>Build a reference fixture.</b> Use the same plug, socket, payload and starting pose. Record the empty and loaded wrist moments with the fixture tared. Compare each reading with the model.</li>
+          <li><b>Verify the signals.</b> Move a joint through known angles in both directions. Compare against an independent angle gauge. Apply known loads to each fingertip and record zero drift and cross-axis response.</li>
+          <li><b>Run paired trials.</b> Alternate the baseline and redesign. Keep failed attempts. Log insertion time, missed contacts, tracking gaps, peak temperature and strap pressure. Compare each operator with their own baseline.</li>
+          <li><b>Report uncertainty.</b> Publish the number of people and repetitions separately, together with the spread of paired differences. Check for tracking failures during occlusion before drawing conclusions about the weight reduction.</li>
         </ol>
-
-        <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_complete_assembly_inspection.png" alt="Complete unified 35-SKU 3D assembly and exploded-lid view exposing the populated 4-layer forearm mainboard PCB, U-frame dorsal hub PCB around the 22x30 mm skin vent, and 1D flex ribbons" /></div>
-          <figcaption class="fig-split">
-            <div class="fig-title"><span>Unified 35-SKU mechanical and PCB assembly (44 watertight STLs, 45 coaxial pivots)</span><span class="tag hw">ECAD-MCAD</span></div>
-            <div class="fig-lines">
-              <div><b>Left (Closed)</b><span>Sealed dorsal shells, 42.0 mm Stereo-VIO brow bar, 1D flex fairings, forearm heatsink cuff</span></div>
-              <div><b>Right (Lids open)</b><span>56&times;34 mm forearm board (<code>RP2350A</code>, USB2 hub, dual UVC, 2nd IMU) + U-frame dorsal hub</span></div>
-            </div>
-          </figcaption>
-        </figure>
-
-        <figure>
-          <div class="post-scroll post-card">
-            <svg viewBox="0 0 640 128" role="img" aria-label="Split wearable architecture from forearm cuff sleeve to dorsal hub, 3R dorsal mini-bridges, and nail-bed tactile pods">
-              <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
-              <rect x="8" y="20" width="132" height="72" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1.3"/>
-              <rect x="166" y="20" width="144" height="72" rx="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
-              <rect x="336" y="20" width="144" height="72" rx="6" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.4"/>
-              <rect x="506" y="20" width="126" height="72" rx="6" fill="var(--bg)" stroke="var(--good)" stroke-width="1.5"/>
-              <g text-anchor="middle">
-                <text x="74" y="42" style="fill:var(--text);font-size:10.8px;font-weight:600">Forearm sleeve</text>
-                <text x="74" y="58" style="font-size:9px">Main PCB, dual UVC ISP,</text>
-                <text x="74" y="72" style="font-size:9px">2nd 1 kHz IMU &amp; USB-C</text>
-                <text x="74" y="85" style="fill:var(--good);font-size:8.4px;font-weight:600">Heat off hand (&lt;33 &deg;C)</text>
-
-                <text x="238" y="42" style="fill:var(--text);font-size:10.8px;font-weight:600">Dorsal Stereo-VIO</text>
-                <text x="238" y="58" style="font-size:9px">42 mm GS stereo + IMU</text>
-                <text x="238" y="72" style="font-size:9px">Cardan thumb CMC</text>
-                <text x="238" y="85" style="fill:var(--accent);font-size:8.4px;font-weight:600">Phone-free 6-DoF SLAM</text>
-
-                <text x="408" y="42" style="fill:var(--text);font-size:10.8px;font-weight:600">3R mini-bridges</text>
-                <text x="408" y="58" style="font-size:9px">12 mm saddles, dry POM</text>
-                <text x="408" y="72" style="font-size:9px">0.8 mm soft knit loops</text>
-                <text x="408" y="85" style="fill:var(--gold);font-size:8.4px;font-weight:600">Exact M = 1, q1+q2+q3</text>
-
-                <text x="569" y="42" style="fill:var(--text);font-size:10.8px;font-weight:600">Fingertip pod</text>
-                <text x="569" y="58" style="font-size:9px">Nail-bed blind-mate</text>
-                <text x="569" y="72" style="font-size:9px">&le;2.8 mm piezo/cap dome</text>
-                <text x="569" y="85" style="fill:var(--good);font-size:8.4px;font-weight:600">Zero mag crosstalk</text>
-
-                <text x="153" y="46" style="font-size:7.6px">coax</text>
-                <text x="323" y="46" style="font-size:7.6px">1D</text>
-                <text x="493" y="46" style="font-size:7.6px">10 s</text>
-              </g>
-              <line x1="140" y1="56" x2="164" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
-              <line x1="310" y1="56" x2="334" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
-              <line x1="480" y1="56" x2="504" y2="56" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arw)"/>
-              <text x="320" y="114" text-anchor="middle" style="font-size:9.2px">Integrated S/M/L/XL washable knit cuff sleeve unifies liner, phalanx loops, and forearm latch (~22 s donning)</text>
-            </svg>
-          </div>
-          <figcaption>Split wearable architecture: electronics heat stays on the forearm, only pure 1D bending crosses each mini-bridge, and tactile pods swap from the fingernail side without thickening the palm pad.</figcaption>
-        </figure>
-
-        <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_side_by_side_iso.png" alt="3D isometric side-by-side comparison of As-Is GEAR DexUMI versus redesigned architecture at identical scale" /></div>
-          <figcaption class="fig-split">
-            <div class="fig-title"><span>1:1 isometric hardware comparison (click any figure to zoom)</span><span class="tag hw">3D CAD</span></div>
-            <div class="fig-lines">
-              <div><b>Left (Baseline)</b><span>Published NVIDIA GEAR DexUMI GLB assembly (562.5 g before adding iPhone tower)</span></div>
-              <div><b>Right (Redesign)</b><span>Parametric 3R mini-bridge Build123d assembly with forearm electronics offload</span></div>
-            </div>
-          </figcaption>
-        </figure>
-
-        <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_top_side_ergo.png" alt="Top dorsal and radial side orthographic 3D comparison showing soft finger loops, 3R arches, and forearm mass offload" /></div>
-          <figcaption class="fig-split">
-            <div class="fig-title"><span>Orthographic dorsal and radial profiles at identical mm/px scale</span></div>
-            <div class="fig-lines">
-              <div><b>Dorsal view</b><span>12 mm saddles + 0.8 mm soft loops remove metal between fingers (62.0 vs 99.3 mm span)</span></div>
-              <div><b>Radial view</b><span>Low-profile 3R arches clear the knuckles while camera UVC heat moves to the forearm</span></div>
-            </div>
-          </figcaption>
-        </figure>
-
-        <figure>
-          <div class="fig-3d"><img src="assets/gear-dexumi/fig_3d_finger_closeup.png" alt="1:1 close-up comparison of NVIDIA DU-02-05R and DU-03-10R STEP solids versus per-joint 3R mini-bridges mounted on a 50th-percentile finger phantom" /></div>
-          <figcaption class="fig-split">
-            <div class="fig-title"><span>1:1 single-finger comparison on a 50th-percentile finger phantom</span></div>
-            <div class="fig-lines">
-              <div><b>Left (Baseline)</b><span>Actual NVIDIA <code>DU-02-05R</code> (26 mm clevis) and <code>DU-03-10R</code> STEP solids</span></div>
-              <div><b>Right (Redesign)</b><span>Three 0.8 mm soft phalanx loops and compact 3R mini-bridges over MCP, PIP, and DIP</span></div>
-            </div>
-          </figcaption>
-        </figure>
-
-        <h3>For eight-hour ergonomics</h3>
-        <ul class="plain">
-          <li><b>Modular CNC dorsal datum:</b> Switches between phone-free Stereo-VIO (218&ndash;253 g), zero-camera fiducial tracking (210&ndash;245 g), and drop-in iPhone <code>Record3D</code> (423&ndash;458 g) while keeping skin below 33 &deg;C.</li>
-          <li><b>Zero metal between fingers:</b> 12 mm dorsal saddles and 0.8 mm knit loops fit inside the 2.0 mm Ring&ndash;Pinky gap with &ge;2.35 mm knuckle clearance to full fist.</li>
-          <li><b>Cardan-compliant thumb CMC:</b> Two-axis gimbal replaces the rigid three-hinge thumb chain to prevent web-space pinching during 40&deg; opposition.</li>
-          <li><b>Non-magnetic 2.8 mm fingertip dome:</b> Four-quadrant piezo/capacitive sensing avoids magnetic cross-talk and keeps palmar thickness under 3.0 mm.</li>
-          <li><b>22-second sleeve and slip-free angles:</b> Washable S/M/L/XL knit cuffs speed up shift changes, while summing three shielded encoders per bridge cancels skin slip (&plusmn;0.3&deg;).</li>
-        </ul>
-
-        <h3>For economical moderate-scale manufacturing</h3>
-        <ul class="plain">
-          <li><b>Two 1D flex SKUs total:</b> Mounting abduction sensors on the dorsal hub lets one symmetric strip serve all eight fingers plus one dedicated thumb strip.</li>
-          <li><b>MJF PA12-CF to bridge molds:</b> Replaces 5-axis billet scrap and anodize-vs-H7 conflicts at 50&ndash;250 pairs. Above 300 pairs, links move to aluminum bridge molds.</li>
-          <li><b>Dry POM bushings and COTS pins:</b> Eliminates 164 Swiss-turned micro-pins, 172 greased shims, and Loctite 609, cutting assembly to 1.25 h/pair at 100 pairs.</li>
-          <li><b>10-second nail-bed pod swap:</b> Dorsal spring-pin pogo dock turns the fingertip sensor into a $12&ndash;$18 consumable without disturbing the encoders.</li>
-          <li><b>Multi-source tactile pods and M2 inserts:</b> Removes manual screwdriver rework on factory sensors and replaces all 68 fragile M1.2 slotted screws.</li>
-        </ul>
-
-        <div class="post-note">
-          <b>Three items needing bench testing before hard tooling:</b> <span class="tag open">bench test</span>
-          <div class="fig-lines" style="margin-top:0.45em">
-            <div><b>1. Tactile drift</b><span>Piezo/capacitive dome hysteresis over 10k load cycles across 25&ndash;85% RH</span></div>
-            <div><b>2. Wrist coax flex</b><span>Micro-coax umbilical endurance across 1M+ cycles (&plusmn;70&deg; at 2 Hz w/ CRC checks)</span></div>
-            <div><b>3. Sleeve wash wear</b><span>Phalanx loop retention after 50+ industrial wash cycles on S/M/L/XL sleeves</span></div>
-          </div>
-        </div>
-
-        <div class="post-scroll">
-          <table>
-            <thead>
-              <tr><th>Metric</th><th class="num">As-is (cam / +iPhone)</th><th class="num">Stereo-VIO redesign</th><th>Change</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Smartphones / cameras on hand</td><td class="num">2 iPhones + 2 OAK-1-W</td><td class="num"><b>0 phones</b> (Stereo or Zero-Cam)</td><td>Optional drop-in iPhone <code>Record3D</code> mount</td></tr>
-              <tr><td>On-hand vision + SLAM sensor mass</td><td class="num">53.0 / <b>315.7 g</b></td><td class="num"><b>20.5 g</b> (<b>12.3 g</b> Zero-Cam)</td><td>&minus;93.5% Stereo-VIO &middot; &minus;96.1% Zero-Cam cap</td></tr>
-              <tr><td>Distal hand-worn mass</td><td class="num">562.5 / 825.2 g</td><td class="num"><b>218&ndash;253 g</b> (210&ndash;245 Opt.)</td><td>423&ndash;458 g w/ iPhone (+104.2 g forearm cuff)</td></tr>
-              <tr><td>Wrist torque (horiz / 30&deg; tilt)</td><td class="num">0.497 / 0.629 N&middot;m</td><td class="num"><b>0.195&ndash;0.234 N&middot;m</b></td><td>&minus;53% to &minus;70% (0.297&ndash;0.334 w/ low-CG iPhone @ 30&deg;)</td></tr>
-              <tr><td>3D wrist rotational inertia</td><td class="num">74.0 / 100.1 kg&middot;cm&sup2;</td><td class="num"><b>21.6&ndash;26.4 kg&middot;cm&sup2;</b></td><td>&minus;62% w/ low-CG iPhone &middot; &minus;78% Stereo-VIO</td></tr>
-              <tr><td>5th-pct female %MVC (w/ 350 g)</td><td class="num">14.9% / <b>16.8%</b></td><td class="num"><b>10.6&ndash;11.2%</b> (12.1&ndash;12.6% phone)</td><td>Every configuration stays below 15% ISO 11226 limit</td></tr>
-              <tr><td>Forward / upper SLAM FOV clear</td><td class="num">ARKit (159 mm tower)</td><td class="num"><b>100.0%</b> (ARKit, LiDAR &amp; Stereo)</td><td>14.9 mm clr @ +60&deg; wrist ext &middot; +16.4 mm bimanual gap</td></tr>
-              <tr><td>Camera ulnar roll bias</td><td class="num">0.035 N&middot;m</td><td class="num"><b>0.002 N&middot;m</b></td><td>&minus;94%</td></tr>
-              <tr><td>Four-finger MCP span &amp; gap</td><td class="num">99.3 mm (26 mm clevis)</td><td class="num"><b>62.0 mm (0.8 mm loops)</b></td><td>Zero metal between fingers</td></tr>
-              <tr><td>Knuckle clearance (0&deg; to full fist)</td><td class="num">Fixed rigid clevis</td><td class="num"><b>&ge;2.35 mm (45/45 coaxial)</b></td><td>0.000 mm pin alignment error</td></tr>
-              <tr><td>Palmar fingertip thickness</td><td class="num">~17.5 mm</td><td class="num"><b>2.8 mm</b></td><td>&minus;84%</td></tr>
-              <tr><td>Dorsal skin temperature</td><td class="num">~37&ndash;43.5 &deg;C</td><td class="num"><b>&lt;33 &deg;C</b></td><td>Dual UVC on forearm + 22&times;30 mm vent</td></tr>
-              <tr><td>Donning / doffing time</td><td class="num">~90 s</td><td class="num"><b>~22 s</b></td><td>Integrated washable sleeve</td></tr>
-              <tr><td>Custom CNC / flex SKUs</td><td class="num">42 CNC &middot; 40 wires</td><td class="num"><b>3 CNC &middot; 29 MJF &middot; 2 flex</b></td><td>44 watertight fab STLs across all options</td></tr>
-              <tr><td>Fingertip pod swap</td><td class="num">~15 min</td><td class="num"><b>~10 s</b></td><td>$12&ndash;$18 nail-bed pogo pod</td></tr>
-              <tr><td>Touch labor (100 / 500 pairs)</td><td class="num">11.0 / 9.5 h</td><td class="num"><b>1.25 / 0.9 h</b></td><td>&minus;89% / &minus;91%</td></tr>
-              <tr><td><b>Unit COGS (100 pairs, excl. phones)</b></td><td class="num"><b>$3,315</b> (+$2k phones)</td><td class="num"><b>$920</b> ($0 phones)</td><td><b>&minus;72%</b> (&minus;83% vs phone-equipped rig)</td></tr>
-              <tr><td><b>Unit COGS (500 pairs, excl. phones)</b></td><td class="num"><b>$2,430</b> (+$2k phones)</td><td class="num"><b>$638</b> ($0 phones)</td><td><b>&minus;74%</b> (&minus;86% vs phone-equipped rig)</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="next">How I would test the redesign</h2>
-        <p>Before ordering tooling, I’d test the fingertip sensors, cable durability and knit sleeve in parallel. The proposed schedule runs for 14 weeks.</p>
-        <ol class="steps">
-          <li><b>Weeks 1&ndash;2, vendor quotes.</b> Source two non-magnetic four-quadrant piezo/capacitive tactile flex suppliers, differential magnetic encoder ICs with Mu-metal rings, and a synchronized dual bare-CMOS global-shutter coax camera kit (42 mm stereo heads plus forearm UVC bridges).</li>
-          <li><b>Weeks 2&ndash;4, single-finger CAD.</b> Model one parametric &le;14 mm dorsal spine with clip-in dry POM bushings, Cardan thumb CMC mock-up, nail-bed blind-mate pogo dock, and &le;3.0 mm keyed dome. Test 2-second touch-to-zero FK closure (&lt;0.8 mm target).</li>
-          <li><b>Weeks 5&ndash;8, five-pair shift pilot.</b> Measure eight-hour fatigue, dorsal skin temperature (&lt;33 &deg;C), sleeve donning (&lt;25 s), humidity drift across 10k load cycles, micro-coax flex life to 1.2M cycles, and 60-cycle industrial wash wear.</li>
-          <li><b>Weeks 9&ndash;14, scale transfer.</b> Freeze MJF PA12-CF (50&ndash;250 pairs) or aluminum bridge-mold (300+ pairs) drawings, build one automated pogo-pin flash and calibration fixture, and verify &gt;96% first-pass yield.</li>
-        </ol>
-
-        <h2>Takeaways</h2>
-        <ol class="steps">
-          <li><b>Billet waste tells only half the story.</b> A 9.2 : 1 buy-to-fly ratio inflates CNC quotes, yet anodize masking, Swiss-turned micro-pins, and manual sensor rework dominate yield risk.</li>
-          <li><b>Use one mounting plate for three tracking setups.</b> The projected weights per hand are 218&ndash;253 g for stereo cameras, 210&ndash;245 g for external marker tracking and 423&ndash;458 g for an iPhone running <code>Record3D</code>.</li>
-          <li><b>Make worn sensors easy to replace.</b> The proposed connector sits above the fingernail. The target is a ten-second swap for a $12&ndash;$18 sensor.</li>
-          <li><b>Verify the cost estimate.</b> At 100 pairs, the model puts the cost near $920 per pair. Supplier quotes and a pilot build are still needed.</li>
-        </ol>
+        <p>The most useful first measurement is the loaded moment with the same object at the same reach. If the redesign saves less than predicted, recheck cable tension and the balance point before changing the linkage.</p>
       </div>
-
       <aside class="article-end">
         <a href="pin-jig-pick.html">Read next · How our humanoid carries a 6 kg battery jig without a trained policy →</a>
         <details class="coffee">
@@ -1175,14 +646,15 @@
           <span role="status"></span>
         </details>
       </aside>
-
       <div class="post-footer">
         Source CAD, drawings, BOM, and assembly guide: <a href="https://research.nvidia.com/labs/gear/hardware-prototypes/GEAR_DexUMI/index.html" target="_blank" rel="noopener">NVIDIA GEAR DexUMI</a>.
       </div>
     </div>
-
-    <div id="lightbox" role="dialog" aria-modal="true"><img id="lb-img" src="" alt="Expanded CAD view" /></div>
-
+    <dialog id="lightbox" aria-label="Enlarged CAD view">
+      <img id="lb-img" alt="">
+      <div id="lb-caption"></div>
+      <button type="button" class="sim-btn">Close</button>
+    </dialog>
     <script>
       var themeToggle = document.getElementById('theme-toggle');
       function update_theme_icon() {
@@ -1198,7 +670,26 @@
       });
       update_theme_icon();
 
-      // ---- Live Interactive 3R Finger Kinematics & Sensor Simulator ----
+      (function() {
+        const mass = document.getElementById('payload');
+        const reach = document.getElementById('reach');
+        const chart = document.getElementById('moments');
+        const builds = [['Camera only', .497], ['Upright phone', .560], ['Stereo', .234]];
+        function update() {
+          document.getElementById('payload-val').value = mass.value + ' g';
+          document.getElementById('reach-val').value = reach.value + ' mm';
+          const object = mass.value * reach.value * 9.81 / 1e6;
+          chart.innerHTML = builds.map(([label, glove]) => {
+            const total = glove + object;
+            return '<div class="reading">' + label + '<b>' + total.toFixed(3) +
+              ' N&middot;m</b></div><div class="meter" aria-hidden="true"><div style="width:' +
+              (100 * total / 2.4) + '%"></div></div>';
+          }).join('');
+        }
+        [mass, reach].forEach(input => input.addEventListener('input', update));
+        update();
+      })();
+
       (function() {
         var canvas = document.getElementById('finger-sim-canvas');
         if (!canvas || !canvas.getContext) return;
@@ -1218,14 +709,12 @@
         var t3 = document.getElementById('tel-3enc');
         var tL = document.getElementById('tel-loop');
         var tG = document.getElementById('tel-geom');
-
         var L1 = 45, L2 = 26, L3 = 20, RF = 8.5;
         var BRIDGES = {
           mcp: { dp: 10, hp: 12.0, dd: 12, hd: 11.5, c1: 17, c2: 24 },
           pip: { dp: 10, hp: 11.5, dd: 10, hd: 11.0, c1: 21, c2: 19 },
           dip: { dp:  8, hp: 10.5, dd:  8, hd: 10.5, c1: 24, c2: 13 }
         };
-
         function deg(r) { return r * 180 / Math.PI; }
         function rad(d) { return d * Math.PI / 180; }
         function cssVar(name) {
@@ -1234,7 +723,7 @@
         function solve2r(x1, z1, x3, z3, c1, c2) {
           var dx = x3 - x1, dz = z3 - z1;
           var d = Math.hypot(dx, dz);
-          var dc = Math.max(Math.abs(c1 - c2) + 0.4, Math.min(c1 + c2 - 0.4, d));
+          var dc = d;
           var cq = Math.max(-1, Math.min(1, (dc * dc - c1 * c1 - c2 * c2) / (2 * c1 * c2)));
           var q2 = -Math.acos(cq);
           var q1 = Math.atan2(dz, dx) - Math.atan2(c2 * Math.sin(q2), c1 + c2 * Math.cos(q2));
@@ -1249,7 +738,6 @@
           var u = l2 > 1e-6 ? Math.max(0, Math.min(1, ((px - ax) * vx + (pz - az) * vz) / l2)) : 0;
           return Math.hypot(px - (ax + u * vx), pz - (az + u * vz));
         }
-
         // Precompute nominal MCP calibration table (ds = 0)
         var mcpCal = [];
         for (var a = -15; a <= 85; a += 0.5) {
@@ -1268,33 +756,28 @@
           return best.thDeg;
         }
         function modelChord(thDeg) {
-          var th = rad(Math.max(-15, Math.min(95, thDeg)));
+          var th = rad(thDeg);
           var p1 = bpt({ x: 0, z: 0 }, 0, -BRIDGES.mcp.dp, BRIDGES.mcp.hp);
           var p3 = bpt({ x: 0, z: 0 }, th,  BRIDGES.mcp.dd, BRIDGES.mcp.hd);
           return Math.hypot(p3.x - p1.x, p3.z - p1.z);
         }
-
         var showNaive = false, injectFault = false, playing = false, phase = 0, rafId = 0;
-
         function draw() {
           var dpr = Math.min(window.devicePixelRatio || 1, 2);
           var rect = canvas.getBoundingClientRect();
-          var cw = Math.max(300, rect.width || 620);
+          var cw = rect.width || 620;
           var ch = Math.max(240, rect.height || 320);
           if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
             canvas.width = Math.round(cw * dpr);
             canvas.height = Math.round(ch * dpr);
           }
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
           var cBg = cssVar('--bg'), cSurf = cssVar('--surface'), cText = cssVar('--text');
           var cMuted = cssVar('--muted'), cBorder = cssVar('--border');
           var cAccent = cssVar('--accent'), cGold = cssVar('--gold'), cGood = cssVar('--good'), cBad = cssVar('--bad');
           var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-
           ctx.fillStyle = cBg;
           ctx.fillRect(0, 0, cw, ch);
-
           // Faint grid
           ctx.strokeStyle = cBorder;
           ctx.globalAlpha = 0.35;
@@ -1302,7 +785,6 @@
           for (var gx = 0; gx < cw; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ch); ctx.stroke(); }
           for (var gy = 0; gy < ch; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(cw, gy); ctx.stroke(); }
           ctx.globalAlpha = 1;
-
           var th1d = parseFloat(sMcp.value);
           var th2d = parseFloat(sPip.value);
           var th3d = parseFloat(sDip.value);
@@ -1311,21 +793,17 @@
           vPip.textContent = th2d.toFixed(0) + '\u00b0';
           vDip.textContent = th3d.toFixed(0) + '\u00b0';
           vShf.textContent = (ds >= 0 ? '+' : '') + ds.toFixed(1) + ' mm';
-
           var t1r = rad(th1d), t2r = rad(th2d), t3r = rad(th3d);
           var a1 = t1r, a2 = t1r + t2r, a3 = t1r + t2r + t3r;
-
           // Bone joints in mm (MCP at 0,0; +x distal, +z dorsal)
           var jM = { x: 0, z: 0 };
           var jP = { x: L1 * Math.cos(a1), z: -L1 * Math.sin(a1) };
           var jD = { x: jP.x + L2 * Math.cos(a2), z: jP.z - L2 * Math.sin(a2) };
           var jT = { x: jD.x + L3 * Math.cos(a3), z: jD.z - L3 * Math.sin(a3) };
-
-          var scale = Math.min(cw / 148, ch / 138);
-          var ox = cw * 0.28, oy = ch * 0.29;
+          var scale = Math.min((cw - 20) / 152, (ch - 62) / 158);
+          var ox = cw / 2 - 31 * scale, oy = ch / 2 - 21 * scale;
           function tx(x) { return ox + x * scale; }
           function ty(z) { return oy - z * scale; }
-
           // 1. Human finger soft-tissue envelope (radius RF + ds*0.45 for visual size change)
           var rf = RF + Math.max(-2.0, Math.min(2.5, ds * 0.4));
           function drawPhalanx(pA, pB, r) {
@@ -1341,7 +819,6 @@
           drawPhalanx(jM, jP, rf);
           drawPhalanx(jP, jD, rf * 0.94);
           drawPhalanx(jD, jT, rf * 0.88);
-
           // Bone centerlines
           ctx.strokeStyle = cMuted;
           ctx.lineWidth = 1.6;
@@ -1351,7 +828,6 @@
           ctx.lineTo(tx(jP.x), ty(jP.z)); ctx.lineTo(tx(jD.x), ty(jD.z)); ctx.lineTo(tx(jT.x), ty(jT.z));
           ctx.stroke();
           ctx.setLineDash([]);
-
           // 2. Soft 0.8 mm knit loops wrapping each phalanx
           function drawLoop(pO, ang, sAlong, r) {
             var top = bpt(pO, ang, sAlong, r + 0.5);
@@ -1365,13 +841,11 @@
           drawLoop(jM, a1, L1 * 0.5, rf);
           drawLoop(jP, a2, L2 * 0.5, rf * 0.94);
           drawLoop(jD, a3, L3 * 0.36, rf * 0.88);
-
           // Tactile 2.8 mm teal dome under fingertip
           var dmA = bpt(jD, a3, L3 * 0.42, -rf * 0.88 - 1.2);
           var dmB = bpt(jD, a3, L3 * 0.95, -rf * 0.88 - 1.2);
           ctx.strokeStyle = cGood; ctx.lineWidth = Math.max(5, 2.8 * scale); ctx.lineCap = 'round';
           ctx.beginPath(); ctx.moveTo(tx(dmA.x), ty(dmA.z)); ctx.lineTo(tx(dmB.x), ty(dmB.z)); ctx.stroke();
-
           // 3. Dorsal hub saddle + phalanx saddles
           function drawBar(pA, pB, col, lw) {
             ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
@@ -1381,17 +855,15 @@
           drawBar(bpt(jM, a1, 12, BRIDGES.mcp.hp - 0.5 + ds), bpt(jP, a1, -10, BRIDGES.pip.hp + ds), cText, 4.5);
           drawBar(bpt(jP, a2, 10, BRIDGES.pip.hd + ds), bpt(jD, a2, -8, BRIDGES.dip.hp + ds), cText, 4);
           drawBar(bpt(jD, a3, 8, BRIDGES.dip.hd + ds), bpt(jD, a3, 18, BRIDGES.dip.hd + ds), cText, 4);
-
           // Nail-bed gold pogo dock
           drawBar(bpt(jD, a3, 9, BRIDGES.dip.hd + ds + 3.2), bpt(jD, a3, 17, BRIDGES.dip.hd + ds + 3.2), cGold, 4.5);
-
           // 4. Exact closed-loop 3R dorsal mini-bridges
           var bridgeSpecs = [
             { name: 'mcp', o: jM, ap: 0, ad: a1, b: BRIDGES.mcp, kp: bpt(jM, a1 * 0.5, 0, rf) },
             { name: 'pip', o: jP, ap: a1, ad: a2, b: BRIDGES.pip, kp: bpt(jP, a1 + t2r * 0.5, 0, rf * 0.94) },
             { name: 'dip', o: jD, ap: a2, ad: a3, b: BRIDGES.dip, kp: bpt(jD, a2 + t3r * 0.5, 0, rf * 0.88) }
           ];
-          var maxH = 0, minClr = 999, mcpSol = null;
+          var minClr = 999, mcpSol = null;
           for (var k = 0; k < bridgeSpecs.length; k++) {
             var bs = bridgeSpecs[k];
             var p1 = bpt(bs.o, bs.ap, -bs.b.dp, bs.b.hp + ds);
@@ -1401,7 +873,6 @@
             var dClr = Math.min(segDist(bs.kp.x, bs.kp.z, p1.x, p1.z, sol.xe, sol.ze),
                                 segDist(bs.kp.x, bs.kp.z, sol.xe, sol.ze, p3.x, p3.z));
             minClr = Math.min(minClr, dClr);
-            maxH = Math.max(maxH, sol.ze - (bs.o.z + rf));
             // Rigid links + amber 1D flex outline
             drawBar(p1, { x: sol.xe, z: sol.ze }, cGold, 3.6);
             drawBar({ x: sol.xe, z: sol.ze }, p3, cGold, 3.6);
@@ -1414,7 +885,6 @@
               ctx.beginPath(); ctx.arc(tx(pt.x), ty(pt.z), isFaultPin ? 5.8 : 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             });
           }
-
           // 5. Optional naive fixed-length dorsal hinge overlay (proves why naive design fails!)
           var naiveTipErr = 0;
           if (showNaive) {
@@ -1435,34 +905,31 @@
             // Draw error line to actual nail bed
             ctx.strokeStyle = cBad; ctx.lineWidth = 1.6;
             ctx.beginPath(); ctx.moveTo(tx(n3.x), ty(n3.z)); ctx.lineTo(tx(realNail.x), ty(realNail.z)); ctx.stroke();
-            ctx.fillStyle = cBad;
-            ctx.font = '600 11px Inter, sans-serif';
-            ctx.fillText('Naive tip error: ' + naiveTipErr.toFixed(1) + ' mm', tx((n3.x + realNail.x) * 0.5) + 6, ty((n3.z + realNail.z) * 0.5) - 6);
             ctx.restore();
           }
-
           // Anatomical bone joint dots
           [jM, jP, jD].forEach(function(pt) {
             ctx.fillStyle = cText;
             ctx.beginPath(); ctx.arc(tx(pt.x), ty(pt.z), 3.0, 0, Math.PI * 2); ctx.fill();
           });
-
-          // Labels on canvas (offset neatly below skin with crisp readability)
-          ctx.fillStyle = cText;
-          ctx.font = '600 10.5px Inter, sans-serif';
-          ctx.fillText('MCP', tx(jM.x) - 12, ty(jM.z) + rf * scale + 14);
-          ctx.fillText('PIP', tx(jP.x) - 16, ty(jP.z) + rf * scale + 12);
-          ctx.fillText('DIP', tx(jD.x) - 22, ty(jD.z) + 12);
-          if (injectFault) {
+          ctx.font = '600 14px ' + getComputedStyle(canvas).fontFamily;
+          ctx.fillStyle = injectFault ? cBad : cText;
+          ctx.fillText(injectFault ? 'MCP elbow +12\u00b0' : 'MCP, PIP and DIP flexion', 12, 21);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          [jM, jP, jD].forEach(function(pt, i) {
+            var x = tx(pt.x), y = ty(pt.z);
+            ctx.fillStyle = cBg;
+            ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = cText;
+            ctx.fillText(i + 1, x, y);
+          });
+          ctx.textAlign = 'start';
+          ctx.textBaseline = 'alphabetic';
+          if (showNaive) {
             ctx.fillStyle = cBad;
-            ctx.font = '600 11.5px Inter, sans-serif';
-            ctx.fillText('FAULT: +12\u00b0 loose magnet on MCP elbow!', 12, 20);
-          } else {
-            ctx.fillStyle = cGood;
-            ctx.font = '600 11px Inter, sans-serif';
-            ctx.fillText('3R closed loop healthy  |  M = 1  |  0.8 mm knit loops', 12, 20);
+            ctx.fillText('Fixed hinge gap ' + naiveTipErr.toFixed(1) + ' mm', 12, ch - 10);
           }
-
           // 6. Real Telemetry Readouts (MCP joint)
           var q1m = mcpSol.sol.q1;
           var q2m = mcpSol.sol.q2 + (injectFault ? rad(12) : 0);
@@ -1476,19 +943,15 @@
             mcpSol.b.c1 * Math.sin(q1m) + mcpSol.b.c2 * Math.sin(q1m + q2m)
           );
           var rLoop = Math.abs(dMeas - modelChord(th3Enc));
-
-          t1.innerHTML = '<b>' + err1.toFixed(1) + '&deg;</b>1-encoder (q1) error';
+          t1.innerHTML = '<b>' + err1.toFixed(1) + '&deg;</b>Single hinge error';
           t1.className = 'sim-tel ' + (err1 > 2.0 ? 'warn' : '');
-          t3.innerHTML = '<b>' + err3.toFixed(2) + '&deg;</b>3-encoder sum error';
+          t3.innerHTML = '<b>' + err3.toFixed(2) + '&deg;</b>Angle sum error';
           t3.className = 'sim-tel ' + (err3 > 1.0 ? 'bad' : 'ok');
           var faultTrip = rLoop > 1.5;
-          tL.innerHTML = '<b>' + (faultTrip ? 'FAULT ' : '') + rLoop.toFixed(2) + ' mm</b>loop check r<sub>loop</sub>';
+          tL.innerHTML = '<b>' + rLoop.toFixed(2) + ' mm</b>' + (faultTrip ? 'Check fit or sensor' : 'Loop residual');
           tL.className = 'sim-tel ' + (faultTrip ? 'bad' : 'ok');
-          var dispH = Math.max(0, maxH).toFixed(1);
-          tG.innerHTML = '<b>' + dispH + ' / ' + minClr.toFixed(1) + ' mm</b>peak H / knuckle clr';
-          tG.className = 'sim-tel ' + (minClr < 1.5 ? 'warn' : '');
+          tG.innerHTML = '<b>' + minClr.toFixed(1) + ' mm</b>Joint distance';
         }
-
         function tick() {
           if (!playing) return;
           phase += 0.028;
@@ -1499,7 +962,6 @@
           draw();
           rafId = requestAnimationFrame(tick);
         }
-
         [sMcp, sPip, sDip, sShf].forEach(function(el) {
           el.addEventListener('input', function() { playing = false; bPlay.classList.remove('active'); bPlay.textContent = 'Play'; draw(); });
         });
@@ -1509,6 +971,8 @@
             var p = btn.getAttribute('data-preset').split(',');
             sMcp.value = p[0]; sPip.value = p[1]; sDip.value = p[2];
             draw();
+            sShf.value = 0;
+            if (injectFault) bFault.click();
           });
         });
         bPlay.addEventListener('click', function() {
@@ -1521,17 +985,19 @@
           showNaive = !showNaive;
           bNaive.classList.toggle('active', showNaive);
           draw();
+          bNaive.setAttribute('aria-pressed', showNaive);
         });
         bFault.addEventListener('click', function() {
           injectFault = !injectFault;
           bFault.classList.toggle('active', injectFault);
+          bFault.setAttribute('aria-pressed', injectFault);
           draw();
         });
         window.addEventListener('resize', draw);
         window._drawFingerSim = draw;
         draw();
+        document.fonts.ready.then(draw);
       })();
-
       // ---- Interactive 3D CAD Viewer Controls (6 Clean Wearable Configurations) ----
       (function() {
         var mv = document.getElementById('cad-viewer-3d');
@@ -1542,44 +1008,43 @@
             src: 'assets/gear-dexumi/ergo-human-phone-cam-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 108%',
-            caption: '<div class="fig-title"><span>Optimal Phone-Free Stereo-VIO on a 50th-percentile right hand</span><span class="tag hw">optimal 3D</span></div><div class="fig-lines"><div><b>Hardware</b><span>Contoured dorsal shells, 45 coaxial <code>igus</code>/SS304 pivots, forearm + dorsal PCBs, 1D flex.</span></div><div><b>Tracking</b><span>42.0 mm front-brow global-shutter Stereo-VIO + dual 1 kHz IMUs (100% clear FOV, 0 phones).</span></div><div><b>Wrist load</b><span>218&ndash;253 g distal &middot; 10.6&ndash;11.2% MVC &middot; switch tabs above to compare modes.</span></div></div>'
+            caption: '<strong>Stereo</strong><br>Two cameras sit across the back of the hand. The cuff carries part of the electronics.'
           },
           ergo_fid: {
             src: 'assets/gear-dexumi/ergo-human-fiducial-cap-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_universal_mounts_verification.png',
             orbit: '36deg 64deg 108%',
-            caption: '<div class="fig-title"><span>Optional Zero-Camera Fiducial &amp; MoCap mode for humanoid-head or booth cameras</span><span class="tag hw">zero-camera 3D</span></div><div class="fig-lines"><div><b>Hardware</b><span>12.3 g passive AprilTag + 4-ball IR cap over the open 22&times;30 mm dorsal skin vent.</span></div><div><b>Tracking</b><span>External 6-DoF camera pose fused with onboard 1 kHz dual IMUs + five tactile pods.</span></div><div><b>Wrist load</b><span>210&ndash;245 g distal &middot; 10.5&ndash;11.1% MVC &middot; 0 phones, 0 wrist cameras ($12/pair).</span></div></div>'
+            caption: '<strong>External tracking</strong><br>A marker replaces the stereo bar. An external camera must keep the marker in view.'
           },
           ergo_iphone: {
             src: 'assets/gear-dexumi/ergo-human-iphone-arkit-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 108%',
-            caption: '<div class="fig-title"><span>With-Phone drop-in NVIDIA <code>GEAR DexUMI</code> / <code>Record3D</code> ARKit mode</span><span class="tag hw">with-phone 3D</span></div><div class="fig-lines"><div><b>Hardware</b><span>Over-wrist low-CG landscape iPhone 15 Pro clamp + &lt;6 g front-brow UVC cam (<code>/dev/video0</code>).</span></div><div><b>Clearance</b><span>100% clear ARKit &amp; LiDAR &middot; 14.9 mm gap @ +60&deg; wrist ext &middot; +16.4 mm bimanual thumb gap.</span></div><div><b>Wrist load</b><span>423&ndash;458 g distal &middot; 12.1&ndash;12.6% MVC (below 15% ISO 11226 limit).</span></div></div>'
+            caption: '<strong>Lower phone</strong><br>The proposed mount brings the phone closer to the wrist. Check clearance in extension.'
           },
           asis_human: {
             src: 'assets/gear-dexumi/asis-human-phone-cam-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_human_phone_cam_comparison.png',
             orbit: '36deg 64deg 112%',
-            caption: '<div class="fig-title"><span>Published NVIDIA GEAR DexUMI baseline on the same 50th-percentile right arm</span><span class="tag hw">baseline 3D</span></div><div class="fig-lines"><div><b>Hardware</b><span>Upright dorsal iPhone 15 Pro tower (Z = +159 mm) + ulnar 53 g <code>OAK-1-W</code> + 26 mm clevises.</span></div><div><b>Posture</b><span>Forces 99.3 mm four-finger splay (vs. 62.0 mm natural human span).</span></div><div><b>Wrist load</b><span>825.2 g distal &middot; 16.8% MVC with 350 g object (exceeds 15% ISO 11226 limit).</span></div></div>'
+            caption: '<strong>Upright phone</strong><br>The baseline phone sits high above the green linkage. Compare its height in Side view.'
           },
           hand: {
             src: 'assets/gear-dexumi/ergo-hand-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_complete_assembly_inspection.png',
             orbit: '38deg 62deg 110%',
-            caption: '<div class="fig-title"><span>Unified hardware and PCB assembly without the hand form</span><span class="tag hw">hardware 3D</span></div><div class="fig-lines"><div><b>Dorsal hub</b><span>CNC Al 6061-T6 datum plate, 42.0 mm Stereo-VIO bar, 22&times;30 mm skin vent, Cardan thumb yoke.</span></div><div><b>Digits &amp; cuff</b><span>Contoured 3R bridges, 2.8 mm non-magnetic tactile pads, finned forearm heatsink cuff.</span></div></div>'
+            caption: '<strong>Hardware only</strong><br>The hand is hidden to expose the cuff and dorsal shell. Board shapes are simplified.'
           },
           finger: {
             src: 'assets/gear-dexumi/ergo-finger-3d.glb',
             poster: 'assets/gear-dexumi/fig_3d_finger_closeup.png',
             orbit: '16deg 78deg 114%',
-            caption: '<div class="fig-title"><span>Sealed 3R index-finger module on a 50th-percentile index finger</span><span class="tag hw">3R module</span></div><div class="fig-lines"><div><b>Retention</b><span>Three 0.8 mm breathable knit loops + 12 mm dorsal saddles (zero metal between fingers).</span></div><div><b>Sensing</b><span>Three shielded rotary sensors per bridge, nail-bed pogo dock, 2.8 mm palmar tactile pad.</span></div></div>'
+            caption: '<strong>Finger detail</strong><br>Follow the two links and three hinges across each joint from the knuckle to the tip.'
           }
         };
         var activeModel = 'ergo_human';
         var modeBtns = document.querySelectorAll('#viewer-3d .sim-presets .sim-btn[data-model]');
         var bReset = document.getElementById('v3d-reset');
         var bRotate = document.getElementById('v3d-rotate');
-
         function setView(orbit) {
           // A rotating turntable would move the model away from the selected view.
           mv.removeAttribute('auto-rotate');
@@ -1589,7 +1054,6 @@
           mv.cameraOrbit = orbit;
           if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
         }
-
         function selectModel(key) {
           if (!models[key]) return;
           activeModel = key;
@@ -1597,6 +1061,7 @@
           mv.setAttribute('src', models[key].src);
           setView(models[key].orbit);
           if (cap) cap.innerHTML = models[key].caption;
+          mv.alt = cap.innerText;
           modeBtns.forEach(function(btn) {
             btn.classList.toggle('active', btn.getAttribute('data-model') === key);
           });
@@ -1604,7 +1069,6 @@
         modeBtns.forEach(function(btn) {
           btn.addEventListener('click', function() { selectModel(btn.getAttribute('data-model')); });
         });
-
         document.querySelectorAll('#viewer-3d .sim-btn[data-orbit]').forEach(function(btn) {
           btn.addEventListener('click', function() {
             setView(btn.getAttribute('data-orbit'));
@@ -1620,19 +1084,35 @@
           bRotate.classList.toggle('active', on);
         });
       })();
-
       var lb = document.getElementById('lightbox');
       var lbImg = document.getElementById('lb-img');
       document.querySelectorAll('.cad-item, .fig-3d').forEach(function(el) {
+        if (el.classList.contains('cad-item')) {
+          el.tabIndex = 0;
+          el.setAttribute('role', 'button');
+          el.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+          });
+        }
         el.addEventListener('click', function() {
           var img = el.querySelector('img');
           if (!img) return;
           lbImg.src = img.src; lbImg.alt = img.alt;
+          var source = el.querySelector('.cad-meta') || el.nextElementSibling;
+          document.getElementById('lb-caption').replaceChildren(...source.cloneNode(true).childNodes);
           lb.classList.add('open');
+          lb.showModal();
         });
       });
-      lb.addEventListener('click', function() { lb.classList.remove('open'); lbImg.src = ''; });
-      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { lb.classList.remove('open'); lbImg.src = ''; } });
+      function closeFigure() {
+        lb.close();
+        lb.classList.remove('open');
+        lbImg.removeAttribute('src');
+      }
+      lb.addEventListener('click', function(e) {
+        if (!e.target.closest('#lb-caption')) closeFigure();
+      });
+      lb.addEventListener('cancel', closeFigure);
     </script>
     <script defer src="../analytics.js"></script>
   </body>
