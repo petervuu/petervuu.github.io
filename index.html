@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://petervuu.github.io/images/minh-nhat-vu.jpg">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="profile.css?v=4">
+  <link rel="stylesheet" href="profile.css?v=6">
   <script>
     try {
       if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
@@ -26,8 +26,9 @@
       <div id="intro-text">
         <h1><svg aria-hidden="true" viewBox="0 0 52 52" width="1em" height="1em"><path fill="#ff822c" d="M1 44 17 8h10L11 44zm15 0L32 8h7l12 36H40L33.8 24 26 44z"/><path fill="#ffd34e" d="M28 44l4-9h5l3 9z"/></svg>Minh Nhat Vu</h1>
         <p class="role">Roboticist <span>Vienna, Austria</span></p>
-        <p>I study how humanoid robots keep their balance while using their hands, especially when lifting and carrying heavy objects.</p>
-        <p>I’m an affiliated assistant professor at <a href="https://vinuni.edu.vn/people/vu-nhat-minh/">VinUniversity</a>, where I advise students on optimal control and robot learning. Previously, as Chief of Robotics at <a href="https://vinrobotics.net/">VinRobotics</a>, I led the teams building humanoids and dexterous hands.</p>
+        <p>I was born in Vietnam, where I studied electrical engineering. I moved to Seoul for my master’s to learn how two-legged robots balance, then to Vienna for my PhD at <a href="https://www.acin.tuwien.ac.at/">TU Wien</a>. I stayed for the robotics. Somewhere along the way, Vienna became home.</p>
+        <p>After my PhD, I led a robotics group at TU Wien. I later helped start <a href="https://vinrobotics.net/">VinRobotics</a>, where I served as Chief of Robotics and led the teams building humanoid robots and dexterous hands.</p>
+        <p>I’m now an affiliated assistant professor at <a href="https://vinuni.edu.vn/people/vu-nhat-minh/">VinUniversity</a>. My work on optimal control and robot learning takes me to Hanoi and the US. The other optimization problem is finding a time for everyone to meet.</p>
         <nav aria-label="Profiles and contact">
           <a class="email" href="mailto:minh.vn@vinuni.edu.vn">
             <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
@@ -125,11 +126,47 @@
     </nav>
     <div class="grid">
       <section id="highlights" aria-label="Highlights">
-        <div class="list-item previews">
-          <a href="https://youtu.be/56BwvmN5eng"><img src="images/walking.jpg" alt="">Humanoid walking</a>
-          <a href="https://language-driven-closed-loop-grasping.github.io/"><img src="images/grasp.jpg" alt="">Language-driven grasping</a>
-          <a href="https://www.tuwien.at/en/all-news/news/roboter-lernt-waschbeckenputzen"><img src="images/prosip.jpg" alt="">ProSIP</a>
+        <div class="demo-header">
+          <h3>Humanoids in motion</h3>
+          <button type="button" id="motion" hidden>Pause videos</button>
         </div>
+        <div class="previews">
+          <div>
+            <div class="demo-embed" data-video="gQdBwO57Z8U">
+              <a href="https://youtu.be/gQdBwO57Z8U" aria-label="Watch VR_H5 walking on YouTube"><img src="https://i.ytimg.com/vi/gQdBwO57Z8U/hqdefault.jpg" alt="VR_H5 walking with a human-like gait"></a>
+            </div>
+            <a href="https://youtu.be/gQdBwO57Z8U">Human-like walking</a>
+          </div>
+          <div>
+            <div class="demo-embed" data-video="q8ZpGUJDxwU">
+              <a href="https://youtu.be/q8ZpGUJDxwU" aria-label="Watch the stair climb on YouTube"><img src="https://i.ytimg.com/vi/q8ZpGUJDxwU/hqdefault.jpg" alt="VR_H5 climbing stairs"></a>
+            </div>
+            <a href="https://youtu.be/q8ZpGUJDxwU">Climbing stairs with 10 kg</a>
+          </div>
+          <div>
+            <div class="demo-embed" data-video="EcPqs3bjHk8">
+              <a href="https://www.youtube.com/watch?v=EcPqs3bjHk8" aria-label="Watch the heavy lifting demo on YouTube"><img src="https://i.ytimg.com/vi/EcPqs3bjHk8/hqdefault.jpg" alt="A humanoid helping workers handle a heavy load"></a>
+            </div>
+            <a href="https://www.youtube.com/watch?v=EcPqs3bjHk8">Helping workers lift heavy loads</a>
+          </div>
+          <a href="https://www.youtube.com/watch?v=tDQf4erVvgc">
+            <video muted loop playsinline preload="none" poster="images/carry.jpg" src="images/carry.mp4" aria-hidden="true"></video>
+            Carrying a car door
+          </a>
+          <div>
+            <div class="demo-embed" data-video="J79amdVeWOo">
+              <a href="https://youtube.com/shorts/J79amdVeWOo" aria-label="Watch the 5F-D hand on YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/J79amdVeWOo/hqdefault.jpg" alt="Teleoperating the 5F-D dexterous hand"></a>
+            </div>
+            <a href="https://youtube.com/shorts/J79amdVeWOo">Dexterous hand manipulation</a>
+          </div>
+          <div>
+            <div class="demo-embed" data-video="nvsBm2jL1pE">
+              <a href="https://youtu.be/nvsBm2jL1pE" aria-label="Watch RoboDance on YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/nvsBm2jL1pE/hqdefault.jpg" alt="A humanoid performing a Latin dance"></a>
+            </div>
+            <a href="https://youtu.be/nvsBm2jL1pE">RoboDance</a>
+          </div>
+        </div>
+        <p class="related">More demos · <a href="https://youtu.be/56BwvmN5eng">Humanoid walking</a> · <a href="https://language-driven-closed-loop-grasping.github.io/">Language-driven grasping</a> · <a href="https://www.tuwien.at/en/all-news/news/roboter-lernt-waschbeckenputzen">ProSIP</a></p>
         <h3>Research and engineering</h3>
         <dl class="timeline">
           <dt>2025–present</dt>
@@ -140,9 +177,13 @@
           <dd><b>VinRobotics</b> · Chief of Robotics, October 2025 to November 2026
             <p>From December 2024, I held two director roles covering hardware and robotics software &amp; AI. My teams designed actuators and a <a href="https://youtube.com/shorts/J79amdVeWOo">12-degree-of-freedom hand</a>. Our work ranged from <a href="https://youtube.com/shorts/82eFgU01TPo">real-time EtherCAT control</a> and <a href="https://youtu.be/e1wOCFrdhc8">balance tests</a> to <a href="posts/pin-jig-pick.html">carrying battery jigs with both arms</a>.</p>
           </dd>
-          <dt>2018–2026</dt>
-          <dd><b>TU Wien</b> · Doctoral researcher, then postdoctoral scientist, Vienna
-            <p>At the Automation and Control Institute (ACIN), I studied fast optimal control and trajectory planning with Prof. Andreas Kugi. From June 2023 to April 2026, my postdoctoral work focused on model predictive control, <a href="https://github.com/mkhangg/flow_mp">FlowMP</a> and robotic manipulation.</p>
+          <dt>2023–2026</dt>
+          <dd><b>TU Wien</b> · Group Leader and Postdoctoral Scientist <strong class="track">Habilitation track</strong>
+            <p>After my PhD, I led a research group working on large-scale robotics at the Automation and Control Institute (ACIN) in Vienna. My postdoctoral research focused on model predictive control, <a href="https://github.com/mkhangg/flow_mp">FlowMP</a> and robotic manipulation.</p>
+          </dd>
+          <dt>2018–2023</dt>
+          <dd><b>TU Wien</b> · Doctoral Researcher, Vienna
+            <p>I studied fast optimal control and trajectory planning under Prof. Andreas Kugi at ACIN.</p>
           </dd>
           <dt>2023–2025</dt>
           <dd><b>AIT Austrian Institute of Technology</b> · Part-time scientist, Vienna
@@ -453,6 +494,47 @@
     }
     window.addEventListener('hashchange', showSection);
     showSection();
+
+    const gallery = document.querySelector('.previews');
+    const motion = document.querySelector('#motion');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let enabled = !reduced.matches;
+    const visible = new Set();
+    const embeds = [...gallery.querySelectorAll('.demo-embed')].map(container => {
+      const id = container.dataset.video;
+      const player = document.createElement('iframe');
+      player.title = container.querySelector('img').alt;
+      player.allow = 'autoplay; encrypted-media; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${id}`;
+      return {container, player};
+    });
+    function updateDemos() {
+      motion.textContent = enabled ? 'Pause videos' : 'Play videos';
+      const active = enabled && !document.hidden && !gallery.closest('section').hidden;
+      for (const clip of gallery.querySelectorAll('video')) {
+        if (active && visible.has(clip)) clip.play().catch(() => {});
+        else clip.pause();
+      }
+      for (const {container, player} of embeds) {
+        if (active && visible.has(container) && location.protocol !== 'file:') {
+          if (!player.isConnected) container.append(player);
+        } else player.remove();
+      }
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= .5) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      updateDemos();
+    }, {threshold: .5});
+    gallery.querySelectorAll('video, .demo-embed').forEach(item => observer.observe(item));
+    motion.hidden = false;
+    motion.onclick = () => { enabled = !enabled; updateDemos(); };
+    reduced.addEventListener('change', () => { enabled = !reduced.matches; updateDemos(); });
+    document.addEventListener('visibilitychange', updateDemos);
+    updateDemos();
   </script>
   <script defer src="analytics.js"></script>
 </body>

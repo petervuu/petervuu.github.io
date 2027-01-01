@@ -64,9 +64,21 @@ summary:hover {color:var(--accent)}
 .grid section {scroll-margin-top:5em}
 .grid section[hidden] {display:none}
 .list-item {line-height:1.55}
-.previews {height:auto; grid-auto-rows:auto; margin-bottom:.6em}
+.demo-header {display:flex; align-items:baseline; justify-content:space-between; margin-bottom:.7em}
+#motion {font:inherit; font-size:.84em; color:var(--muted); cursor:pointer; padding:.35em 0; border:0; background:none}
+#motion:hover {color:var(--accent)}
+.previews {height:auto; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:auto; gap:1em .75em; margin-bottom:.6em; line-height:1.35}
 .previews a {font-size:.875em; line-height:1.35}
-.previews img {display:block; width:100%; border-radius:6px; margin-bottom:.5em}
+.previews video,.demo-embed {display:block; width:100%; aspect-ratio:16/9; border-radius:6px; margin-bottom:7px; background:var(--surface); overflow:hidden}
+.previews video,.demo-embed {min-height:200px; object-fit:cover}
+.demo-embed img,.demo-embed iframe {display:block; width:100%; height:100%; object-fit:cover; border:0}
+.demo-embed:has(iframe) a {display:none}
+.related {font-size:.875em; color:var(--muted)}
+.track {display:inline-block; margin-left:.3em; font-weight:550; color:var(--accent); font-size:.92em}
+@media(max-width:760px){
+  .previews {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .track {display:block; margin:0}
+}
 #highlights h3 {margin-top:1.25em; color:var(--text)}
 .timeline {
   display:grid;
@@ -107,6 +119,7 @@ summary:hover {color:var(--accent)}
   .project-description {width:61%}
 }
 @media(max-width:520px){
+  .previews {grid-template-columns:1fr}
   #intro nav {gap:.4em 1.1em}
   .thumbnail,.project-description {float:none; width:100%}
   .thumbnail {margin-bottom:.5em}
